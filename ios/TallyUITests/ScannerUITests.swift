@@ -140,6 +140,16 @@ final class ScannerUITests: XCTestCase {
         XCTAssertFalse(XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch.exists)
     }
 
+    func testPicturesAlsoComeFromFiles() throws {
+        let app = try launch(scene: "link")
+        app.buttons["picture"].tap()
+        XCTAssertTrue(app.buttons["Choose a photo"].waitForExistence(timeout: 5))
+        picture("choose")
+        app.buttons["Choose a file"].tap()
+        Thread.sleep(forTimeInterval: 3)
+        picture("files")
+    }
+
     func testCountNameAndCorrect() throws {
         let app = try launch(scene: "shelf")
         app.buttons["mode-count"].tap()

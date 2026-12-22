@@ -1,6 +1,7 @@
 import AVFoundation
 import PhotosUI
 import SwiftUI
+import UniformTypeIdentifiers
 
 /// The first screen: the camera, or why there is none; a photo; and the label over them.
 struct ContentView: View {
@@ -18,6 +19,7 @@ struct ContentView: View {
     @State private var showsRecent = false
     @State private var showsCount = false
     @State private var showsPhotos = false
+    @State private var showsFiles = false
     @State private var pickedItem: PhotosPickerItem?
 
     var body: some View {
@@ -25,7 +27,7 @@ struct ContentView: View {
             if model.photo != nil || access == .ready {
                 ScannerView(
                     model: model, isCovered: showsRecent || showsCount, choosePhoto: { showsPhotos = true },
-                    openRecent: { showsRecent = true }, openCount: { showsCount = true })
+                    chooseFile: { showsFiles = true }, openRecent: { showsRecent = true }, openCount: { showsCount = true })
             } else {
                 welcome
             }
@@ -39,8 +41,29 @@ struct ContentView: View {
                 await show(data)
             }
         }
+        .fileImporter(isPresented: $showsFiles, allowedContentTypes: [.image, .pdf]) { result in
+            guard let url = try? result.get() else { return }
+            Task {
+                // A large file takes a moment, so not on the main thread.
+                let data = await Task.detached { () -> Data? in
+                    let mayRead = url.startAccessingSecurityScopedResource()
+                    defer { if mayRead { url.stopAccessingSecurityScopedResource() } }
+                    return try? Data(contentsOf: url)
+                }.value
+                await show(data)
+            }
+        }
         .sheet(isPresented: $showsRecent) { RecentView() }
         .sheet(isPresented: $showsCount) { CountView() }
+        .onOpenURL { url in open(url) }
+        .onChange(of: QuickStart.shared.place, initial: true) { _, place in
+            guard let place else { return }
+            QuickStart.shared.place = nil
+            (showsRecent, showsCount, showsPhotos, showsFiles) = (false, false, false, false)
+            model.leavePhoto()
+            model.close()
+            model.change(to: place == .count ? .count : .scan)
+        }
         .onChange(of: scenePhase, initial: true) { _, phase in
             if phase == .active {
                 access = Self.currentAccess()
@@ -67,6 +90,16 @@ struct ContentView: View {
         #endif
     }
 
+    /// A picture or a PDF from the share sheet. iOS hands over a copy, which is deleted at once.
+    private func open(_ url: URL) {
+        guard url.isFileURL else { return }
+        let data = try? Data(contentsOf: url)
+        if url.path().contains("/Documents/Inbox/") { try? FileManager.default.removeItem(at: url) }
+        (showsRecent, showsCount, showsPhotos, showsFiles) = (false, false, false, false)
+        Task { await show(data) }
+    }
+
+    /// A picture that cannot be opened has no code either, and gets the same answer.
     private func show(_ data: Data?) async {
         let photo = await PhotoReader.read(data ?? Data())
         model.show(photo ?? Photo(image: UIImage(), codes: []))
@@ -79,7 +112,7 @@ struct ContentView: View {
                 title: "See what a code says before it does anything",
                 text: "The camera reads codes on this phone. Nothing is recorded or sent.",
                 photoTitle: "Choose a photo instead", choosePhoto: { showsPhotos = true },
-                openRecent: nil
+                chooseFile: { showsFiles = true }, openRecent: nil
             ) {
                 Image("Logo").resizable().frame(width: 124, height: 124)
             } action: {
@@ -95,7 +128,7 @@ struct ContentView: View {
                 title: "The camera is off for this app",
                 text: "Turn it on in Settings to scan. Photos work without it.",
                 photoTitle: "Choose a photo", choosePhoto: { showsPhotos = true },
-                openRecent: { showsRecent = true }
+                chooseFile: { showsFiles = true }, openRecent: { showsRecent = true }
             ) {
                 Image(systemName: "camera").font(.system(size: 54, weight: .light))
                     .foregroundStyle(Color.berry)
@@ -108,7 +141,7 @@ struct ContentView: View {
             MessageScreen(
                 title: "This device has no camera", text: "Codes in photos can still be read.",
                 photoTitle: nil, choosePhoto: { showsPhotos = true },
-                openRecent: { showsRecent = true }
+                chooseFile: { showsFiles = true }, openRecent: { showsRecent = true }
             ) {
                 Image(systemName: "camera").font(.system(size: 54, weight: .light))
                     .foregroundStyle(Color.berry)
@@ -134,6 +167,7 @@ private struct MessageScreen<Picture: View, Action: View>: View {
     var text: LocalizedStringKey
     var photoTitle: LocalizedStringKey?
     var choosePhoto: () -> Void
+    var chooseFile: () -> Void
     var openRecent: (() -> Void)?
     @ViewBuilder var picture: Picture
     @ViewBuilder var action: Action
@@ -172,6 +206,11 @@ private struct MessageScreen<Picture: View, Action: View>: View {
                     .frame(minHeight: 48)
                     .padding(.top, 4)
             }
+            Button("Choose a file", action: chooseFile)
+                .font(.headline)
+                .tint(Color.berry)
+                .frame(minHeight: 48)
+                .padding(.top, photoTitle == nil ? 4 : 0)
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: 420)

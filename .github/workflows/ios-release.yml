@@ -7,8 +7,9 @@
 #   SIGNING_CERTIFICATE_P12, SIGNING_CERTIFICATE_PASSWORD: the iOS Distribution certificate with
 #     its private key (the .p12 file, base64-encoded) and the password of the file.
 # Without them, the workflow skips the build with a notice. The app needs an app record in App
-# Store Connect and an App Store provisioning profile for at.stefl.tally with
-# the capability Hotspot, to join Wi-Fi networks; the workflow downloads it.
+# Store Connect and two App Store provisioning profiles, which the workflow downloads: one for
+# at.stefl.tally with the capability Hotspot, to join Wi-Fi networks, and one for
+# at.stefl.tally.widgets.
 #
 # A manual run uploads only with `upload`.
 #

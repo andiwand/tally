@@ -6,6 +6,7 @@ struct ScannerView: View {
     /// Another screen lies on top.
     var isCovered: Bool
     var choosePhoto: () -> Void
+    var chooseFile: () -> Void
     var openRecent: () -> Void
     var openCount: () -> Void
 
@@ -224,8 +225,15 @@ struct ScannerView: View {
                 ModeSwitch(mode: model.mode) { model.change(to: $0) }
                     .padding(.bottom, 10)
                 HStack {
-                    Button("From a photo", systemImage: "photo", action: choosePhoto)
-                        .buttonStyle(GlassButtonStyle())
+                    Menu {
+                        Button("Choose a photo", systemImage: "photo", action: choosePhoto)
+                        Button("Choose a file", systemImage: "folder", action: chooseFile)
+                    } label: {
+                        Label("From a photo", systemImage: "photo")
+                    }
+                    .menuStyle(.button)
+                    .buttonStyle(GlassButtonStyle())
+                    .accessibilityIdentifier("picture")
                     Spacer()
                     if isCounting {
                         Button(action: openCount) {

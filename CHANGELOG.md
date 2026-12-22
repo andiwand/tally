@@ -14,7 +14,8 @@ What changed for people who use Tally, newest first. Each platform is released o
 - iOS: also medication plans, prescriptions, boarding passes, events, receipts, phone numbers, messages,
   mails, places, one-time passwords, eSIMs, and Swiss and Czech payments.
 - iOS: count many codes in a row, with tally strokes, own names for products, and the list as CSV.
-- iOS: search in Recent.
+- iOS: quick ways in: Control Center, the Lock Screen, Shortcuts, and the share sheet for pictures and
+  PDFs. Pictures and PDFs also open from Files. Search in Recent.
 - iOS: English and German, light and dark, VoiceOver and large type.
 - The project: the plan, and an empty app for Android that builds.
 - The logo: a label with a code on top and what it says below.
