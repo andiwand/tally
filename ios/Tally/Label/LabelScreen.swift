@@ -10,6 +10,7 @@ struct LabelScreen: View {
     let insets: EdgeInsets
 
     @Environment(Preferences.self) private var preferences
+    @Environment(ProductNames.self) private var names
     @Environment(\.accessibilityReduceMotion) private var reducesMotion
     @State private var drag: CGFloat = 0
     @State private var images: [Code: Data] = [:]
@@ -24,7 +25,7 @@ struct LabelScreen: View {
             Spacer(minLength: 12)
             LabelCard(
                 code: code, image: images[code],
-                reading: model.reading(code, cleansLinks: preferences.cleansLinks),
+                reading: model.reading(code, cleansLinks: preferences.cleansLinks, names: names.names),
                 flight: LabelCard.Flight(
                     from: reducesMotion ? nil : selected.code.box, hasLanded: model.isLabelUp)
             ) {
@@ -78,7 +79,8 @@ struct LabelScreen: View {
         HStack(spacing: 7) {
             ForEach(tags) { tag in
                 let isOn = tag.id == selected.id
-                let reading = model.reading(tag.code.code, cleansLinks: preferences.cleansLinks)
+                let reading = model.reading(
+                    tag.code.code, cleansLinks: preferences.cleansLinks, names: names.names)
                 Button {
                     model.selected = tag.id
                 } label: {

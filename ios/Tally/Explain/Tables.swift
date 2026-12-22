@@ -19,6 +19,9 @@ struct Tables: Decodable, Sendable {
     var lookalikes: [Lookalikes]
     var privateSchemes: Set<String>
     var privateFirstLines: Set<String>
+    var privateStarts: [String]
+    /// How long a GS1 field is, by the first two digits of its name. All others end at a separator.
+    var gs1Lengths: [String: Int]
     var issuers: [Issuer]
 
     static let shared: Tables = {

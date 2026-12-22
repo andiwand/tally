@@ -14,6 +14,8 @@ final class CodeImageTests: XCTestCase {
             Code(payload: "04252614", symbology: .upce),
             Code(payload: "10012345678902", symbology: .itf14),
             Code(payload: "KP204817360AT", symbology: .code128),
+            Code(payload: "M1MUSTER/ANNA         EABC123 VIEFRAOS 0123 356Y012A0042 100", symbology: .aztec),
+            Code(payload: "M1MUSTER/ANNA         EABC123 VIEFRAOS 0123 356Y012A0042 100", symbology: .pdf417),
         ]
         for code in codes {
             let small = try XCTUnwrap(CodeImage.make(code), code.payload)

@@ -2,13 +2,11 @@ import Foundation
 
 /// The words for a code: what its tag and its label say, and what can be done with it.
 struct Reading: Equatable, Sendable {
-    struct Row: Equatable, Identifiable, Sendable {
+    struct Row: Equatable, Sendable {
         var name: String
         var value: String
         /// Hidden until asked for.
         var isSecret = false
-
-        var id: String { name }
     }
 
     enum Action: Equatable, Sendable {
@@ -17,6 +15,9 @@ struct Reading: Equatable, Sendable {
         case join(Wifi)
         case add(ContactCard)
         case search(String)
+        case addToCalendar([CalendarEntry])
+        /// For somebody else to scan.
+        case showCode
     }
 
     var kind: String
@@ -36,21 +37,52 @@ struct Reading: Equatable, Sendable {
     var isPrivate: Bool
     /// The line in Recent that hides what is private.
     var cover: String?
+    /// What a name of the user belongs to. Nil when the code can have none.
+    var itemKey: String?
+    /// Its line in a count. Nil when the code is private.
+    var countKey: String?
 
     static let tagLength = 22
 
-    init(_ code: Code, cleansLinks: Bool = true) {
-        switch Content(code) {
+    /// `name` is what the user calls the product.
+    init(_ code: Code, cleansLinks: Bool = true, names: [String: String]) {
+        self.init(code, cleansLinks: cleansLinks, name: Content(code).itemKey(code).flatMap { names[$0] })
+    }
+
+    init(_ code: Code, cleansLinks: Bool = true, name: String? = nil, today: Day = Day(.now)) {
+        let content = Content(code)
+        switch content {
         case .link(let link): self.init(link, clean: cleansLinks)
         case .payment(let payment): self.init(payment)
         case .wifi(let wifi): self.init(wifi)
         case .contact(let contact): self.init(contact)
         case .product(let product): self.init(product)
+        case .pack(let pack): self.init(pack, code: code, name: name, today: today)
+        case .plan(let plan): self.init(plan, today: today)
+        case .prescription(let prescription): self.init(prescription, code: code)
+        case .pass(let pass): self.init(pass, today: today)
+        case .event(let event): self.init(event)
+        case .receipt(let receipt): self.init(receipt, code: code)
+        case .reach(let reach): self.init(reach)
+        case .oneTimeKey(let key): self.init(key)
+        case .sim(let sim): self.init(sim, code: code)
         case .text(let text): self.init(text, code: code)
+        }
+        countKey = content.itemKey(code)
+        switch content {
+        case .product, .text:
+            itemKey = content.itemKey(code)
+            if let name, itemKey != nil {
+                rows.removeAll { $0.value == code.payload }
+                rows.insert(Row(name: kind, value: title.hasSuffix("…") ? code.payload : title), at: 0)
+                (title, tag) = (name, Self.cut(name))
+            }
+        case .pack: itemKey = content.itemKey(code)
+        default: break
         }
     }
 
-    private init(_ link: WebLink, clean: Bool) {
+    init(_ link: WebLink, clean: Bool) {
         kind = String(localized: "Link")
         icon = "link"
         title = link.site
@@ -93,6 +125,8 @@ struct Reading: Equatable, Sendable {
                 value: link.isEncrypted
                     ? String(localized: "Encrypted") : String(localized: "Not encrypted")),
         ]
+        // Some links on packs carry the same fields as the other codes for goods (GS1).
+        if let pack = ProductPack(fields: Gs1.read(link.url)) { rows += pack.rows }
         let url = clean ? link.cleanURL : link.url
         action = .open(url)
         actionName = String(localized: "Open link")
@@ -100,13 +134,14 @@ struct Reading: Equatable, Sendable {
         isPrivate = false
     }
 
-    private init(_ payment: Payment) {
-        let amount = payment.amount?.formatted(.currency(code: "EUR"))
+    init(_ payment: Payment) {
+        let amount = payment.amount?.formatted(.currency(code: payment.currency))
+        let name = payment.name.isEmpty ? String(payment.iban.prefix(4)) + "…" : payment.name
         kind = String(localized: "Payment")
         icon = "eurosign.circle"
-        title = amount ?? payment.name
+        title = amount ?? name
         tag = Self.cut(amount ?? kind)
-        tagDetail = Self.cut(payment.name, to: 18)
+        tagDetail = Self.cut(name, to: 18)
         if !payment.isIbanValid {
             note = String(localized: "The check digits of the IBAN don’t match, so it has a mistake in it.")
             isUnusual = true
@@ -116,10 +151,10 @@ struct Reading: Equatable, Sendable {
         } else if amount == nil {
             note = String(localized: "The code leaves the amount open. Nothing is paid here; your bank app does that.")
         } else {
-            note = String(localized: "To \(payment.name). Nothing is paid here; your bank app does that.")
+            note = String(localized: "To \(name). Nothing is paid here; your bank app does that.")
         }
         // Otherwise the title or the sentence has the name.
-        if isUnusual { rows.append(Row(name: String(localized: "Recipient"), value: payment.name)) }
+        if isUnusual { rows.append(Row(name: String(localized: "Recipient"), value: name)) }
         rows.append(Row(name: "IBAN", value: payment.groupedIban))
         if !payment.reference.isEmpty {
             rows.append(Row(name: String(localized: "Reference"), value: payment.reference))
@@ -129,10 +164,10 @@ struct Reading: Equatable, Sendable {
         action = .copy(copyText)
         actionName = String(localized: "Copy for my bank")
         isPrivate = true
-        cover = "\(payment.name) · \(payment.iban.prefix(4)) •••• \(payment.iban.suffix(4))"
+        cover = "\(name) · \(payment.iban.prefix(4)) •••• \(payment.iban.suffix(4))"
     }
 
-    private init(_ wifi: Wifi) {
+    init(_ wifi: Wifi) {
         kind = String(localized: "Wi-Fi")
         icon = "wifi"
         title = wifi.name
@@ -163,7 +198,7 @@ struct Reading: Equatable, Sendable {
             wifi.password == nil ? wifi.name : String(localized: "\(wifi.name) · password hidden")
     }
 
-    private init(_ contact: ContactCard) {
+    init(_ contact: ContactCard) {
         kind = String(localized: "Contact")
         icon = "person"
         title = contact.title
@@ -185,7 +220,7 @@ struct Reading: Equatable, Sendable {
         isPrivate = false
     }
 
-    private init(_ product: ProductNumber) {
+    init(_ product: ProductNumber) {
         kind = String(localized: "Product number")
         icon = "barcode"
         title = product.grouped
@@ -222,7 +257,7 @@ struct Reading: Equatable, Sendable {
         isPrivate = false
     }
 
-    private init(_ text: PlainText, code: Code) {
+    init(_ text: PlainText, code: Code) {
         kind = String(localized: "Text")
         icon = "text.alignleft"
         title = Self.cut(text.line, to: 60)

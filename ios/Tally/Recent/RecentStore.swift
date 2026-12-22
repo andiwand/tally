@@ -17,11 +17,11 @@ final class RecentStore {
     /// Newest first.
     private(set) var entries: [Entry] = []
 
-    @ObservationIgnored private let file: URL
+    @ObservationIgnored private let file: PrivateFile<[Entry]>
     @ObservationIgnored private var isLoaded = false
 
     init(file: URL = URL.applicationSupportDirectory.appending(path: "recent.json")) {
-        self.file = file
+        self.file = PrivateFile(file)
         load()
     }
 
@@ -29,13 +29,12 @@ final class RecentStore {
     /// app tries again when it is in front.
     func load() {
         guard !isLoaded else { return }
-        if FileManager.default.fileExists(atPath: file.path(percentEncoded: false)) {
-            guard let data = try? Data(contentsOf: file) else { return }
-            let old = (try? JSONDecoder().decode([Entry].self, from: data)) ?? []
+        do {
+            let old = try file.read() ?? []
             entries = (entries + old.filter { entry in !entries.contains { $0.code == entry.code } })
                 .sorted { $0.date > $1.date }
-        }
-        isLoaded = true
+            isLoaded = true
+        } catch {}
     }
 
     func entry(for code: Code) -> Entry? {
@@ -93,21 +92,6 @@ final class RecentStore {
 
     private func save() {
         guard isLoaded else { return }
-        do {
-            if entries.isEmpty {
-                try? FileManager.default.removeItem(at: file)
-                return
-            }
-            try FileManager.default.createDirectory(
-                at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
-            try JSONEncoder().encode(entries).write(to: file, options: [.atomic, .completeFileProtection])
-            // Writing replaces the file, and with it this mark.
-            var url = file
-            var values = URLResourceValues()
-            values.isExcludedFromBackup = true
-            try url.setResourceValues(values)
-        } catch {
-            // The list in memory still works. The message could hold nothing useful to a person.
-        }
+        if entries.isEmpty { file.delete() } else { file.write(entries) }
     }
 }

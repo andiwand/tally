@@ -7,8 +7,11 @@ struct ScannerView: View {
     var isCovered: Bool
     var choosePhoto: () -> Void
     var openRecent: () -> Void
+    var openCount: () -> Void
 
     @Environment(Preferences.self) private var preferences
+    @Environment(CountStore.self) private var counts
+    @Environment(ProductNames.self) private var names
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var layout = LayoutMemory()
     @State private var reads = 0
@@ -22,6 +25,7 @@ struct ScannerView: View {
     /// The camera is on the screen, live or frozen.
     private var hasCamera: Bool { model.photo == nil || model.isDemo }
     private var isLive: Bool { hasCamera && !model.isFrozen }
+    private var isCounting: Bool { model.mode == .count }
 
     var body: some View {
         GeometryReader { geometry in
@@ -61,6 +65,11 @@ struct ScannerView: View {
         }
         .onChange(of: model.selected) { old, new in
             if old == nil, new != nil { reads += 1 }
+        }
+        .onChange(of: counts.total) { old, new in
+            guard isCounting, new > old else { return }
+            reads += 1
+            AccessibilityNotification.Announcement(String(localized: "\(new) counted")).post()
         }
         .onChange(of: model.tracker.tags.map(\.id)) { announce() }
         // The camera stops under another screen, and its light with it.
@@ -110,9 +119,9 @@ struct ScannerView: View {
                     Color.clear.contentShape(.rect)
                         .frame(width: max(box.width, 44), height: max(box.height, 44))
                         .position(x: box.midX, y: box.midY)
-                        .onTapGesture { model.open(tag.id) }
+                        .onTapGesture { tap(tag) }
                         .accessibilityHidden(true)
-                    TagButton(reading: reading) { model.open(tag.id) }
+                    TagButton(reading: reading, count: count(of: reading)) { tap(tag) }
                         .frame(width: frame.width, height: frame.height)
                         .position(x: frame.midX, y: frame.midY)
                 }
@@ -122,7 +131,18 @@ struct ScannerView: View {
     }
 
     private func reading(_ tag: TagTracker.Tag) -> Reading {
-        model.reading(tag.code.code, cleansLinks: preferences.cleansLinks)
+        model.reading(tag.code.code, cleansLinks: preferences.cleansLinks, names: names.names)
+    }
+
+    /// While counting, a tap adds one more. What can't be counted opens as always.
+    private func tap(_ tag: TagTracker.Tag) {
+        let code = tag.code.code
+        if isCounting, Content(code).itemKey(code) != nil { counts.add(code) } else { model.open(tag.id) }
+    }
+
+    private func count(of reading: Reading) -> Int? {
+        guard isCounting, let key = reading.countKey else { return nil }
+        return counts.count(of: key)
     }
 
     /// At most six, the nearest to the middle. An open one always stays.
@@ -135,12 +155,13 @@ struct ScannerView: View {
 
     private func place(_ tags: [TagTracker.Tag], in size: CGSize, insets: EdgeInsets) -> [Int: CGRect] {
         let top = insets.top + 64
-        let bottom = max(insets.bottom, 16) + (hasCamera ? 90 : 0)
+        let bottom = max(insets.bottom, 16) + (hasCamera ? 142 : 0)
         let bounds = CGRect(x: 8, y: top, width: size.width - 16, height: max(size.height - top - bottom, 44))
         let items = tags.map { tag in
             TagLayout.Item(
                 id: tag.id, box: tag.code.box,
-                size: TagButton.size(reading(tag), typeSize: typeSize, limit: bounds.width))
+                size: TagButton.size(
+                    reading(tag), count: count(of: reading(tag)), typeSize: typeSize, limit: bounds.width))
         }
         return layout.layout.place(items, in: bounds)
     }
@@ -200,19 +221,36 @@ struct ScannerView: View {
             .padding(.horizontal, 22)
             Spacer()
             if hasCamera {
+                ModeSwitch(mode: model.mode) { model.change(to: $0) }
+                    .padding(.bottom, 10)
                 HStack {
                     Button("From a photo", systemImage: "photo", action: choosePhoto)
                         .buttonStyle(GlassButtonStyle())
                     Spacer()
-                    Button {
-                        if count == 1, let only { model.open(only.id) } else if count > 1 { model.isFrozen = true }
-                    } label: {
-                        Circle().fill(.white).padding(7).overlay(Circle().stroke(.white, lineWidth: 4))
-                            .frame(width: 78, height: 78)
+                    if isCounting {
+                        Button(action: openCount) {
+                            RoundButton()
+                                .overlay {
+                                    Image(systemName: "list.bullet").font(.title2.weight(.semibold))
+                                        .foregroundStyle(.black)
+                                }
+                        }
+                        .accessibilityLabel("Show the list")
+                        .accessibilityIdentifier("list")
+                    } else {
+                        Button {
+                            if count == 1, let only {
+                                model.open(only.id)
+                            } else if count > 1 {
+                                model.isFrozen = true
+                            }
+                        } label: {
+                            RoundButton()
+                        }
+                        .accessibilityLabel("Freeze the picture")
+                        .opacity(count == 0 || model.isFrozen ? 0.5 : 1)
+                        .disabled(count == 0 || model.isFrozen)
                     }
-                    .accessibilityLabel("Freeze the picture")
-                    .opacity(count == 0 || model.isFrozen ? 0.5 : 1)
-                    .disabled(count == 0 || model.isFrozen)
                     Spacer()
                     Button("Recent", systemImage: "clock", action: openRecent)
                         .buttonStyle(GlassButtonStyle())
@@ -227,7 +265,9 @@ struct ScannerView: View {
     @ViewBuilder private func hint(count: Int) -> some View {
         if model.photo?.codes.isEmpty == true {
             EmptyView()
-        } else if count > 1 {
+        } else if isCounting, counts.total > 0 {
+            Text("\(counts.total) counted")
+        } else if count > 1, !isCounting {
             Text("\(count) codes. Tap one.")
         } else if !hasCamera {
             Text("From a photo")
@@ -238,16 +278,57 @@ struct ScannerView: View {
 
     /// VoiceOver speaks each new code once.
     private func announce() {
-        guard UIAccessibility.isVoiceOverRunning, isLive else { return }
+        guard UIAccessibility.isVoiceOverRunning, isLive, !isCounting else { return }
         for code in model.unspoken() {
-            let reading = model.reading(code, cleansLinks: preferences.cleansLinks)
+            let reading = model.reading(code, cleansLinks: preferences.cleansLinks, names: names.names)
             AccessibilityNotification.Announcement("\(reading.kind): \(reading.tag)").post()
         }
     }
 }
 
+/// The large button of the camera.
+private struct RoundButton: View {
+    var body: some View {
+        Circle().fill(.white).padding(7).overlay(Circle().stroke(.white, lineWidth: 4))
+            .frame(width: 78, height: 78)
+    }
+}
+
+/// Scan one code, or count many.
+private struct ModeSwitch: View {
+    let mode: ScanModel.Mode
+    let change: (ScanModel.Mode) -> Void
+
+    var body: some View {
+        HStack(spacing: 0) {
+            ForEach(ScanModel.Mode.allCases, id: \.self) { item in
+                Button {
+                    change(item)
+                } label: {
+                    Text(item == .scan ? "Scan" : "Count")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(item == mode ? .black : .white)
+                        .padding(.horizontal, 18)
+                        .frame(minWidth: 84, minHeight: 36)
+                        .background(item == mode ? .white : .clear, in: .capsule)
+                        .frame(minHeight: 44)
+                        .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("mode-" + item.rawValue)
+                .accessibilityAddTraits(item == mode ? .isSelected : [])
+            }
+        }
+        .padding(.horizontal, 4)
+        .background(.ultraThinMaterial, in: .capsule)
+        .environment(\.colorScheme, .dark)
+    }
+}
+
 struct TagButton: View {
     let reading: Reading
+    /// While counting: how many so far.
+    var count: Int?
     let action: () -> Void
 
     var body: some View {
@@ -255,7 +336,9 @@ struct TagButton: View {
             HStack(spacing: 8) {
                 Image(systemName: reading.icon)
                 Text(reading.tag).layoutPriority(1)
-                if let detail = reading.tagDetail {
+                if let count {
+                    Text(verbatim: "× \(count)").foregroundStyle(Color.berry).layoutPriority(2)
+                } else if let detail = reading.tagDetail {
                     Text(detail).font(.footnote).opacity(0.7)
                 }
             }
@@ -269,13 +352,13 @@ struct TagButton: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("tag")
-        .accessibilityLabel(Text(verbatim: [reading.kind, reading.tag, reading.tagDetail ?? ""]
+        .accessibilityLabel(Text(verbatim: [reading.kind, reading.tag, count.map(String.init) ?? reading.tagDetail ?? ""]
             .filter { !$0.isEmpty }.joined(separator: ", ")))
-        .accessibilityHint("Reads the code")
+        .accessibilityHint(count == nil ? Text("Reads the code") : Text("Adds one"))
     }
 
     /// Its size, needed before it is drawn to find a free place.
-    static func size(_ reading: Reading, typeSize: DynamicTypeSize, limit: CGFloat) -> CGSize {
+    static func size(_ reading: Reading, count: Int?, typeSize: DynamicTypeSize, limit: CGFloat) -> CGSize {
         let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(typeSize))
         func font(_ style: UIFont.TextStyle, _ weight: UIFont.Weight) -> UIFont {
             let size = UIFont.preferredFont(forTextStyle: style, compatibleWith: traits).pointSize
@@ -286,7 +369,9 @@ struct TagButton: View {
         }
         let main = font(.subheadline, .semibold)
         var total = 22 + main.pointSize * 1.5 + 8 + width(reading.tag, main) + 4
-        if let detail = reading.tagDetail { total += 8 + width(detail, font(.footnote, .regular)) + 2 }
+        if let count {
+            total += 8 + width("× \(count)", main) + 2
+        } else if let detail = reading.tagDetail { total += 8 + width(detail, font(.footnote, .regular)) + 2 }
         return CGSize(width: min(total.rounded(.up), limit), height: max(44, main.lineHeight + 20))
     }
 }

@@ -21,6 +21,16 @@
         }
       }
     },
+    "%lld counted" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld gezählt"
+          }
+        }
+      }
+    },
     "%lld in the address" : {
       "localizations" : {
         "de" : {
@@ -37,6 +47,96 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%lld weggelassen"
+          }
+        }
+      }
+    },
+    "%lld medicines" : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Medikament"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Medikamente"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld medicine"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld medicines"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld names, on this phone only." : {
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Name, nur auf diesem Gerät."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Namen, nur auf diesem Gerät."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld name, on this phone only."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld names, on this phone only."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld prescriptions" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld Rezepte"
           }
         }
       }
@@ -101,12 +201,52 @@
         }
       }
     },
+    "A phone contract" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Mobilfunkvertrag"
+          }
+        }
+      }
+    },
+    "A point on the map. Maps may load it from the internet." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Punkt auf der Karte. Die Karten-App lädt ihn eventuell aus dem Internet."
+          }
+        }
+      }
+    },
+    "A prescription" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Rezept"
+          }
+        }
+      }
+    },
     "A short link. It doesn’t say where it leads." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ein Kurzlink. Er verrät nicht, wohin er führt."
+          }
+        }
+      }
+    },
+    "A short number. Calls and messages to it can cost more." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Kurznummer. Anrufe und Nachrichten dorthin können mehr kosten."
           }
         }
       }
@@ -121,12 +261,62 @@
         }
       }
     },
+    "Account" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Konto"
+          }
+        }
+      }
+    },
+    "Activation code" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktivierungscode"
+          }
+        }
+      }
+    },
+    "Add to a password app" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zu einer Passwort-App hinzufügen"
+          }
+        }
+      }
+    },
+    "Add to calendar" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Kalender hinzufügen"
+          }
+        }
+      }
+    },
     "Add to contacts" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zu Kontakten hinzufügen"
+          }
+        }
+      }
+    },
+    "Added to the calendar." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Kalender eingetragen."
           }
         }
       }
@@ -141,12 +331,52 @@
         }
       }
     },
+    "Adds one" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zählt eins dazu"
+          }
+        }
+      }
+    },
     "All of it" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Alles"
+          }
+        }
+      }
+    },
+    "An entry for a calendar. Nothing is saved until you add it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Eintrag für den Kalender. Gespeichert wird erst beim Hinzufügen."
+          }
+        }
+      }
+    },
+    "As the plan was on the day it was printed. The code doesn’t say what changed since." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So war der Plan am Tag des Ausdrucks. Was sich seither geändert hat, sagt der Code nicht."
+          }
+        }
+      }
+    },
+    "At 0, the line goes away." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bei 0 verschwindet die Zeile."
           }
         }
       }
@@ -167,6 +397,116 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zurück zur Kamera"
+          }
+        }
+      }
+    },
+    "Batch" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Charge"
+          }
+        }
+      }
+    },
+    "Best before" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haltbar bis"
+          }
+        }
+      }
+    },
+    "Best before %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haltbar bis %@"
+          }
+        }
+      }
+    },
+    "Best before: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Haltbar bis: %@"
+          }
+        }
+      }
+    },
+    "Boarding pass" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bordkarte"
+          }
+        }
+      }
+    },
+    "Booking code" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buchungscode"
+          }
+        }
+      }
+    },
+    "Call" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anrufen"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        }
+      }
+    },
+    "Cash register" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kasse"
+          }
+        }
+      }
+    },
+    "Change the name" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namen ändern"
+          }
+        }
+      }
+    },
+    "Choose a file" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datei auswählen"
           }
         }
       }
@@ -207,6 +547,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Schließen"
+          }
+        }
+      }
+    },
+    "Code" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code"
           }
         }
       }
@@ -291,6 +641,16 @@
         }
       }
     },
+    "Copy code" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code kopieren"
+          }
+        }
+      }
+    },
     "Copy for my bank" : {
       "localizations" : {
         "de" : {
@@ -307,6 +667,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Namen kopieren"
+          }
+        }
+      }
+    },
+    "Copy number" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nummer kopieren"
           }
         }
       }
@@ -331,12 +701,42 @@
         }
       }
     },
+    "Count" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zählen"
+          }
+        }
+      }
+    },
+    "Count codes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codes zählen"
+          }
+        }
+      }
+    },
     "Cyrillic" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "kyrillisch"
+          }
+        }
+      }
+    },
+    "Date" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Datum"
           }
         }
       }
@@ -357,6 +757,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Löschen nach"
+          }
+        }
+      }
+    },
+    "Delete all names" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Namen löschen"
           }
         }
       }
@@ -391,12 +801,42 @@
         }
       }
     },
-    "Deleted after %@ unless pinned. Payments and Wi-Fi are kept only when you pin them." : {
+    "Delete the list" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aufbewahrt: %@, angeheftet auch länger. Zahlungen und WLAN bleiben nur angeheftet."
+            "value" : "Liste löschen"
+          }
+        }
+      }
+    },
+    "Delete the names you gave to products?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die vergebenen Produktnamen löschen?"
+          }
+        }
+      }
+    },
+    "Delete this list and start again?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Liste löschen und neu beginnen?"
+          }
+        }
+      }
+    },
+    "Deleted after %@ unless pinned. Payments, Wi-Fi and other private codes are kept only when you pin them." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aufbewahrt: %@, angeheftet auch länger. Zahlungen, WLAN und andere private Codes bleiben nur angeheftet."
           }
         }
       }
@@ -411,12 +851,92 @@
         }
       }
     },
+    "Each code that comes into view adds one. Payments, Wi-Fi and other private codes are left out." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jeder Code, der ins Bild kommt, zählt eins dazu. Zahlungen, WLAN und andere private Codes bleiben außen vor."
+          }
+        }
+      }
+    },
     "Encrypted" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Verschlüsselt"
+          }
+        }
+      }
+    },
+    "End" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ende"
+          }
+        }
+      }
+    },
+    "Evening" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abends"
+          }
+        }
+      }
+    },
+    "Event" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Termin"
+          }
+        }
+      }
+    },
+    "Expires" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läuft ab"
+          }
+        }
+      }
+    },
+    "Expires %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läuft ab: %@"
+          }
+        }
+      }
+    },
+    "Expires: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Läuft ab: %@"
+          }
+        }
+      }
+    },
+    "For" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für"
           }
         }
       }
@@ -451,6 +971,26 @@
         }
       }
     },
+    "Give it a name" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namen vergeben"
+          }
+        }
+      }
+    },
+    "Gives the text of every code in a picture or a PDF, from top to bottom. Nothing is opened or kept." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gibt den Text jedes Codes in einem Bild oder PDF zurück, von oben nach unten. Nichts wird geöffnet oder behalten."
+          }
+        }
+      }
+    },
     "Greek" : {
       "localizations" : {
         "de" : {
@@ -481,12 +1021,12 @@
         }
       }
     },
-    "Hide the password" : {
+    "Hide: %@" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Passwort verbergen"
+            "value" : "Verbergen: %@"
           }
         }
       }
@@ -583,6 +1123,26 @@
         }
       }
     },
+    "Key" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schlüssel"
+          }
+        }
+      }
+    },
+    "Kind" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Art"
+          }
+        }
+      }
+    },
     "Kind of code" : {
       "localizations" : {
         "de" : {
@@ -623,12 +1183,122 @@
         }
       }
     },
+    "Made on" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hergestellt am"
+          }
+        }
+      }
+    },
     "Mail" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "E-Mail"
+          }
+        }
+      }
+    },
+    "Medication plan" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medikationsplan"
+          }
+        }
+      }
+    },
+    "Medicine number (PZN)" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arzneimittelnummer (PZN)"
+          }
+        }
+      }
+    },
+    "Medicine pack" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arzneipackung"
+          }
+        }
+      }
+    },
+    "Medicine: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Medikamente: %@"
+          }
+        }
+      }
+    },
+    "Message" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nachricht"
+          }
+        }
+      }
+    },
+    "Morning" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Morgens"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        }
+      }
+    },
+    "Names of products" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namen von Produkten"
+          }
+        }
+      }
+    },
+    "Night" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zur Nacht"
+          }
+        }
+      }
+    },
+    "No app on this device opens it. It can be copied instead." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine App auf diesem Gerät öffnet das. Kopieren geht trotzdem."
           }
         }
       }
@@ -663,6 +1333,16 @@
         }
       }
     },
+    "Noon" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mittags"
+          }
+        }
+      }
+    },
     "Not encrypted" : {
       "localizations" : {
         "de" : {
@@ -673,12 +1353,52 @@
         }
       }
     },
+    "Notes" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notizen"
+          }
+        }
+      }
+    },
+    "Nothing counted yet" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nichts gezählt"
+          }
+        }
+      }
+    },
+    "Nothing found" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts gefunden"
+          }
+        }
+      }
+    },
     "Nothing here yet" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Noch nichts hier"
+          }
+        }
+      }
+    },
+    "Nothing is called until you say so." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Angerufen wird erst nach dem Antippen."
           }
         }
       }
@@ -703,6 +1423,26 @@
         }
       }
     },
+    "Number" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anzahl"
+          }
+        }
+      }
+    },
+    "One-time password" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einmalpasswort"
+          }
+        }
+      }
+    },
     "Open Settings" : {
       "localizations" : {
         "de" : {
@@ -713,12 +1453,62 @@
         }
       }
     },
+    "Open in Maps" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Karten öffnen"
+          }
+        }
+      }
+    },
     "Open link" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Link öffnen"
+          }
+        }
+      }
+    },
+    "Opens the camera to count many codes in a row." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet die Kamera, um viele Codes nacheinander zu zählen."
+          }
+        }
+      }
+    },
+    "Opens the camera to read a code." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffnet die Kamera, um einen Code zu lesen."
+          }
+        }
+      }
+    },
+    "Page %lld of %lld. The other pages have codes of their own." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seite %1$lld von %2$lld. Die anderen Seiten haben eigene Codes."
+          }
+        }
+      }
+    },
+    "Passenger" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passagier"
           }
         }
       }
@@ -749,6 +1539,26 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Telefon"
+          }
+        }
+      }
+    },
+    "Phone number" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Telefonnummer"
+          }
+        }
+      }
+    },
+    "Picture" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bild"
           }
         }
       }
@@ -803,6 +1613,16 @@
         }
       }
     },
+    "Place" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ort"
+          }
+        }
+      }
+    },
     "Plain text, nothing to open." : {
       "localizations" : {
         "de" : {
@@ -823,12 +1643,52 @@
         }
       }
     },
+    "Position" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position"
+          }
+        }
+      }
+    },
     "Postal address" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anschrift"
+          }
+        }
+      }
+    },
+    "Prescription" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rezept"
+          }
+        }
+      }
+    },
+    "Printed by" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausgedruckt von"
+          }
+        }
+      }
+    },
+    "Printed on" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausgedruckt am"
           }
         }
       }
@@ -863,12 +1723,72 @@
         }
       }
     },
+    "Product pack" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Packung"
+          }
+        }
+      }
+    },
+    "Puts a contract on a phone, in Settings under Mobile Service. It often works only once." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bringt einen Vertrag auf ein Gerät, in den Einstellungen unter „Mobilfunk“. Oft klappt das nur einmal."
+          }
+        }
+      }
+    },
+    "Read the codes in ${picture}" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codes in ${picture} lesen"
+          }
+        }
+      }
+    },
+    "Read the codes in a picture" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codes in einem Bild lesen"
+          }
+        }
+      }
+    },
     "Reads the code" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Liest den Code"
+          }
+        }
+      }
+    },
+    "Receipt" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kassenbon"
+          }
+        }
+      }
+    },
+    "Receipt number" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belegnummer"
           }
         }
       }
@@ -923,6 +1843,56 @@
         }
       }
     },
+    "Remind me before" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorher erinnern"
+          }
+        }
+      }
+    },
+    "Repeats" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wiederholt sich"
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichern"
+          }
+        }
+      }
+    },
+    "Scan" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scannen"
+          }
+        }
+      }
+    },
+    "Scan a code" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Code scannen"
+          }
+        }
+      }
+    },
     "Scanning" : {
       "localizations" : {
         "de" : {
@@ -939,6 +1909,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Im Web suchen"
+          }
+        }
+      }
+    },
+    "Seat %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Platz %@"
           }
         }
       }
@@ -963,6 +1943,16 @@
         }
       }
     },
+    "Serial number" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seriennummer"
+          }
+        }
+      }
+    },
     "Settings" : {
       "localizations" : {
         "de" : {
@@ -983,6 +1973,36 @@
         }
       }
     },
+    "Share list" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liste teilen"
+          }
+        }
+      }
+    },
+    "Shipment" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sendung"
+          }
+        }
+      }
+    },
+    "Shipment number" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sendungsnummer"
+          }
+        }
+      }
+    },
     "Show the code large" : {
       "localizations" : {
         "de" : {
@@ -993,12 +2013,42 @@
         }
       }
     },
-    "Show the password" : {
+    "Show the list" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Passwort zeigen"
+            "value" : "Liste zeigen"
+          }
+        }
+      }
+    },
+    "Show: %@" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigen: %@"
+          }
+        }
+      }
+    },
+    "Shown in the time of this phone" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In der Zeit dieses Geräts angegeben"
+          }
+        }
+      }
+    },
+    "Signed by a cash register, by the rules of this country: %@. The signature isn’t checked here." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Von einer Registrierkasse signiert, nach den Regeln dieses Landes: %@. Die Signatur wird hier nicht geprüft."
           }
         }
       }
@@ -1013,12 +2063,72 @@
         }
       }
     },
+    "Start" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beginn"
+          }
+        }
+      }
+    },
+    "Start a new count" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neu zählen"
+          }
+        }
+      }
+    },
+    "Subject" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Betreff"
+          }
+        }
+      }
+    },
+    "Tap a line to correct its number or to give it a name." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Zeile antippen, um die Anzahl zu ändern oder einen Namen zu vergeben."
+          }
+        }
+      }
+    },
     "Text" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Text"
+          }
+        }
+      }
+    },
+    "That is %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das ist %@."
+          }
+        }
+      }
+    },
+    "That was %@." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das war %@."
           }
         }
       }
@@ -1103,12 +2213,42 @@
         }
       }
     },
+    "The code holds no expiry date and no name." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Code enthält kein Ablaufdatum und keinen Namen."
+          }
+        }
+      }
+    },
+    "The code is the key, it doesn’t say what is prescribed. Whoever has it can collect the medicine." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Code ist der Schlüssel, er sagt nicht, was verordnet ist. Wer ihn hat, kann das Medikament abholen."
+          }
+        }
+      }
+    },
     "The code leaves the amount open. Nothing is paid here; your bank app does that." : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Der Code lässt den Betrag offen. Hier wird nichts bezahlt, das macht die Bank-App."
+          }
+        }
+      }
+    },
+    "The key for the second step of a sign-in. Whoever has it can make the same codes." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Schlüssel für den zweiten Schritt einer Anmeldung. Wer ihn hat, kann dieselben Codes erzeugen."
           }
         }
       }
@@ -1125,6 +2265,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The letter “%1$@” here is %2$@. It looks like the Latin “%3$@”."
+          }
+        }
+      }
+    },
+    "The mail is ready to read before you send it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die E-Mail lässt sich vor dem Senden lesen."
+          }
+        }
+      }
+    },
+    "The message is ready to read before you send it." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Nachricht lässt sich vor dem Senden lesen."
+          }
+        }
+      }
+    },
+    "The name shows up wherever this product is scanned. It stays on this phone." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Name erscheint überall, wo dieses Produkt gescannt wird. Er bleibt auf diesem Gerät."
           }
         }
       }
@@ -1165,6 +2335,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Die Nummer einer Zeitung oder Zeitschrift (ISSN)."
+          }
+        }
+      }
+    },
+    "The number of a parcel or pallet (SSCC). Only the sender and the carrier know more." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Nummer eines Pakets oder einer Palette (SSCC). Mehr wissen nur Absender und Spedition."
           }
         }
       }
@@ -1215,6 +2395,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Dieses Gerät ist schon in dem Netz."
+          }
+        }
+      }
+    },
+    "Time zone" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitzone"
           }
         }
       }
@@ -1309,6 +2499,26 @@
         }
       }
     },
+    "Weight" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gewicht"
+          }
+        }
+      }
+    },
+    "What do you call it?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie soll es heißen?"
+          }
+        }
+      }
+    },
     "What you scan shows up here for %@, on this phone only." : {
       "localizations" : {
         "de" : {
@@ -1319,12 +2529,72 @@
         }
       }
     },
+    "Which one?" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Welcher Eintrag?"
+          }
+        }
+      }
+    },
+    "Whoever has the name and the booking code can often change the booking." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wer den Namen und den Buchungscode hat, kann die Buchung oft ändern."
+          }
+        }
+      }
+    },
     "Wi-Fi" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "WLAN"
+          }
+        }
+      }
+    },
+    "With * or #, dialling it can change settings of the phone or the contract." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit * oder # kann das Wählen Einstellungen des Geräts oder des Vertrags ändern."
+          }
+        }
+      }
+    },
+    "Write mail" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-Mail schreiben"
+          }
+        }
+      }
+    },
+    "Write message" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nachricht schreiben"
+          }
+        }
+      }
+    },
+    "Yes. How often has to be set in the calendar." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ja. Wie oft, muss im Kalender eingestellt werden."
           }
         }
       }

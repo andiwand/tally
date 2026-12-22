@@ -11,9 +11,12 @@ struct ContentView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(Preferences.self) private var preferences
     @Environment(RecentStore.self) private var recent
+    @Environment(CountStore.self) private var counts
+    @Environment(ProductNames.self) private var names
     @State private var model = ScanModel()
     @State private var access = Self.currentAccess()
     @State private var showsRecent = false
+    @State private var showsCount = false
     @State private var showsPhotos = false
     @State private var pickedItem: PhotosPickerItem?
 
@@ -21,8 +24,8 @@ struct ContentView: View {
         Group {
             if model.photo != nil || access == .ready {
                 ScannerView(
-                    model: model, isCovered: showsRecent, choosePhoto: { showsPhotos = true },
-                    openRecent: { showsRecent = true })
+                    model: model, isCovered: showsRecent || showsCount, choosePhoto: { showsPhotos = true },
+                    openRecent: { showsRecent = true }, openCount: { showsCount = true })
             } else {
                 welcome
             }
@@ -37,10 +40,15 @@ struct ContentView: View {
             }
         }
         .sheet(isPresented: $showsRecent) { RecentView() }
+        .sheet(isPresented: $showsCount) { CountView() }
         .onChange(of: scenePhase, initial: true) { _, phase in
             if phase == .active {
                 access = Self.currentAccess()
                 recent.load()
+                names.load()
+                counts.load()
+                model.counts = counts
+                model.forgetReadings()
                 recent.deleteOld(days: preferences.keepDays)
             } else {
                 // The system turns the light off as well.
@@ -59,7 +67,6 @@ struct ContentView: View {
         #endif
     }
 
-    /// A picture that cannot be opened has no code either, and gets the same answer.
     private func show(_ data: Data?) async {
         let photo = await PhotoReader.read(data ?? Data())
         model.show(photo ?? Photo(image: UIImage(), codes: []))

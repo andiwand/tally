@@ -10,6 +10,11 @@ What changed for people who use Tally, newest first. Each platform is released o
   plus copy, share and the code in large.
 - iOS: links open without their trackers, and look-alike letters are pointed out.
 - iOS: Recent keeps what was read for up to 30 days, on the phone only. Pin a code to keep it.
+- iOS: medicine and food packs: expiry date, batch and serial number, with a reminder for the calendar.
+- iOS: also medication plans, prescriptions, boarding passes, events, receipts, phone numbers, messages,
+  mails, places, one-time passwords, eSIMs, and Swiss and Czech payments.
+- iOS: count many codes in a row, with tally strokes, own names for products, and the list as CSV.
+- iOS: search in Recent.
 - iOS: English and German, light and dark, VoiceOver and large type.
 - The project: the plan, and an empty app for Android that builds.
 - The logo: a label with a code on top and what it says below.

@@ -16,6 +16,16 @@ enum CodeImage {
             filter.message = Data(code.payload.utf8)
             filter.correctionLevel = "M"
             return png(filter.outputImage)
+        case .aztec:
+            guard let message = code.payload.data(using: .isoLatin1) else { return nil }
+            let filter = CIFilter.aztecCodeGenerator()
+            filter.message = message
+            return png(filter.outputImage)
+        case .pdf417:
+            guard let message = code.payload.data(using: .isoLatin1) else { return nil }
+            let filter = CIFilter.pdf417BarcodeGenerator()
+            filter.message = message
+            return png(filter.outputImage)
         case .code128:
             guard let message = code.payload.data(using: .ascii) else { return nil }
             let filter = CIFilter.code128BarcodeGenerator()

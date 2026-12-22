@@ -3,7 +3,9 @@ import SwiftUI
 struct SettingsView: View {
     @Environment(Preferences.self) private var preferences
     @Environment(RecentStore.self) private var recent
+    @Environment(ProductNames.self) private var names
     @State private var asksToDelete = false
+    @State private var asksToDeleteNames = false
 
     var body: some View {
         @Bindable var preferences = preferences
@@ -28,6 +30,21 @@ struct SettingsView: View {
                 Text("Recent")
             } footer: {
                 Text("Pinned codes go too when you delete everything.")
+            }
+            if !names.names.isEmpty {
+                Section {
+                    Button("Delete all names", role: .destructive) { asksToDeleteNames = true }
+                        .confirmationDialog(
+                            "Delete the names you gave to products?", isPresented: $asksToDeleteNames,
+                            titleVisibility: .visible
+                        ) {
+                            Button("Delete all names", role: .destructive) { names.deleteAll() }
+                        }
+                } header: {
+                    Text("Names of products")
+                } footer: {
+                    Text("\(names.names.count) names, on this phone only.")
+                }
             }
             Section("About") {
                 Link(destination: URL(string: "https://github.com/andiwand/tally")!) {

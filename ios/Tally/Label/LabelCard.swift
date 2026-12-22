@@ -19,11 +19,16 @@ struct LabelCard<Header: View>: View {
 
     @Environment(Preferences.self) private var preferences
     @Environment(RecentStore.self) private var recent
+    @Environment(ProductNames.self) private var names
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.scenePhase) private var scenePhase
     @State private var showsSecrets = false
     @State private var showsLarge = false
     @State private var contact: ContactCard?
+    @State private var calendarEntry: CalendarEntry?
+    @State private var asksForEntry = false
+    @State private var asksForName = false
+    @State private var newName = ""
     @State private var shared: SharedText?
     @State private var message: String?
 
@@ -61,6 +66,21 @@ struct LabelCard<Header: View>: View {
             if let image { LargeCodeView(code: code, image: image, reading: reading) }
         }
         .sheet(item: $contact) { ContactSheet(card: $0).ignoresSafeArea() }
+        .sheet(item: $calendarEntry) { entry in
+            CalendarSheet(entry: entry) { say(String(localized: "Added to the calendar.")) }.ignoresSafeArea()
+        }
+        .confirmationDialog("Which one?", isPresented: $asksForEntry, titleVisibility: .visible) {
+            if case .addToCalendar(let entries) = reading.action {
+                ForEach(entries) { entry in Button(entry.label) { calendarEntry = entry } }
+            }
+        }
+        .alert("What do you call it?", isPresented: $asksForName) {
+            TextField("Name", text: $newName)
+            Button("Save") { if let key = reading.itemKey { names.set(newName, for: key) } }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("The name shows up wherever this product is scanned. It stays on this phone.")
+        }
         .sheet(item: $shared) { ShareSheet(items: [$0.text]).presentationDetents([.medium, .large]) }
     }
 
@@ -151,7 +171,7 @@ struct LabelCard<Header: View>: View {
 
     private var rows: some View {
         VStack(spacing: 0) {
-            ForEach(reading.rows) { row in
+            ForEach(Array(reading.rows.enumerated()), id: \.offset) { _, row in
                 Divider().overlay(Color.line)
                 let layout =
                     typeSize.isAccessibilitySize
@@ -177,7 +197,7 @@ struct LabelCard<Header: View>: View {
                     .fontWeight(.medium)
                     .accessibilityLabel(showsSecrets ? Text(row.value) : Text("Hidden"))
                 Button(
-                    showsSecrets ? "Hide the password" : "Show the password",
+                    showsSecrets ? "Hide: \(row.name)" : "Show: \(row.name)",
                     systemImage: showsSecrets ? "eye.slash" : "eye"
                 ) { showsSecrets.toggle() }
                 .labelStyle(.iconOnly)
@@ -198,12 +218,18 @@ struct LabelCard<Header: View>: View {
 
     private var actions: some View {
         HStack(spacing: 9) {
-            Button(reading.actionName) { act() }.buttonStyle(MainButtonStyle())
+            Button(actionName) { act() }.buttonStyle(MainButtonStyle())
                 .accessibilityIdentifier("action")
             Menu {
                 Button("Copy", systemImage: "doc.on.doc") { copy(reading.copyText) }
                 Button("Share", systemImage: "square.and.arrow.up") {
                     shared = SharedText(text: reading.copyText)
+                }
+                if let key = reading.itemKey {
+                    Button(names[key] == nil ? "Give it a name" : "Change the name", systemImage: "pencil") {
+                        newName = names[key] ?? ""
+                        asksForName = true
+                    }
                 }
                 if image != nil {
                     Button("Show the code large", systemImage: "arrow.up.left.and.arrow.down.right") {
@@ -239,12 +265,25 @@ struct LabelCard<Header: View>: View {
 
     // MARK: What the button does
 
+    /// The code can't always be drawn again.
+    private var actionName: String {
+        reading.action == .showCode && image == nil ? String(localized: "Copy text") : reading.actionName
+    }
+
     private func act() {
         switch reading.action {
-        case .open(let url): UIApplication.shared.open(url)
+        case .open(let url):
+            Task {
+                if await !UIApplication.shared.open(url) {
+                    say(String(localized: "No app on this device opens it. It can be copied instead."))
+                }
+            }
         case .copy(let text): copy(text)
         case .add(let card): contact = card
         case .search(let words): Task { await WebSearch.open(words) }
+        case .showCode: if image == nil { copy(reading.copyText) } else { showsLarge = true }
+        case .addToCalendar(let entries):
+            if entries.count == 1 { calendarEntry = entries[0] } else { asksForEntry = true }
         case .join(let wifi): Task { say(await WifiJoiner.join(wifi)) }
         }
     }

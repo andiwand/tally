@@ -4,6 +4,13 @@ import SwiftUI
 /// What the first screen shows: the live picture, a frozen one or a photo, and the open label.
 @MainActor @Observable
 final class ScanModel {
+    enum Mode: String, CaseIterable { case scan, count }
+
+    /// Set with `change(to:)`.
+    private(set) var mode = Mode.scan
+    /// Where codes are counted in the mode `count`.
+    @ObservationIgnored var counts: CountStore?
+    @ObservationIgnored private var gate = CountGate()
     var tracker = TagTracker()
     var photo: Photo?
     /// For the store pictures: a photo stands in for the camera (screenshots/README.md).
@@ -19,6 +26,7 @@ final class ScanModel {
 
     @ObservationIgnored private var readings: [Code: Reading] = [:]
     @ObservationIgnored private var readingsAreClean = true
+    @ObservationIgnored private var readingsNames: [String: String] = [:]
     @ObservationIgnored private var announced: Set<Code> = []
     @ObservationIgnored private var expiry: Task<Void, Never>?
 
@@ -28,6 +36,22 @@ final class ScanModel {
         guard !isFrozen, photo == nil else { return }
         tracker.update(seen, at: Self.now)
         expireSoon()
+        if mode == .count {
+            for tag in gate.new(tracker.tags, at: Self.now) { counts?.add(tag.code.code) }
+        }
+    }
+
+    func change(to mode: Mode) {
+        guard mode != self.mode else { return }
+        self.mode = mode
+        gate = CountGate()
+        if photo == nil { isFrozen = false }
+        countPhoto()
+    }
+
+    private func countPhoto() {
+        guard mode == .count, let photo else { return }
+        for seen in photo.codes { counts?.add(seen.code) }
     }
 
     private func expireSoon() {
@@ -43,14 +67,17 @@ final class ScanModel {
     private static var now: TimeInterval { ProcessInfo.processInfo.systemUptime }
 
     /// The words for a code. Every frame asks for them, so they are kept.
-    func reading(_ code: Code, cleansLinks: Bool) -> Reading {
-        if cleansLinks != readingsAreClean || readings.count > 200 { readings = [:] }
-        readingsAreClean = cleansLinks
+    func reading(_ code: Code, cleansLinks: Bool, names: [String: String]) -> Reading {
+        if cleansLinks != readingsAreClean || names != readingsNames || readings.count > 200 { readings = [:] }
+        (readingsAreClean, readingsNames) = (cleansLinks, names)
         if let reading = readings[code] { return reading }
-        let reading = Reading(code, cleansLinks: cleansLinks)
+        let reading = Reading(code, cleansLinks: cleansLinks, names: names)
         readings[code] = reading
         return reading
     }
+
+    /// On a new day, "in 3 days" is no longer right.
+    func forgetReadings() { readings = [:] }
 
     /// The tags in a view of this size.
     func tags(in size: CGSize) -> [TagTracker.Tag] {
@@ -104,6 +131,7 @@ final class ScanModel {
         isFrozen = false
         isLightOn = false
         self.photo = photo
+        countPhoto()
     }
 
     func leavePhoto() {

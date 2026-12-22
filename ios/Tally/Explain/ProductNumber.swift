@@ -15,6 +15,8 @@ struct ProductNumber: Equatable, Sendable {
     var digits: String
     /// In the groups in which they are printed.
     var grouped: String
+    /// With 14 digits, the same for every code that holds this number.
+    var gtin: String
     var symbologyName: String
     var isValid: Bool
     var range: Range
@@ -48,6 +50,9 @@ struct ProductNumber: Equatable, Sendable {
             full = String(text.dropFirst())
         default: return nil
         }
+        gtin =
+            code.symbology == .itf14
+            ? text : String(repeating: "0", count: 14 - full.count) + full
         isValid = Gtin.isValid(code.symbology == .itf14 ? text : full)
 
         let prefix = Int(full.prefix(3))!

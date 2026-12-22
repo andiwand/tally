@@ -64,28 +64,14 @@ struct ContactCard: Equatable, Sendable {
     }
 
     private mutating func readVCard(_ payload: String) {
-        // A long line goes on in the next one, after a space.
-        var text = payload.replacingOccurrences(of: "\r\n", with: "\n")
-            .replacingOccurrences(of: "\n ", with: "").replacingOccurrences(of: "\n\t", with: "")
-        if text.uppercased().contains("QUOTED-PRINTABLE") {
-            text = text.replacingOccurrences(of: "=\n", with: "")
-        }
-        for line in text.split(separator: "\n") {
-            guard let colon = line.firstIndex(of: ":") else { continue }
-            let head = line[..<colon].uppercased().split(separator: ";")
-            // "item1.TEL" is TEL in a group.
-            guard let name = head.first?.split(separator: ".").last else { continue }
-            var raw = String(line[line.index(after: colon)...])
-            if head.contains(where: { $0.hasSuffix("QUOTED-PRINTABLE") }) {
-                raw = raw.replacing(/=([0-9A-Fa-f]{2})/) { "%" + $0.1 }.removingPercentEncoding ?? raw
-            }
-            let parts = Fields.split(raw, at: ";").map {
+        for line in ContentLine.read(payload) {
+            let parts = Fields.split(line.raw, at: ";").map {
                 Fields.unescape($0, newlines: true).trimmingCharacters(in: .whitespacesAndNewlines)
             }
             func part(_ index: Int) -> String { index < parts.count ? parts[index] : "" }
-            let value = Fields.unescape(raw, newlines: true).trimmingCharacters(in: .whitespacesAndNewlines)
+            let value = line.text
             guard parts.contains(where: { !$0.isEmpty }) else { continue }
-            switch name {
+            switch line.name {
             case "N": (familyName, givenName) = (part(0), part(1))
             case "FN": fullName = value
             case "ORG": organization = parts.filter { !$0.isEmpty }.joined(separator: ", ")

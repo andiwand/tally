@@ -1,5 +1,6 @@
 import Contacts
 import ContactsUI
+import EventKitUI
 import NetworkExtension
 import SwiftUI
 import UniformTypeIdentifiers
@@ -75,6 +76,54 @@ struct ContactSheet: UIViewControllerRepresentable {
         func contactViewController(
             _ viewController: CNContactViewController, didCompleteWith contact: CNContact?
         ) { done() }
+    }
+}
+
+/// The form of iOS for a new calendar entry, filled in. The app needs no access to the calendar and
+/// never sees what is in it. Nothing is saved until the person does.
+struct CalendarSheet: UIViewControllerRepresentable {
+    let entry: CalendarEntry
+    var saved: () -> Void
+    @Environment(\.dismiss) private var dismiss
+
+    func makeUIViewController(context: Context) -> EKEventEditViewController {
+        let store = EKEventStore()
+        let event = EKEvent(eventStore: store)
+        event.title = entry.title
+        event.isAllDay = entry.isAllDay
+        event.timeZone = entry.isAllDay ? nil : entry.zone ?? .current
+        event.startDate = entry.start
+        event.endDate = entry.end
+        event.location = entry.place.isEmpty ? nil : entry.place
+        event.notes = entry.notes.isEmpty ? nil : entry.notes
+        if let alarm = entry.alarm { event.addAlarm(EKAlarm(relativeOffset: alarm)) }
+        if entry.repeatsDaily {
+            event.addRecurrenceRule(EKRecurrenceRule(recurrenceWith: .daily, interval: 1, end: nil))
+        }
+        let form = EKEventEditViewController()
+        form.eventStore = store
+        form.event = event
+        form.editViewDelegate = context.coordinator
+        return form
+    }
+
+    func updateUIViewController(_ controller: EKEventEditViewController, context: Context) {}
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator { isSaved in
+            if isSaved { saved() }
+            dismiss()
+        }
+    }
+
+    final class Coordinator: NSObject, @preconcurrency EKEventEditViewDelegate {
+        let done: (Bool) -> Void
+
+        init(done: @escaping (Bool) -> Void) { self.done = done }
+
+        @MainActor func eventEditViewController(
+            _ controller: EKEventEditViewController, didCompleteWith action: EKEventEditViewAction
+        ) { done(action == .saved) }
     }
 }
 

@@ -5,12 +5,30 @@ struct RecentView: View {
     @Environment(\.dismiss) private var dismiss
     @Environment(Preferences.self) private var preferences
     @Environment(RecentStore.self) private var recent
+    @Environment(ProductNames.self) private var names
+    @State private var search = ""
     @State private var opened: RecentStore.Entry?
 
     private var days: [(day: Date, entries: [RecentStore.Entry])] {
-        Dictionary(grouping: recent.entries) { Calendar.current.startOfDay(for: $0.date) }
+        Dictionary(grouping: recent.entries.filter(matches)) { Calendar.current.startOfDay(for: $0.date) }
             .sorted { $0.key > $1.key }
             .map { ($0.key, $0.value) }
+    }
+
+    /// Every word has to be there. What is private is found only by what the list shows of it.
+    private func matches(_ entry: RecentStore.Entry) -> Bool {
+        let words = search.split(whereSeparator: \.isWhitespace)
+        if words.isEmpty { return true }
+        let reading = reading(entry)
+        let text =
+            [reading.kind, reading.cover ?? ""]
+            + (reading.isPrivate ? [] : [reading.title, reading.copyText] + reading.rows.flatMap { [$0.name, $0.value] })
+        let all = text.joined(separator: "\n")
+        return words.allSatisfy { all.localizedStandardContains($0) }
+    }
+
+    private func reading(_ entry: RecentStore.Entry) -> Reading {
+        Reading(entry.code, cleansLinks: preferences.cleansLinks, names: names.names)
     }
 
     var body: some View {
@@ -32,7 +50,7 @@ struct RecentView: View {
             ScrollView {
                 LabelCard(
                     code: entry.code, image: entry.image,
-                    reading: Reading(entry.code, cleansLinks: preferences.cleansLinks), notes: false
+                    reading: reading(entry), notes: false
                 ) {}
                 .padding(.top, 14)
             }
@@ -57,6 +75,7 @@ struct RecentView: View {
 
     private var list: some View {
         List {
+            if days.isEmpty { Text("Nothing found").foregroundStyle(Color.quiet) }
             ForEach(days, id: \.day) { day, entries in
                 Section {
                     ForEach(entries) { entry in row(entry) }
@@ -67,14 +86,15 @@ struct RecentView: View {
             Section {
             } footer: {
                 Text(
-                    "Deleted after \(Preferences.span(preferences.keepDays)) unless pinned. Payments and Wi-Fi are kept only when you pin them."
+                    "Deleted after \(Preferences.span(preferences.keepDays)) unless pinned. Payments, Wi-Fi and other private codes are kept only when you pin them."
                 )
             }
         }
+        .searchable(text: $search, placement: .navigationBarDrawer(displayMode: .always))
     }
 
     private func row(_ entry: RecentStore.Entry) -> some View {
-        let reading = Reading(entry.code, cleansLinks: preferences.cleansLinks)
+        let reading = reading(entry)
         let time = entry.date.formatted(date: .omitted, time: .shortened)
         return Button {
             opened = entry

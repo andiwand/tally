@@ -297,13 +297,354 @@
     }
   },
   {
-    "name": "a one-time password secret is private",
+    "name": "a medicine pack",
+    "symbology": "dataMatrix",
+    "payload": "01040123456789011727033110K7204\u001d2158HX02917",
+    "kind": "pack",
+    "facts": {
+      "number": "04012345678901",
+      "expiry": "2027-03-31",
+      "batch": "K7204",
+      "serial": "58HX02917",
+      "bestBefore": "no",
+      "pzn": ""
+    }
+  },
+  {
+    "name": "a German medicine carries the PZN in its number",
+    "symbology": "dataMatrix",
+    "payload": "01041501234567821727030021A1",
+    "kind": "pack",
+    "facts": {
+      "pzn": "12345678",
+      "expiry": "2027-03-31",
+      "serial": "A1"
+    }
+  },
+  {
+    "name": "day 0 is the last day of the month",
+    "symbology": "dataMatrix",
+    "payload": "010401234567890117280200",
+    "kind": "pack",
+    "facts": {
+      "expiry": "2028-02-29"
+    }
+  },
+  {
+    "name": "a PPN code",
+    "symbology": "dataMatrix",
+    "payload": "[)>\u001e06\u001d9N111234567842\u001d1TA1234\u001dD270331\u001dSX9\u001e\u0004",
+    "kind": "pack",
+    "facts": {
+      "pzn": "12345678",
+      "batch": "A1234",
+      "expiry": "2027-03-31",
+      "serial": "X9",
+      "number": ""
+    }
+  },
+  {
+    "name": "the bars of a German medicine",
+    "symbology": "code39",
+    "payload": "-12345678",
+    "kind": "pack",
+    "facts": {
+      "pzn": "12345678"
+    }
+  },
+  {
+    "name": "a wrong PZN is text",
+    "symbology": "code39",
+    "payload": "-12345679",
+    "kind": "text"
+  },
+  {
+    "name": "cheese with a weight",
+    "symbology": "gs1DataBarExpanded",
+    "payload": "0104012345678901152701153103001250",
+    "kind": "pack",
+    "facts": {
+      "expiry": "2027-01-15",
+      "bestBefore": "yes",
+      "weight": "1.25"
+    }
+  },
+  {
+    "name": "bars of GS1 DataBar",
+    "symbology": "gs1DataBar",
+    "payload": "04012345678901",
+    "kind": "pack",
+    "facts": {
+      "number": "04012345678901",
+      "expiry": ""
+    }
+  },
+  {
+    "name": "a parcel between companies",
+    "symbology": "code128",
+    "payload": "00340123450000000017",
+    "kind": "pack",
+    "facts": {
+      "shipment": "340123450000000017",
+      "number": ""
+    }
+  },
+  {
+    "name": "fields as people print them",
+    "symbology": "dataMatrix",
+    "payload": "(01)04012345678901(17)270331(10)K7204",
+    "kind": "pack",
+    "facts": {
+      "batch": "K7204",
+      "expiry": "2027-03-31"
+    }
+  },
+  {
+    "name": "a wrong check digit is no pack",
+    "symbology": "dataMatrix",
+    "payload": "010401234567890217270331",
+    "kind": "text"
+  },
+  {
+    "name": "sixteen digits in a QR code are text",
     "symbology": "qr",
-    "payload": "otpauth://totp/Muster?secret=JBSWY3DPEHPK3PXP",
+    "payload": "0104012345678901",
+    "kind": "text"
+  },
+  {
+    "name": "a Swiss QR-bill",
+    "symbology": "qr",
+    "payload": "SPC\n0200\n1\nCH9300762011623852957\nK\nMuster AG\nBeispielweg 1\n8000 Zuerich\n\n\nCH\n\n\n\n\n\n\n\n1949.75\nCHF\n\n\n\n\n\n\n\nNON\n\nRechnung 118\nEPD",
+    "kind": "payment",
+    "private": true,
+    "facts": {
+      "name": "Muster AG",
+      "iban": "CH9300762011623852957",
+      "ibanValid": "yes",
+      "amount": "1949.75",
+      "currency": "CHF",
+      "reference": "Rechnung 118"
+    }
+  },
+  {
+    "name": "a Czech payment",
+    "symbology": "qr",
+    "payload": "SPD*1.0*ACC:CZ6508000000192000145399*AM:450.00*CC:CZK*MSG:FAKTURA 118*X-VS:118*",
+    "kind": "payment",
+    "private": true,
+    "facts": {
+      "iban": "CZ6508000000192000145399",
+      "ibanValid": "yes",
+      "amount": "450",
+      "currency": "CZK",
+      "reference": "FAKTURA 118\n118",
+      "name": ""
+    }
+  },
+  {
+    "name": "a medication plan",
+    "symbology": "dataMatrix",
+    "payload": "<MP v=\"025\" U=\"0123456789ABCDEF0123456789ABCDEF\" l=\"de-DE\"><P g=\"Anna\" f=\"Muster\" b=\"19660721\"/><A n=\"Praxis Dr. Beispiel\" t=\"2026-12-01T10:00:00\"/><S c=\"412\"><M p=\"1234567\" a=\"Beispielmittel\" f=\"TAB\" m=\"1\" v=\"1/2\" i=\"Mit Wasser~nüchtern\"><W w=\"Musterstoff\" s=\"50 mg\"/></M><M t=\"alle 3 Tage\"><W w=\"Teststoff\"/></M></S></MP>",
+    "kind": "plan",
+    "private": true,
+    "facts": {
+      "person": "Anna Muster",
+      "issuer": "Praxis Dr. Beispiel",
+      "printed": "2026-12-01",
+      "medicines": "Beispielmittel|01234567|50 mg|1-0-1/2-0|\nTeststoff|||0-0-0-0|alle 3 Tage",
+      "page": "1/1"
+    }
+  },
+  {
+    "name": "a broken medication plan is private text",
+    "symbology": "dataMatrix",
+    "payload": "<MP v=\"025\"><P",
+    "kind": "text",
+    "private": true
+  },
+  {
+    "name": "a prescription",
+    "symbology": "dataMatrix",
+    "payload": "{\"urls\":[\"Task/160.000.000.000.123.45/$accept?ac=0123456789abcdef0123456789abcdef\",\"Task/160.000.000.000.124.45/$accept?ac=0123456789abcdef0123456789abcdef\"]}",
+    "kind": "prescription",
+    "private": true,
+    "facts": {
+      "count": "2"
+    }
+  },
+  {
+    "name": "a boarding pass with two flights",
+    "symbology": "pdf417",
+    "payload": "M2MUSTER/ANNA         EABC123 VIEFRAOS 0123 356Y012A0042 107>5180 XABC123 FRAJFKLH 0400 357Y031K0007 100",
+    "kind": "pass",
+    "private": true,
+    "facts": {
+      "passenger": "ANNA MUSTER",
+      "flights": "OS 123 VIE-FRA 356 12A ABC123\nLH 400 FRA-JFK 357 31K ABC123"
+    }
+  },
+  {
+    "name": "an event",
+    "symbology": "qr",
+    "payload": "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nSUMMARY:Sommerfest\\, Hof\r\nDTSTART;TZID=Europe/Vienna:20270612T180000\r\nDURATION:PT2H30M\r\nLOCATION:Muster\r\n gasse 1\r\nBEGIN:VALARM\r\nDESCRIPTION:x\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR",
+    "kind": "event",
+    "facts": {
+      "title": "Sommerfest, Hof",
+      "place": "Mustergasse 1",
+      "start": "2027-06-12T16:00:00Z",
+      "end": "2027-06-12T18:30:00Z",
+      "repeats": "no"
+    }
+  },
+  {
+    "name": "an event of whole days ends on the day before",
+    "symbology": "qr",
+    "payload": "BEGIN:VEVENT\nSUMMARY:Messe\nDTSTART;VALUE=DATE:20270612\nDTEND;VALUE=DATE:20270614\nRRULE:FREQ=YEARLY\nEND:VEVENT",
+    "kind": "event",
+    "facts": {
+      "day": "2027-06-12",
+      "lastDay": "2027-06-13",
+      "repeats": "yes",
+      "hour": ""
+    }
+  },
+  {
+    "name": "an event without an end",
+    "symbology": "qr",
+    "payload": "BEGIN:VEVENT\nSUMMARY:Probe\nDTSTART:20270612T160000Z\nEND:VEVENT",
+    "kind": "event",
+    "facts": {
+      "start": "2027-06-12T16:00:00Z",
+      "end": ""
+    }
+  },
+  {
+    "name": "an Austrian receipt",
+    "symbology": "qr",
+    "payload": "_R1-AT1_KASSE-01_367_2026-12-22T10:04:31_10,00_2,50_0,00_0,00_0,00_abc=_1a2b_cd=_ef==",
+    "kind": "receipt",
+    "facts": {
+      "total": "12.5",
+      "number": "367",
+      "register": "KASSE-01",
+      "region": "AT",
+      "time": "2026-12-22T09:04:31Z"
+    }
+  },
+  {
+    "name": "a German receipt",
+    "symbology": "qr",
+    "payload": "V0;955002-00;Kassenbeleg-V1;Beleg^4.05_3.00_0.00_0.00_0.00^7.05:Bar;18;112;2026-07-10T18:41:04.000Z;2026-07-10T18:41:05.000Z;ecdsa-plain-SHA256;unixTime;AAAA;BBBB",
+    "kind": "receipt",
+    "facts": {
+      "total": "7.05",
+      "number": "18",
+      "region": "DE",
+      "time": "2026-07-10T18:41:05Z"
+    }
+  },
+  {
+    "name": "a phone number",
+    "symbology": "qr",
+    "payload": "tel:+43-1-555-0142",
+    "kind": "phone",
+    "facts": {
+      "number": "+43-1-555-0142",
+      "opens": "tel:+4315550142"
+    }
+  },
+  {
+    "name": "a number that changes settings is not dialled",
+    "symbology": "qr",
+    "payload": "tel:*%2306%23",
+    "kind": "phone",
+    "facts": {
+      "number": "*#06#",
+      "opens": ""
+    }
+  },
+  {
+    "name": "a message",
+    "symbology": "qr",
+    "payload": "SMSTO:+4315550142:Ja, ich komme",
+    "kind": "message",
+    "facts": {
+      "number": "+4315550142",
+      "text": "Ja, ich komme",
+      "opens": "sms:+4315550142&body=Ja%2C%20ich%20komme"
+    }
+  },
+  {
+    "name": "a mail",
+    "symbology": "qr",
+    "payload": "mailto:anna@muster.example?subject=Frage%20zu%20118&body=Hallo",
+    "kind": "mail",
+    "facts": {
+      "address": "anna@muster.example",
+      "subject": "Frage zu 118",
+      "text": "Hallo",
+      "opens": "mailto:anna@muster.example?subject=Frage%20zu%20118&body=Hallo"
+    }
+  },
+  {
+    "name": "the older form of a mail",
+    "symbology": "qr",
+    "payload": "MATMSG:TO:anna@muster.example;SUB:Frage;BODY:Hallo;;",
+    "kind": "mail",
+    "facts": {
+      "address": "anna@muster.example",
+      "subject": "Frage",
+      "text": "Hallo"
+    }
+  },
+  {
+    "name": "a place",
+    "symbology": "qr",
+    "payload": "geo:48.2082,16.3738?q=Stephansplatz",
+    "kind": "place",
+    "facts": {
+      "position": "48.2082,16.3738",
+      "name": "Stephansplatz"
+    }
+  },
+  {
+    "name": "a one-time password key",
+    "symbology": "qr",
+    "payload": "otpauth://totp/Muster:anna?secret=JBSWY3DPEHPK3PXP&issuer=Muster",
+    "kind": "oneTimeKey",
+    "private": true,
+    "facts": {
+      "issuer": "Muster",
+      "account": "anna",
+      "secret": "JBSWY3DPEHPK3PXP"
+    }
+  },
+  {
+    "name": "an eSIM",
+    "symbology": "qr",
+    "payload": "LPA:1$sim.muster.example$K2-ABCD-1234",
+    "kind": "sim",
+    "private": true,
+    "facts": {
+      "address": "sim.muster.example",
+      "activation": "K2-ABCD-1234"
+    }
+  },
+  {
+    "name": "a train ticket is private text",
+    "symbology": "aztec",
+    "payload": "#UT010080000060",
+    "kind": "text",
+    "private": true
+  },
+  {
+    "name": "a crypto payment is private text",
+    "symbology": "qr",
+    "payload": "bitcoin:bc1qexample?amount=0.1",
     "kind": "text",
     "private": true,
     "facts": {
-      "scheme": "otpauth"
+      "scheme": "bitcoin"
     }
   },
   {

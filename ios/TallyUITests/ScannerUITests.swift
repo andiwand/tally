@@ -73,7 +73,7 @@ final class ScannerUITests: XCTestCase {
         button(app, "Wi-Fi, Cafe Morgenrot").tap()
         XCTAssertTrue(app.buttons["Join network"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.staticTexts["kipferl-und-kaffee"].exists)
-        app.buttons["Show the password"].tap()
+        app.buttons["Show: Password"].tap()
         XCTAssertTrue(app.staticTexts["kipferl-und-kaffee"].waitForExistence(timeout: 5))
         picture("3 wifi")
         app.buttons["Copy and share"].tap()
@@ -84,7 +84,9 @@ final class ScannerUITests: XCTestCase {
 
         button(app, "Payment, ").tap()
         XCTAssertTrue(app.buttons["Copy for my bank"].waitForExistence(timeout: 5))
-        app.buttons["Pin in Recent"].tap()
+        // Another run may have left it pinned.
+        if app.buttons["pin"].isSelected { app.buttons["pin"].tap() }
+        app.buttons["pin"].tap()
         XCTAssertTrue(app.staticTexts["Pinned. It stays in Recent."].waitForExistence(timeout: 5))
         app.buttons["Copy for my bank"].tap()
         picture("5 payment")
@@ -99,7 +101,7 @@ final class ScannerUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Tischlerei Holzer · AT61 •••• 3201"].exists)
         XCTAssertFalse(app.staticTexts["Wi-Fi"].exists)
         picture("7 recent")
-        app.staticTexts["pay-ticket.example"].tap()
+        app.staticTexts["pay-ticket.example"].firstMatch.tap()
         XCTAssertTrue(app.buttons["Open link"].waitForExistence(timeout: 5))
         picture("8 again")
         app.swipeDown(velocity: .fast)
@@ -111,6 +113,115 @@ final class ScannerUITests: XCTestCase {
         app.buttons["Delete everything"].firstMatch.tap()
         app.navigationBars.buttons.firstMatch.tap()
         XCTAssertTrue(app.staticTexts["Nothing here yet"].waitForExistence(timeout: 5))
+    }
+
+    /// The app with a scene of screenshots/scenes in place of the camera.
+    private func launch(scene: String) throws -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchEnvironment["TALLY_PHOTO"] = try XCTUnwrap(
+            Bundle(for: Self.self).path(forResource: scene, ofType: "jpg"))
+        app.launchEnvironment["TALLY_DEMO"] = "1"
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_AT"]
+        app.launch()
+        XCTAssertTrue(app.buttons["tag"].firstMatch.waitForExistence(timeout: 30))
+        return app
+    }
+
+    func testAPackGoesToTheCalendar() throws {
+        let app = try launch(scene: "pack")
+        app.buttons["tag"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["K7204"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["58HX02917"].exists)
+        picture("pack")
+        app.buttons["Remind me before"].tap()
+        // The form of iOS, in another process, without a question about access.
+        Thread.sleep(forTimeInterval: 4)
+        picture("calendar form")
+        XCTAssertFalse(XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts.firstMatch.exists)
+    }
+
+    func testCountNameAndCorrect() throws {
+        let app = try launch(scene: "shelf")
+        app.buttons["mode-count"].tap()
+        XCTAssertTrue(app.staticTexts["3 counted"].waitForExistence(timeout: 5) || app.buttons["list"].exists)
+        app.buttons["tag"].firstMatch.tap()
+        picture("count")
+        app.buttons["list"].tap()
+        XCTAssertTrue(app.navigationBars["Count"].waitForExistence(timeout: 5))
+        picture("count list")
+        app.buttons["line"].firstMatch.tap()
+        let name = app.textFields["Name"].firstMatch
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        name.tap()
+        // An earlier run that stopped halfway can leave a name.
+        let old = (name.value as? String).map { $0 == "Name" ? 0 : $0.count } ?? 0
+        name.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: old) + "Marille")
+        app.steppers.firstMatch.buttons.element(boundBy: 1).tap()
+        picture("count line")
+        app.buttons["Save"].tap()
+        XCTAssertTrue(app.staticTexts["Marille"].waitForExistence(timeout: 5))
+        picture("count named")
+        app.buttons["Share list"].tap()
+        Thread.sleep(forTimeInterval: 3)
+        picture("count share")
+        app.terminate()
+
+        // The list and the name are still there. Then a new count begins.
+        let again = try launch(scene: "shelf")
+        XCTAssertTrue(again.buttons.matching(NSPredicate(format: "label CONTAINS 'Marille'")).firstMatch.exists)
+        again.buttons["mode-count"].tap()
+        again.buttons["list"].tap()
+        XCTAssertTrue(again.staticTexts["Marille"].waitForExistence(timeout: 5))
+        again.buttons["Start a new count"].tap()
+        again.buttons["Delete the list"].firstMatch.tap()
+        XCTAssertTrue(again.staticTexts["Nothing counted yet"].waitForExistence(timeout: 5))
+        again.buttons["Done"].tap()
+        again.buttons["recent"].tap()
+        again.buttons["Settings"].tap()
+        again.buttons["Delete all names"].tap()
+        // The row, and the button that confirms it.
+        let confirm = again.buttons.matching(identifier: "Delete all names")
+        Thread.sleep(forTimeInterval: 1)
+        picture("delete names")
+        confirm.element(boundBy: confirm.count - 1).tap()
+        XCTAssertTrue(again.buttons["Delete all names"].waitForNonExistence(timeout: 5))
+    }
+
+    func testNewKindsAndSearch() throws {
+        let event = "BEGIN:VEVENT\nSUMMARY:Sommerfest\nDTSTART:20270612T160000Z\nLOCATION:Mustergasse 1\nEND:VEVENT"
+        let plan =
+            "<MP v=\"025\"><P g=\"Anna\" f=\"Muster\"/><A n=\"Praxis Dr. Beispiel\" t=\"2026-12-01T10:00:00\"/><S>"
+            + "<M a=\"Beispielmittel\" m=\"1\" v=\"1/2\" i=\"Mit Wasser\"/><M a=\"Mustermittel\" h=\"1\"/></S></MP>"
+        let app = try launch([event, plan, "SMSTO:82222:ABO"])
+        XCTAssertTrue(button(app, "Event, Sommerfest").waitForExistence(timeout: 20))
+        picture("new tags")
+        button(app, "Event, Sommerfest").tap()
+        XCTAssertTrue(app.staticTexts["Mustergasse 1"].waitForExistence(timeout: 5))
+        picture("event")
+        button(app, "Medication plan").tap()
+        XCTAssertTrue(app.staticTexts["Beispielmittel"].waitForExistence(timeout: 5))
+        picture("plan")
+        app.buttons["Add to calendar"].tap()
+        XCTAssertTrue(app.buttons["Morning"].waitForExistence(timeout: 5))
+        picture("plan times")
+        app.buttons["Night"].tap()
+        Thread.sleep(forTimeInterval: 4)
+        picture("plan form")
+        app.terminate()
+
+        let next = try launch(["SMSTO:82222:ABO"])
+        next.buttons["tag"].firstMatch.tap()
+        XCTAssertTrue(next.buttons["Write message"].waitForExistence(timeout: 5))
+        picture("message")
+        next.buttons["Back"].tap()
+        next.buttons["Recent"].firstMatch.tap()
+        let search = next.searchFields.firstMatch
+        XCTAssertTrue(search.waitForExistence(timeout: 5))
+        search.tap()
+        search.typeText("mustergasse")
+        XCTAssertTrue(next.staticTexts["Sommerfest"].waitForExistence(timeout: 5))
+        XCTAssertFalse(next.staticTexts["82222"].exists)
+        picture("search")
     }
 
     func testAPhotoWithoutACode() throws {
