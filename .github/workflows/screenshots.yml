@@ -44,6 +44,16 @@ jobs:
           name: framed-ios-${{ matrix.device }}
           path: ios/fastlane/framed
 
+      # The raw captures and the logs, to look at a failed run.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots-ios-${{ matrix.device }}
+          path: |
+            ios/fastlane/screenshots
+            ~/Library/Logs/snapshot
+          if-no-files-found: ignore
+
   set:
     name: the complete set
     needs: ios

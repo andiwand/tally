@@ -18,6 +18,8 @@
 *.jks
 *.keystore
 *-service-account.json
+*.p8
+*.p12
 
 # Claude Code worktrees and local settings
 .claude/
@@ -27,6 +29,7 @@
 __pycache__/
 
 # fastlane: the captures and the framed set are made again, never committed
+/android/fastlane/report.xml
 /ios/fastlane/screenshots/
 /ios/fastlane/framed/
 /ios/fastlane/report.xml

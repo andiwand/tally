@@ -4,7 +4,7 @@
 # The secrets:
 #   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_CONTENT: an App Store Connect API key with the role App
 #     Manager (the .p8 file, base64-encoded).
-#   SIGNING_CERTIFICATE_P12, SIGNING_CERTIFICATE_PASSWORD: the Apple Distribution certificate with
+#   SIGNING_CERTIFICATE_P12, SIGNING_CERTIFICATE_PASSWORD: the iOS Distribution certificate with
 #     its private key (the .p12 file, base64-encoded) and the password of the file.
 # Without them, the workflow skips the build with a notice. The app needs an app record in App
 # Store Connect and an App Store provisioning profile for at.stefl.tally with
@@ -107,8 +107,8 @@ jobs:
           rm "${RUNNER_TEMP}/certificate.p12"
           security set-key-partition-list -S apple-tool:,apple: -k "${password}" "${keychain}" > /dev/null
           security list-keychain -d user -s "${keychain}" login.keychain-db
-          if ! security find-identity -v -p codesigning "${keychain}" | grep "Apple Distribution"; then
-            echo "::error::SIGNING_CERTIFICATE_P12 has no valid Apple Distribution certificate"
+          if ! security find-identity -v -p codesigning "${keychain}" | grep "iPhone Distribution"; then
+            echo "::error::SIGNING_CERTIFICATE_P12 has no valid iOS Distribution certificate"
             exit 1
           fi
 

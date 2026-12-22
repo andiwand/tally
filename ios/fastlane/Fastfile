@@ -64,6 +64,9 @@ REPO_DIR = File.expand_path("../..").freeze
 PROJECT = File.join(IOS_DIR, "Tally.xcodeproj").freeze
 BUNDLE_ID = "at.stefl.tally".freeze
 SCREENSHOT_SCHEME = "Tally Screenshots".freeze
+# The certificate is of the type iOS Distribution, whose name starts with this. The account has no
+# room for one more Apple Distribution certificate.
+SIGNING_IDENTITY = "iPhone Distribution".freeze
 
 DESIGN = File.join(REPO_DIR, "screenshots", "frames", "tally.json").freeze
 STORE_SCREENSHOTS = File.join(REPO_DIR, "scripts", "screenshots", "store.py").freeze
@@ -152,13 +155,13 @@ platform :ios do
       # The project is not in Git, so the signing settings stay out of the repository.
       update_code_signing_settings(
         path: PROJECT, targets: ["Tally"], use_automatic_signing: false, team_id: team,
-        code_sign_identity: "Apple Distribution", profile_name: profile_name
+        code_sign_identity: SIGNING_IDENTITY, profile_name: profile_name
       )
       build_app(
         project: PROJECT,
         scheme: "Tally",
         export_method: "app-store",
-        export_options: { signingStyle: "manual", teamID: team, provisioningProfiles: { BUNDLE_ID => profile_name } },
+        export_options: { signingStyle: "manual", signingCertificate: SIGNING_IDENTITY, teamID: team, provisioningProfiles: { BUNDLE_ID => profile_name } },
         xcargs: "MARKETING_VERSION=#{version.shellescape} CURRENT_PROJECT_VERSION=#{build_number.shellescape}",
         output_directory: IPA_DIR,
         output_name: "Tally.ipa"
