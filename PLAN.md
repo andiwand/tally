@@ -46,9 +46,12 @@ The last scans, to come back to a code that is no longer in front of you.
 - (1) The same code scanned again moves to the top instead of filling the list.
 - (1) Tapping an entry opens the same result as the scan did, offline, with the code drawn again so
   that another phone can scan it.
+- (1) On by default. Entries older than 30 days are deleted by themselves; pinned ones stay.
+- (1) Payments, boarding passes and Wi-Fi are private: they are kept only when the user pins them,
+  from the result.
 - (1) Delete one, clear all, or switch Recent off.
 - (1) Secrets stay covered in the list: a Wi-Fi password or an IBAN shows only in the opened entry.
-- (2) Pin what should stay, search, filter by kind.
+- (2) Search, filter by kind.
 - On the phone only: not in backups, no sync.
 
 ### Count
@@ -87,18 +90,14 @@ The last scans, to come back to a code that is no longer in front of you.
 4. **Scan and explain (iOS):** the camera, the picker, pictures, the kinds of version 1.
 5. **Recent (iOS).**
 6. **First release (iOS, 0.1.0):** store texts, screenshots, website with the privacy policy.
-7. **Version 2 (iOS, 0.2.0):** Count, GS1, boarding passes, reminders, pins and search, the quick
-   ways in.
+7. **Version 2 (iOS, 0.2.0):** Count, GS1, boarding passes, reminders, search in Recent, the
+   quick ways in.
 8. **Android:** the same behaviour, from `spec/`.
 
 ## Open questions
 
 - **Design direction:** Label, Lens, List or Plain. Leaning: Label, with the picker of Lens for
   several codes and List for Count.
-- **Recent, how long:** leaning to on by default, entries older than 30 days deleted by
-  themselves, pinned ones kept.
-- **Recent, private kinds:** whether payments, boarding passes and Wi-Fi are kept at all, or only
-  when the user pins them.
 - **Android engine:** leaning to zxing-cpp (Apache 2.0) over ML Kit (proprietary, not for F-Droid).
 - **Names:** check that "Open Barcode Scanner" is free in both stores, and "Tally" for trademarks,
   before the first upload fixes the app ID.
