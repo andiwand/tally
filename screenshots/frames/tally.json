@@ -17,6 +17,26 @@
       "#1C1C1E"
     ]
   },
+  "brand": {
+    "name": "Open Barcode Scanner",
+    "logo": "../../android/fastlane/metadata/android/en-US/images/icon.png",
+    "line": {
+      "en-US": "See what a code says first.",
+      "de-DE": "Erst sehen, was im Code steht."
+    }
+  },
+  "banner": {
+    "screens": [
+      "02-link",
+      "01-codes"
+    ],
+    "background": "berry",
+    "drawing": null,
+    "line": {
+      "en-US": "See what a code says first.",
+      "de-DE": "Erst sehen, was im Code steht."
+    }
+  },
   "screens": [
     {
       "name": "01-codes",

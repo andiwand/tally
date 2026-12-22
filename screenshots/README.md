@@ -17,3 +17,11 @@ The captures go to `ios/fastlane/screenshots/`, the finished pictures to `ios/fa
 ignores both. The scenes are 3D renders, made once; new ones should be photos or drawings. Names,
 amounts and brands in them are made up. `pack` and `shelf` are only for the tests so far. The font Nunito is under the SIL Open Font License
 (`frames/OFL.txt`).
+
+## Android
+
+The finished pictures are in Git, in `android/fastlane/metadata/android/<language>/images/`, because
+nothing takes them automatically yet. To take them again: start a debug build on an emulator with each
+scene as a demo ("Development" in AGENTS.md), save the screens as `<language>/phone-<screen>.png`, then
+`storeframe frame screenshots/frames/tally.json --platform android --feature-graphic --captured … --out …`
+and save the results as JPEG.

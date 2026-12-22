@@ -1,9 +1,10 @@
-# The lane of the Android app: the upload of a bundle to Google Play (android-release.yml).
+# The lanes of the Android app: the upload of a bundle and of the store page to Google Play
+# (android-release.yml).
 #
 #   SUPPLY_JSON_KEY_DATA=... bundle exec fastlane deploy aab:... track:internal
+#   SUPPLY_JSON_KEY_DATA=... bundle exec fastlane listing track:internal   the texts and the pictures
 #
-# The store texts are in metadata/android/, but are not uploaded: that needs the store pictures and a
-# service account that may edit the store page.
+# The store page is in metadata/android/ (the pictures: screenshots/README.md).
 
 default_platform(:android)
 
@@ -44,6 +45,31 @@ platform :android do
       skip_upload_metadata: true,
       skip_upload_images: true,
       skip_upload_screenshots: true
+    )
+  end
+
+  # The service account needs the permission "Manage store presence". The app needs a release on the
+  # track first.
+  desc "Upload the store page to Google Play: the texts and the pictures (track:, release_status:)"
+  lane :listing do |options|
+    UI.user_error!("SUPPLY_JSON_KEY_DATA is not set") if ENV["SUPPLY_JSON_KEY_DATA"].to_s.empty?
+
+    track = (options[:track] || "internal").to_s
+    codes = google_play_track_version_codes(package_name: PACKAGE, json_key_data: ENV["SUPPLY_JSON_KEY_DATA"], track: track)
+    UI.user_error!("the track #{track} has no release; upload a bundle first") if codes.empty?
+
+    upload_to_play_store(
+      package_name: PACKAGE,
+      json_key_data: ENV["SUPPLY_JSON_KEY_DATA"],
+      metadata_path: METADATA_DIR,
+      track: track,
+      version_code: codes.max,
+      skip_upload_apk: true,
+      skip_upload_aab: true,
+      skip_upload_changelogs: true,
+      sync_image_upload: true,
+      # A published app sends its changes for review in the Play Console; a draft app rejects the flag.
+      changes_not_sent_for_review: (options[:release_status] || "draft").to_s == "completed"
     )
   end
 end

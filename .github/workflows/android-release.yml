@@ -12,7 +12,8 @@
 # key, the workflow skips the upload with a notice. The repository variable PLAY_RELEASE_STATUS is
 # draft (the default; a draft app accepts only draft releases) or completed.
 #
-# The store texts and the screenshots are not part of it yet (see android/fastlane/Fastfile).
+# After the bundle, the lane listing uploads the store page of fastlane/metadata/. The key needs the
+# permission "Manage store presence" for it.
 name: android-release
 
 on:
@@ -136,3 +137,11 @@ jobs:
           "aab:${PWD}/out/open-barcode-scanner-${VERSION}.aab"
           "mapping:${PWD}/out/open-barcode-scanner-${VERSION}-mapping.txt"
           "track:${TRACK}" "release_status:${RELEASE_STATUS}" "version:${VERSION}"
+
+      - name: Upload the store page to Google Play
+        if: steps.play.outputs.upload == 'true'
+        env:
+          SUPPLY_JSON_KEY_DATA: ${{ secrets.GOOGLE_PLAY_JSON_KEY }}
+          TRACK: ${{ steps.app.outputs.track }}
+          RELEASE_STATUS: ${{ vars.PLAY_RELEASE_STATUS || 'draft' }}
+        run: bundle exec fastlane listing "track:${TRACK}" "release_status:${RELEASE_STATUS}"

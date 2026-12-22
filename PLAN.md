@@ -28,10 +28,10 @@ offline. Rules and layout: [AGENTS.md](AGENTS.md). Design: `design/2026-12-22-fu
 
 ## Then
 
-- **Store pictures** of counting and of a medicine box.
+- **Store pictures** of counting and of a medicine box, for both stores.
 - **Release the Android app.** Tried so far only on emulators (Android 10 and 16).
   - try it on a real phone: do the tags hold still, are small bars read, and the points of the iPhone list
-  - the entry in the Play Console with access for the service account, and the store pictures
+  - the entry in the Play Console with access for the service account
   - F-Droid, which builds from source: check that zxing-cpp can come from Maven Central
 
 ## Ideas, not planned

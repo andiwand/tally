@@ -71,10 +71,11 @@ tag. The build number is the number of the workflow run on iOS, and
 
 1. Move the lines of the platform under `## Unreleased` of `CHANGELOG.md` into a section
    `## <platform> X.Y.Z (date)`. Write `release_notes.txt` in both languages of
-   `ios/fastlane/metadata/`.
+   `ios/fastlane/metadata/`, and `changelogs/<version code>.txt` in both of
+   `android/fastlane/metadata/android/`.
 2. Publish a GitHub release with the tag. `ios-release.yml` uploads the build to TestFlight and fills
-   the store listing. `android-release.yml` attaches the APK and uploads the bundle to the track
-   internal of Google Play. Both name their secrets at the top.
-3. Submit for review in App Store Connect by hand.
+   the store listing. `android-release.yml` attaches the APK, and uploads the bundle to the track
+   internal of Google Play and the store page of `android/fastlane/metadata/`. Both name their secrets at the top.
+3. Submit for review in App Store Connect and in the Play Console by hand.
 
 When the app handles data differently, change `website/privacy/` and `PrivacyInfo.xcprivacy` too.
