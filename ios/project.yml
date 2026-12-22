@@ -1,0 +1,54 @@
+# The Xcode project of the iOS app, for XcodeGen: `xcodegen generate` writes Tally.xcodeproj.
+name: Tally
+options:
+  bundleIdPrefix: at.stefl
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+targets:
+  Tally:
+    type: application
+    platform: iOS
+    sources:
+      - path: Tally
+    settings:
+      base:
+        PRODUCT_NAME: Tally
+        PRODUCT_BUNDLE_IDENTIFIER: at.stefl.tally
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+    scheme:
+      testTargets: [TallyTests]
+    info:
+      path: Tally/Info.plist
+      properties:
+        CFBundleDisplayName: Open Barcode Scanner
+        # Without these, XcodeGen writes the fixed version 1.0 (1).
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        # The app has no encryption of its own.
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSCameraUsageDescription: Open Barcode Scanner uses the camera to read barcodes and QR codes.
+  TallyTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [TallyTests]
+    dependencies:
+      - target: Tally
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: true
+        SWIFT_VERSION: "6.0"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Tally.app/Tally"
+        BUNDLE_LOADER: "$(TEST_HOST)"

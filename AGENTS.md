@@ -1,0 +1,60 @@
+# AGENTS.md
+
+Orientation for agents: what this is, the rules, the layout and the conventions. The plan is in
+[`PLAN.md`](PLAN.md), the user documentation in [`README.md`](README.md).
+
+## What this is
+
+Tally is an open-source barcode and QR code scanner for phones; the app is called **Open Barcode
+Scanner**. It reads a code, says in plain words what it holds, and acts only when the user says so.
+It also scans many codes in a row and counts them. MIT licence.
+
+## Rules
+
+- **Standalone.** No account, no server of ours, no telemetry, no ads, works offline.
+- **Explain first.** Scanning never opens, joins, calls or pays anything by itself.
+- **Facts, not verdicts.** Show what the code holds and what is unusual about it. Never call a link
+  safe.
+- **The network is a choice.** Anything that needs it (a product lookup, following a short link)
+  is off until the user asks for it.
+- **Codes are private.** They hold payments, passwords and names: they stay out of logs and backups.
+- **Native on each platform.** Swift and SwiftUI on iOS, Kotlin and Compose on Android. The apps
+  share no code; behaviour both must share (how each kind is read) is written down in `spec/` once
+  it is decided, one Markdown file per topic.
+- **Out of scope:** price comparison, a loyalty card wallet, our own sync.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `ios/` | The iOS app: an XcodeGen project (`project.yml`), the app in `Tally/`, tests in `TallyTests/`. `xcodegen generate` writes `Tally.xcodeproj` (not committed). |
+| `android/` | The Android app: one Gradle project, the module `app/` (package `at.stefl.tally`). Versions in `gradle/libs.versions.toml`. |
+| `spec/` | Behaviour both apps share, once decided (planned). |
+| `design/` | The design, as HTML pages. The directions come first; none is chosen yet. |
+| `.github/workflows/` | One workflow per platform, with path filters. |
+
+## Development
+
+- **iOS:** Xcode and XcodeGen (`brew install xcodegen`). `cd ios && xcodegen generate`, then
+  build and test for a simulator:
+  `xcodebuild -project Tally.xcodeproj -scheme Tally -destination 'platform=iOS Simulator,name=iPhone 17' CODE_SIGNING_ALLOWED=NO test`.
+- **Android:** the JDK of Android Studio
+  (`JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"`) and `ANDROID_HOME`.
+  `cd android && ./gradlew assembleDebug testDebugUnitTest lintDebug spotlessCheck`;
+  `./gradlew spotlessApply` formats (ktfmt, Kotlin style). Install and test on an emulator only
+  (`ANDROID_SERIAL`), because a phone can be connected.
+- Tests use made-up codes; never commit real payments, boarding passes or passwords.
+
+## Conventions
+
+- Remote: `git@github.com:andiwand/tally.git` (`origin`). Push only when asked.
+- Keep PLAN.md current: move decisions out of "Open questions" when they are made.
+- Commit messages follow Conventional Commits with the platform as scope: `feat(ios): …`,
+  `fix(android): …`, `docs: …`, `ci: …`.
+- A change a user notices gets a line under `## Unreleased` in `CHANGELOG.md`, in the same commit.
+- Bundle and application ID: `at.stefl.tally`. The name on the phone: Open Barcode Scanner.
+
+## Releasing
+
+Not set up yet (see PLAN.md). Each platform will get its own version and tag
+(`ios-vX.Y.Z`, `android-vX.Y.Z`).
