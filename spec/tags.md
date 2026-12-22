@@ -7,3 +7,5 @@
 - More than six codes: only the six nearest to the middle get tags.
 - A tag stays for 0.35 seconds after its code was last seen.
 - The round button opens the label of a single code. With several, it freezes the picture.
+- In the mode Count, a tag also shows how many were counted, "× 3". A tap on it adds one instead of opening
+  the label, and the round button opens the list ([count.md](count.md)).

@@ -14,6 +14,6 @@ cd ios && TALLY_SCREENSHOT_DEVICE=iphone bundle exec fastlane screenshots   # on
 ```
 
 The captures go to `ios/fastlane/screenshots/`, the finished pictures to `ios/fastlane/framed/`. Git
-ignores both. The scenes come from `design/scenes/render.mjs` (200 samples, 1320 wide); names,
-amounts and brands in them are made up. The font Nunito is under the SIL Open Font License
+ignores both. The scenes are 3D renders, made once; new ones should be photos or drawings. Names,
+amounts and brands in them are made up. `pack` and `shelf` are only for the tests so far. The font Nunito is under the SIL Open Font License
 (`frames/OFL.txt`).

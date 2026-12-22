@@ -5,30 +5,35 @@ offline. Rules and layout: [AGENTS.md](AGENTS.md). Design: `design/2026-12-22-fu
 
 ## Done
 
-- The iPhone app for release 0.1: scan, explain, act, Recent, in English and German
+- The iPhone app: scan, explain, act, Recent, in English and German
+- What was planned as 0.2, now part of the first release: counting with names and CSV, medicine and food
+  with a reminder, many more kinds, Control Center, Lock Screen, Shortcuts, share sheet, search
 - The rules both apps share, in `spec/`
 - Store texts and pictures, the release workflow
 - The website: https://andiwand.github.io/tally/
 
-## Open for 0.1
+## Open for the first release
 
 1. **Try it on a real iPhone.** The simulator has no camera. Do the tags hold still? If not, show them
-   only on the frozen picture. Also the light, joining a Wi-Fi network, adding a contact, VoiceOver.
+   only on the frozen picture. Also the light, joining a Wi-Fi network, adding a contact, VoiceOver, and:
+   - counting a real shelf: is anything counted twice or missed? The rule is in `spec/count.md`
+   - a real medicine box, medication plan and boarding pass
+   - the buttons in Control Center and on the Lock Screen
 2. **Check the name** "Open Barcode Scanner" in a trademark register before the first upload, which
    fixes the app ID. Both stores have no other app of that name. "Tally" is taken by an inventory
    scanner, so it stays the name of the project.
-3. **Set up the App Store:** the app record, a provisioning profile with the Hotspot capability, and
-   the secrets named in `ios-release.yml`.
+3. **Set up the App Store:** the app record, and an App ID and a profile for the widgets
+   (`at.stefl.tally.widgets`). Those of the app and the secrets are there; the certificate and the
+   profile end on 22 December 2027.
 4. **Release** as in AGENTS.md.
 
 ## Then
 
-- **0.2, count:** scan many in a row, tally strokes, own names for products, share as CSV.
-- **0.2, more kinds:** medicine and food (GS1: expiry, batch) with a reminder before the expiry date,
-  boarding pass, event.
-- **0.2, quick ways in:** Control Center, Lock Screen, the share sheet, Shortcuts. Search in Recent.
+- **Store pictures** of counting and of a medicine box.
 - **Android,** with the same behaviour from `spec/`. Open: the engine. Leaning to zxing-cpp
-  (Apache 2.0), because ML Kit can't be on F-Droid.
+  (Apache 2.0), because ML Kit can't be on F-Droid. The release workflow and its secrets are there.
+  Left with the app: the entry in the Play Console with access for the service account, the store
+  texts and pictures.
 
 ## Ideas, not planned
 
