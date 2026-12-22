@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tally · Open Barcode Scanner — four directions</title>
+<meta name="claude:search" content="Design directions for Open Barcode Scanner, an open-source phone app that explains barcodes and QR codes. Four clickable phone prototypes (Label, Lens, List, Plain) react to the same situation side by side: a link, a payment, a medicine pack and a pantry shelf. Each has its own workflow, colours, type and logo, followed by a comparison and a recommendation.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter+Tight:wght@500;600;700&family=Figtree:wght@500;600;700;800&family=Familjen+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--berry:#B3263E;--mint:#8CF2C8;--pen:#2340B8;--ink:#1C1C1E}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:500 16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+p,h1,h2,h3,ul,ol{margin:0}svg{display:block}button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid #2F7BFF;outline-offset:2px}
+.band{padding:clamp(36px,5vw,76px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1{font-size:clamp(32px,4.4vw,52px);line-height:1.05;font-weight:800;letter-spacing:-.035em;max-width:15em}
+.lead{max-width:62ch;margin-top:14px;color:#48484E}
+.hero{background:#DFE3E6;padding-top:clamp(28px,3.4vw,52px)}
+.sit{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 26px}
+.sit button{min-height:44px;padding:0 18px;border-radius:99px;background:#fff;font-weight:700}
+.sit button[aria-pressed=true]{background:var(--ink);color:#fff}
+.row{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 4px 26px;margin:0 -4px}
+.row figure{margin:0 auto;flex:none;scroll-snap-align:center}
+figcaption{margin-top:14px;max-width:290px;font-size:15px;line-height:1.45}figcaption b{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em}figcaption a{color:inherit;display:block;width:max-content;padding:4px 0}
+.small{font-size:14px;color:#55555C}
+/* phone */
+.ph{position:relative;width:300px;height:620px;border-radius:46px;overflow:hidden;background:#111;box-shadow:0 0 0 7px #17181A,0 0 0 8.5px #5b5e63,0 26px 40px -18px rgba(20,25,30,.5);margin:9px;font-size:15px;line-height:1.35;isolation:isolate}
+.live .ph{zoom:.88}.ph>*{position:absolute}
+.st{top:13px;left:28px;right:28px;display:flex;justify-content:space-between;font:600 13px Inter Tight,sans-serif;z-index:9;pointer-events:none}
+.st i{width:22px;height:11px;border:1.5px solid;border-radius:3.5px;margin-top:3px;padding:1.5px}.st i::after{content:"";display:block;height:100%;width:75%;background:currentColor;border-radius:1px}
+.sc{inset:0;width:300px;height:620px}
+.hit{z-index:3}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;font-weight:700;text-align:center;width:100%}
+.rows{list-style:none;padding:0}.rows li{display:flex;justify-content:space-between;gap:14px;padding:9px 0}.rows span:last-child{text-align:right;overflow-wrap:anywhere}
+.icn{width:44px;height:44px;display:grid;place-items:center}
+@keyframes up{from{transform:translateY(60px);opacity:0}}@keyframes lift{from{transform:translate(var(--dx),var(--dy)) scale(var(--s))}}@keyframes fade{from{opacity:0}}@keyframes flood{from{clip-path:circle(30px at var(--cx) var(--cy))}to{clip-path:circle(900px at var(--cx) var(--cy))}}
+.go .up{animation:up .5s .12s cubic-bezier(.2,.8,.2,1) backwards}.go .lift{animation:lift .62s cubic-bezier(.3,.9,.25,1) backwards}.go .fade{animation:fade .35s .15s backwards}.go .flood{animation:flood .55s ease-in}
+@media(prefers-reduced-motion:reduce){.go *{animation:none!important}html{scroll-behavior:auto}}
+/* A label */
+.A{font-family:Manrope,sans-serif;color:var(--ink)}
+.A .dock{left:12px;right:12px;bottom:12px;background:#fff;border-radius:34px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;font-weight:700}
+.A .gr{inset:0;background:#F2F2F4}
+.A .lab{left:16px;right:16px;top:60px;background:#fff;border-radius:22px;padding:18px 18px 16px;box-shadow:0 12px 26px -14px rgba(0,0,0,.28)}
+.A .k{color:var(--berry);font-weight:700;font-size:14px}.A .h{font-weight:800;font-size:25px;letter-spacing:-.035em;line-height:1.1;margin:3px 0 8px;overflow-wrap:anywhere}
+.A .rows{font-size:13.5px}.A .rows li{border-top:1px solid #E5E5EA;padding:8px 0}.A .rows span:first-child{color:#6C6C72}.A .rows span:last-child{font-weight:700}
+.A .nt{font-size:13px;line-height:1.4;margin-bottom:10px}
+.A .cd{display:grid;place-items:center;padding-top:12px;margin:4px -18px 0;border-top:2px dashed #DADADF}
+.A button.lab{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding-top:14px}
+.nb{white-space:nowrap}.B .gg .nb{position:static;padding:0;background:none;white-space:normal}
+.shade{top:0;left:0;right:0;height:64px;background:linear-gradient(rgba(0,0,0,.55),transparent);z-index:8;pointer-events:none}
+.A .acts{left:16px;right:16px;bottom:18px;display:grid;gap:4px}.A .p{background:var(--berry);color:#fff;border-radius:18px}.A .q{color:var(--berry);min-height:44px}
+/* B lens */
+.B{font-family:Inter Tight,sans-serif;color:#fff}
+.B .tag{background:#fff;color:#111;border-radius:14px;padding:9px 13px;font-weight:700;font-size:14px;box-shadow:0 8px 18px -6px rgba(0,0,0,.5);z-index:4;max-width:230px}
+.B .tag::before{content:"";position:absolute;left:24px;top:-6px;width:13px;height:13px;background:inherit;transform:rotate(45deg);border-radius:3px}
+.B .box{border:3px solid var(--mint);border-radius:12px;z-index:3}
+.B .pan{background:rgba(18,22,22,.9);border-radius:24px;padding:15px 16px 14px;left:14px;right:14px;z-index:5}
+.B .pan .h{font-size:25px;font-weight:700;letter-spacing:-.025em;line-height:1.1;overflow-wrap:anywhere}.B .pan p{font-size:13.5px;margin-top:6px;color:#D7DEDB}
+.B .rows{font-size:13.5px;margin-top:6px}.B .rows li{padding:5px 0}.B .rows span:first-child{color:#AEB9B5}
+.B .p{background:var(--mint);color:#0C2A20;border-radius:15px;margin-top:10px;min-height:46px}
+.B .bar{left:0;right:0;bottom:0;height:104px;padding:0 28px 14px;display:flex;align-items:center;justify-content:space-between;background:rgba(12,15,15,.72);font-weight:600;font-size:14px}
+.B .sh{width:64px;height:64px;border-radius:50%;background:#fff;border:4px solid #1a1f1e;box-shadow:0 0 0 3px #fff}
+.B .gl{inset:0;background:#121616;padding:54px 14px 0}.B .gl h3{font-size:26px;letter-spacing:-.03em;margin:0 4px 14px}
+.B .gg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.B .gg button{position:relative;border-radius:18px;overflow:hidden;height:196px}.B .gg svg{width:100%;height:100%}.B .gg span{position:absolute;left:8px;bottom:8px;right:8px;background:#fff;color:#111;border-radius:10px;padding:6px 9px;font-size:13px;font-weight:700;line-height:1.2;overflow-wrap:anywhere}
+/* C list */
+.C{font-family:Figtree,sans-serif;color:#1B2350}
+.C .cam{top:0;left:0;width:300px;height:250px}
+.C .sheet{top:232px;left:0;right:0;bottom:0;background:#fff;border-radius:24px 24px 0 0;padding:14px 18px 0 46px;overflow:hidden}
+.C .sheet::before{content:"";position:absolute;left:35px;top:0;bottom:0;width:1.5px;background:#F0A3A3}
+.C .sheet h3{font-size:19px;font-weight:800;letter-spacing:-.02em;display:flex;justify-content:space-between;margin-bottom:4px}
+.C .ln{border-bottom:1px solid #C9D4F2;min-height:48px;padding:7px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;font-weight:600}.C .ln small{display:block;font-size:13px;color:#5E6794;font-weight:500}
+.C .new{border-bottom:1px solid #C9D4F2;padding:8px 0 11px}.C .new .h{font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--pen);overflow-wrap:anywhere;line-height:1.15}
+.C .new p{font-size:13px;margin:4px 0}.C .rows{font-size:13px}.C .rows li{padding:3px 0}.C .rows span:first-child{color:#5E6794}
+.C .p{background:var(--pen);color:#fff;border-radius:12px;min-height:44px;margin-top:8px}
+.C .ft{left:18px;right:18px;bottom:16px;z-index:4}.C .ft .p{min-height:50px;margin:0}
+.C pre{margin:12px 0 0;font:500 13px/1.7 ui-monospace,Menlo,monospace;white-space:pre-wrap}
+/* D plain */
+.D{font-family:Familjen Grotesk,sans-serif;color:#141414}
+.D .ask{left:0;right:0;bottom:0;padding:24px 24px 30px;background:#fff;font-size:35px;line-height:1.02;font-weight:700;letter-spacing:-.035em}
+.D .full{inset:0;padding:66px 24px 22px;display:flex;flex-direction:column}
+.D .say{font-size:41px;line-height:1.02;font-weight:600;letter-spacing:-.04em;overflow-wrap:anywhere}.D .say b{font-weight:700;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:5px}
+.D .full p{font-size:17px;line-height:1.35;margin-top:18px}.D .p{background:#141414;color:#fff;border-radius:0;min-height:62px;font-size:20px;margin-top:8px}
+.D .q{min-height:48px;font-size:17px;font-weight:600;text-decoration:underline;text-underline-offset:4px;text-align:left}
+.D .rows{font-size:16px;margin-top:20px}.D .rows li{display:block;border-top:2px solid #141414;padding:9px 0}.D .rows span{display:block;text-align:left!important}.D .rows span:last-child{font-weight:700;font-size:18px}
+.D .num{font-size:210px;line-height:.8;font-weight:700;letter-spacing:-.07em;margin-top:18px}
+/* sections */
+.dir{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:44px;align-items:center}
+.dir h2{font-size:50px;line-height:1;letter-spacing:-.035em;margin:18px 0 12px}.dir .txt p+p{margin-top:12px}
+.flow{display:flex;gap:18px;overflow-x:auto;padding-bottom:18px}.flow figure{margin:0;flex:none}.flow .ph{zoom:.8}.flow figcaption{max-width:246px;padding-left:8px}
+.logo{display:flex;align-items:center;gap:14px}.logo svg{width:76px;height:76px}
+.best{font-weight:700}
+table{border-collapse:collapse;width:100%;margin-top:26px}th,td{text-align:left;vertical-align:top;padding:13px 14px 13px 0;border-top:1px solid #C8CCD0}thead th{border:0;font-weight:800;font-size:19px}tbody th{font-weight:600;color:#55555C}
+.rec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:28px}.rec h3{font-size:21px;letter-spacing:-.02em;margin-bottom:6px}
+.rec+p{margin-top:28px;max-width:62ch}h2.t{font-size:clamp(28px,3.4vw,42px);line-height:1.05;letter-spacing:-.035em;max-width:18em}
+@media(max-width:1000px){.dir,.rec{grid-template-columns:minmax(0,1fr)}.row figure{margin:0}}
+@media(max-width:600px){thead{display:none}tr{display:block;border-top:1px solid #C8CCD0;padding:12px 0}th,td{display:block;border:0;padding:2px 0}td::before{content:attr(data-l) ": ";font-weight:800}}
+</style></head><body>
+<header class="band hero"><div class="in">
+<h1>Four ways to read a code</h1>
+<p class="lead">Open Barcode Scanner says what a code means before anything opens. These four designs do that in different ways. Choose a situation, then tap the code on each phone.</p>
+<div class="sit" role="group" aria-label="Situation"></div>
+<div class="row live"></div>
+<p class="small">Everything shown is made up, and the codes are drawings that don't scan.</p>
+</div></header>
+<main id="dirs"></main>
+<section class="band" style="background:#DFE3E6"><div class="in"><h2 class="t">How they differ</h2>
+<table><thead><tr><th></th><th>Label</th><th>Lens</th><th>List</th><th>Plain</th></tr></thead><tbody id="cmp"></tbody></table></div></section>
+<section class="band"><div class="in"><h2 class="t">Recommendation: build Label, and borrow two ideas</h2>
+<div class="rec"><div><h3>Label is the base</h3><p>It has the most memorable moment, the code lifting off and turning into its meaning. It also looks like a sibling of Open Scanner.</p></div>
+<div><h3>Lens for several codes</h3><p>When more than one code is in view, the picture freezes and each gets a tag to tap. With one code, you never see this step.</p></div>
+<div><h3>List as a second mode</h3><p>Counting gets its own half-and-half screen with tally strokes, opened from the dock. It is the part the phone's camera can't do.</p></div></div>
+<p>Plain is the bold alternative. It would be the easiest to read at arm's length, and the hardest to fit many details into. Mixing is fine: for example, Label's flow with Plain's sentences.</p></div></section>
+<script>{
+const $=(s,r=document)=>r.querySelector(s);
+const K={
+link:{name:'A sticker on a parking meter',kind:'Link',h:'<span class="nb">pay-ticket.example</span>',say:'This opens <b>pay-ticket .example</b>',note:'“parken-wien” is only the first part of the address. The site is <span class="nb">pay-ticket.example</span>.',rows:[['Address','parken-wien.pay-ticket.example'],['Left out','2 trackers'],['Connection','Encrypted']],act:'Open link',alt:'Copy address',col:'#FF8A5C',c:[[98,262,104,104,'q']]},
+pay:{name:'A bill to pay',kind:'Payment',h:'€184.50',say:'Pay <b>€184.50</b> to Tischlerei Holzer',note:'Nothing is paid here. Your bank app does that.',rows:[['To','Tischlerei Holzer'],['IBAN','AT61 1904 3002 3457 3201'],['Reference','Rechnung 2026-118']],act:'Copy for my bank',alt:'Share',col:'#8FD694',c:[[152,300,88,88,'q']]},
+med:{name:'A medicine pack',kind:'Product pack',h:'Expires 31 Mar 2027',say:'Expires on <b>31 March 2027</b>',note:'That is 14 weeks from today, 22 December 2026.',rows:[['Product no.','04012345678901'],['Batch','K7204'],['Serial no.','58HX02917']],act:'Remind me before',alt:'Copy details',col:'#8CC8FF',c:[[186,300,60,60,'d']]},
+shelf:{name:'A pantry shelf',kind:'Count',col:'#FFD54A',c:[[34,272,58,40,'b'],[121,272,58,40,'b'],[208,272,58,40,'b']]}};
+const J=['Plum jam','Apricot jam','Pickles'],JC=['#7A2E52','#F09A2B','#7E9B3A'];
+const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const code=(t,x,y,w,h,seed=7)=>{const r=rnd(seed*991);let p='';
+ if(t=='b'){let i=4;while(i<92){const a=1+Math.floor(r()*3);p+='M'+i+' 4h'+a+'v70h-'+a+'z';i+=a+1+Math.floor(r()*3)}return '<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" viewBox="0 0 96 80" preserveAspectRatio="none"><path fill="#fff" d="M0 0h96v80H0z"/><path fill="#111" d="'+p+'"/></svg>'}
+ const n=t=='q'?25:18,f=(a,b)=>t=='q'&&((a<8&&b<8)||(a>16&&b<8)||(a<8&&b>16));
+ for(let b=0;b<n;b++)for(let a=0;a<n;a++){const on=t=='d'?(a==0||b==n-1||(b==0&&a%2==0)||(a==n-1&&b%2==1)||(a<n-1&&b>0&&r()>.5)):!f(a,b)&&r()>.52;if(on)p+='M'+a+' '+b+'h1.03v1.03h-1.03z'}
+ if(t=='q')for(const[a,b]of[[0,0],[18,0],[0,18]])p+='M'+a+' '+b+'h7v7h-7zM'+(a+1)+' '+(b+1)+'v5h5v-5zM'+(a+2)+' '+(b+2)+'h3v3h-3z';
+ return '<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" viewBox="-2 -2 '+(n+4)+' '+(n+4)+'"><path fill="#fff" d="M-2-2h40v40h-40z"/><path fill="#111" d="'+p+'"/></svg>'};
+const art={
+link:'<path fill="#9DB3BF" d="M0 0h300v620H0z"/><path fill="#B9C9D1" d="M0 0h300v190H0z"/><path fill="#7F97A4" d="M0 430h300v190H0z"/><path fill="#6C8492" d="M0 430h300v14H0z"/><path fill="#2E3B44" d="M128 470h46v150h-46z"/><rect x="56" y="70" width="188" height="410" rx="26" fill="#40525E"/><path fill="#33434D" d="M206 70h12a26 26 0 0 1 26 26v358a26 26 0 0 1-26 26h-12z"/><rect x="78" y="94" width="128" height="58" rx="8" fill="#BFE3C6"/><path stroke="#3F6B4B" stroke-width="5" d="M92 114h70M92 132h44"/><rect x="118" y="172" width="58" height="58" rx="9" fill="#1F62C9"/><path fill="none" stroke="#fff" stroke-width="8" d="M139 218v-34h10a10 10 0 0 1 0 20h-10"/><g><rect x="88" y="250" width="124" height="156" rx="6" fill="#fff"/><path stroke="#222" stroke-width="6" d="M100 380h100M100 393h62"/></g><rect x="92" y="428" width="86" height="18" rx="9" fill="#1D272D"/>',
+pay:'<path fill="#A9714B" d="M0 0h300v620H0z"/><path stroke="#966140" stroke-width="3" fill="none" d="M0 90c90 14 180-12 300 4M0 210c120-16 200 14 300 0M0 500c90-12 190 16 300 2M0 566c110 12 200-8 300 4"/><path fill="#7E5033" d="M34 78l246 10-4 406-246-8z"/><path fill="#fff" d="M28 70l246 10-6 404-244-10z"/><path fill="#355C4B" d="M50 98h34v34H50z"/><path stroke="#333" stroke-width="7" d="M98 108h92M98 124h60"/><path stroke="#C4C8CC" stroke-width="6" d="M50 164h190M50 182h150M50 212h190M50 230h190M50 248h110"/><path stroke="#333" stroke-width="7" d="M50 312h72M50 332h54"/><path stroke="#C4C8CC" stroke-width="5" d="M50 356h80M50 372h66M50 430h190"/><path fill="#22456E" d="M8 520l210-46 5 14L12 536z"/><path fill="#D9DEE3" d="M218 474l24-1-19 15z"/>',
+med:'<path fill="#CBB8D6" d="M0 0h300v620H0z"/><path fill="#EFE8F2" d="M0 400h300v220H0z"/><path fill="#CDBFD4" d="M30 420l244 0 26 40v30H60z"/><path fill="#DFE6EA" d="M28 196l26-28h226l-14 28z"/><path fill="#fff" d="M28 196h238v232H28z"/><path fill="#C3CDD3" d="M266 196l14-28v226l-14 34z"/><path fill="#2C7FB8" d="M28 196h238v26H28z"/><path fill="#2C7FB8" d="M46 246h18v-18h0v0h0v18h18v18H64v18H46z" opacity="0"/><circle cx="68" cy="262" r="20" fill="#E4573D"/><path stroke="#fff" stroke-width="7" d="M68 250v24M56 262h24"/><path stroke="#2A3A44" stroke-width="10" d="M104 254h134"/><path stroke="#9DAAB2" stroke-width="6" d="M104 274h84M46 318h110M46 336h90M46 354h118M46 390h70"/><ellipse cx="86" cy="500" rx="32" ry="13" fill="#fff"/><ellipse cx="86" cy="494" rx="32" ry="13" fill="#F8D4CC"/><ellipse cx="160" cy="524" rx="32" ry="13" fill="#fff"/><ellipse cx="160" cy="518" rx="32" ry="13" fill="#F8D4CC"/>',
+shelf:'<path fill="#3E6B66" d="M0 0h300v620H0z"/><path fill="#2F5551" d="M0 0h300v120H0z"/><path fill="#DDB483" d="M0 360h300v30H0zM0 104h300v26H0z"/><path fill="#B98C5C" d="M0 390h300v12H0zM0 130h300v10H0z"/><path fill="#2B4E4A" d="M0 402h300v26H0z"/>'+[0,1,2].map(i=>'<g transform="translate('+(24+i*87)+' 0)"><rect x="6" y="206" width="66" height="20" rx="5" fill="#E9E4DA"/><path fill="#C9C2B4" d="M50 206h17a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H50z"/><rect y="224" width="78" height="136" rx="15" fill="'+JC[i]+'"/><path fill="#fff" opacity=".28" d="M7 240h7v104H7z"/><rect x="0" y="244" width="78" height="82" fill="#fff"/><path stroke="'+JC[i]+'" stroke-width="7" d="M12 258h54"/></g><rect x="'+(30+i*87)+'" y="'+(480-i*12)+'" width="66" height="'+(140+i*12)+'" rx="10" fill="'+['#D9E2D2','#E8C7A0','#C98D7A'][i]+'"/>').join('')};
+const scene=(k,cls='sc',vb='0 0 300 620')=>'<svg class="'+cls+'" viewBox="'+vb+'" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+'<path fill="'+{link:'#7F97A4',pay:'#A9714B',med:'#EFE8F2',shelf:'#3E6B66'}[k]+'" d="M0 610h300v300H0z"/>'+art[k]+K[k].c.map((c,i)=>code(c[4],c[0],c[1],c[2],c[3],k.length*7+i)).join('')+'</svg>';
+const st=c=>(c=='#fff'?'<div class="shade"></div>':'')+'<div class="st" style="color:'+c+'"><span>9:41</span><i></i></div>';
+const rows=r=>'<ul class="rows">'+r.map(([a,b])=>'<li><span>'+a+'</span><span>'+b+'</span></li>').join('')+'</ul>';
+const btn=(a,t,c,s='')=>'<button data-a="'+a+'" class="'+c+'" style="'+s+'">'+t+'</button>';
+const px=c=>'left:'+c[0]+'px;top:'+c[1]+'px;width:'+c[2]+'px;height:'+c[3]+'px';
+const hits=(k,a,dy=0)=>K[k].c.map((c,i)=>'<button class="hit" data-a="'+a+':'+i+'" aria-label="'+(k=='shelf'?'Count '+J[i]:'Scan the code')+'" style="left:'+(c[0]-10)+'px;top:'+(c[1]-10+dy)+'px;width:'+(c[2]+20)+'px;height:'+(c[3]+20)+'px"></button>').join('');
+const rings=(k,col,dy=0)=>K[k].c.map(c=>'<div style="left:'+(c[0]-7)+'px;top:'+(c[1]-7+dy)+'px;width:'+(c[2]+14)+'px;height:'+(c[3]+14)+'px;border:3px solid '+col+';border-radius:13px"></div>').join('');
+const marks=(n,col)=>{let p='';for(let i=0;i<n;i++){const g=Math.floor(i/5)*42,j=i%5;p+=j<4?'M'+(g+5+j*7)+' '+(3+j%2)+'l'+(j%2?1:-1)+' 21':'M'+g+' 20L'+(g+32)+' 7'}const w=Math.ceil(n/5)*42;return '<svg width="'+w+'" height="28" viewBox="0 0 '+w+' 28" role="img" aria-label="'+n+'"><path d="'+p+'" fill="none" stroke="'+col+'" stroke-width="2.8" stroke-linecap="round"/></svg>'};
+const sum=n=>n.reduce((a,b)=>a+b,0);
+const hist=['link','pay','med'];
+const V={
+A({k,step,n}){const d=K[k];
+ if(step==0)return scene(k)+rings(k,'#fff')+hits(k,'scan')+st('#fff')+'<div class="dock"><span style="padding-left:10px">'+(k=='shelf'?'3 codes in view':'Tap the code')+'</span>'+btn('more','History','btn q','width:auto;padding:0 12px')+'</div>';
+ if(step==2)return '<div class="gr"></div>'+st('#1C1C1E')+'<h3 style="left:22px;top:52px;font-size:28px;letter-spacing:-.035em">History</h3>'+hist.map((x,i)=>'<button class="lab up" data-a="kind:'+x+'" style="top:'+(104+i*104)+'px;height:'+(i==2?240:190)+'px;box-shadow:0 -6px 18px -8px rgba(0,0,0,.2)"><div class="k">'+K[x].kind+'</div><div class="h" style="font-size:22px">'+K[x].h+'</div><div style="font-size:13px;color:#6C6C72">'+['Today, 9:38','Yesterday','19 December'][i]+'</div>'+(i==2?'<svg width="70" height="70" style="margin-top:14px">'+code('d',0,0,70,70,21)+'</svg>':'')+'</button>').join('')+'<div class="acts">'+btn('back','Scan','btn p')+'</div>';
+ if(k=='shelf')return '<div class="gr"></div>'+st('#1C1C1E')+'<div class="lab up"><div class="k">Count</div><div class="h">'+sum(n)+' pieces</div>'+rows(J.map((j,i)=>[j,'× '+n[i]]))+'<div class="cd"><svg width="150" height="62">'+code('b',0,0,150,62,35)+'</svg></div></div><div class="acts">'+btn('back','Scan the next one','btn p')+btn('more','History','btn q')+'</div>';
+ const c=d.c[0],s=96,tx=102,ty={link:352,pay:330,med:330}[k];
+ return '<div class="gr"></div>'+st('#1C1C1E')+'<div class="lab up"><div class="k">'+d.kind+'</div><div class="h">'+d.h+'</div><div class="nt">'+d.note+'</div>'+rows(d.rows)+'<div class="cd"><svg class="lift" width="'+s+'" height="'+s+'" style="--dx:'+(c[0]+c[2]/2-150)+'px;--dy:'+(c[1]-ty)+'px;--s:'+c[2]/s+'">'+code(c[4],0,0,s,s,k.length*7)+'</svg></div></div><div class="acts">'+btn('back',d.act,'btn p')+btn('back','Scan again','btn q')+'</div>'},
+B({k,step,n}){const d=K[k],bar=l=>'<div class="bar">'+btn('more','Pictures','btn','width:70px')+btn(step==1?'back':'scan:0','','sh','" aria-label="'+l)+'<span style="width:70px;text-align:right">'+(step==1?'Frozen':'Live')+'</span></div>';
+ if(step==2)return '<div class="gl"><h3>Pictures</h3><div class="gg">'+['link','shelf','pay','med'].map(x=>'<button data-a="kind:'+x+'">'+scene(x,'')+'<span>'+(x=='shelf'?sum(n)+' jars':K[x].h)+'</span></button>').join('')+'</div></div>'+st('#fff')+'<div class="bar" style="justify-content:center">'+btn('back','','sh','" aria-label="Back to the camera')+'</div>';
+ if(k=='shelf')return scene(k)+(step==1?'<div class="fade" style="inset:0;background:rgba(0,0,0,.3)"></div>':'')+d.c.map((c,i)=>'<div class="box" style="'+px([c[0]-6,c[1]-6,c[2]+12,c[3]+12])+'"></div><button class="tag" data-a="add:'+i+'" style="left:'+[12,92,192][i]+'px;top:'+[336,390,336][i]+'px">'+J[i]+' · '+n[i]+'</button>').join('')+hits(k,'add')+(step==1?'<div class="pan up" style="bottom:116px;padding-bottom:12px"><div class="h">'+sum(n)+' jars in this picture</div></div>':'')+st('#fff')+bar('Freeze the picture');
+ const c=d.c[0],y=c[1]+c[3]+18;
+ if(step==0)return scene(k)+'<div class="box" style="'+px([c[0]-7,c[1]-7,c[2]+14,c[3]+14])+'"></div><button class="tag" data-a="scan:0" style="left:'+Math.min(c[0]-10,120)+'px;top:'+y+'px">'+d.h+'</button>'+hits(k,'scan')+st('#fff')+bar('Freeze the picture');
+ return scene(k,'sc','0 '+(k=='link'?170:180)+' 300 620')+'<div class="fade" style="inset:0;background:rgba(0,0,0,.28)"></div><div class="box" style="'+px([c[0]-7,c[1]-7-(k=='link'?170:180),c[2]+14,c[3]+14])+'"></div><div class="pan up" style="top:222px"><div class="h">'+d.h+'</div><p>'+d.note+'</p>'+rows(d.rows)+btn('back',d.act,'btn p')+'</div>'+st('#fff')+bar('Back to live')},
+C({k,step,n}){const d=K[k],c=d.c[0],y=k=='shelf'?165:c[1]+c[3]/2-140,cam=scene(k,'cam','0 '+y+' 300 250')+rings(k,'#fff',-y)+hits(k,k=='shelf'?'add':'scan',-y)+st('#fff');
+ const old=x=>'<button class="ln" data-a="kind:'+x+'"><span>'+K[x].h+'<small>'+K[x].kind+'</small></span></button>';
+ const jar=J.map((j,i)=>'<button class="ln" data-a="add:'+i+'"><span>'+j+'<small>'+n[i]+(n[i]==1?' piece':' pieces')+'</small></span>'+marks(n[i],'#2340B8')+'</button>').join('');
+ if(step==2)return cam+'<div class="sheet up" style="top:120px"><h3><span>Share the list</span></h3><p style="font-size:14px">A plain CSV file, for any spreadsheet.</p><pre>name,count\n'+J.map((j,i)=>j+','+n[i]).join('\n')+'</pre><p style="font-size:14px;margin-top:16px">You type a name once. After that, the code brings it back.</p></div><div class="ft">'+btn('back','Done','btn p')+'</div>';
+ if(k=='shelf')return cam+'<div class="sheet"><h3><span>Pantry</span><span>'+sum(n)+'</span></h3>'+jar+'<p style="font-size:14px;margin-top:12px">Tap a jar to add a stroke.</p></div><div class="ft">'+btn('more','Share list','btn p')+'</div>';
+ return cam+'<div class="sheet"><h3><span>Today</span></h3>'+(step==1?'<div class="new up"><div class="h">'+d.h+'</div><p>'+d.note+'</p>'+rows(d.rows)+btn('back',d.act,'btn p')+'</div>':'<div class="ln" style="color:#5E6794">Tap the code to add it</div>')+hist.filter(x=>x!=k).map(old).join('')+'</div>'},
+D({k,step,n}){const d=K[k],c=d.c[0];
+ if(step==0)return scene(k)+rings(k,d.col)+hits(k,'scan')+st('#fff')+'<div class="ask">'+(k=='shelf'?'Tap a jar to count it':'Tap the code and I’ll read it')+'</div>';
+ const o='<div class="full flood" style="background:'+d.col+';--cx:'+(c[0]+c[2]/2)+'px;--cy:'+(c[1]+c[3]/2)+'px">';
+ if(k=='shelf')return o+(step==2?'<div class="say">'+sum(n)+' jars</div>'+rows(J.map((j,i)=>[j,n[i]])):'<div class="say">Jars so far</div><div class="num">'+sum(n)+'</div>')+'<div style="margin-top:auto">'+btn(step==2?'scan0':'more',step==2?'Hide the list':'Show the list','btn q')+btn('add:1','Count one more','btn p')+btn('back','Back to the camera','btn q')+'</div></div>'+st('#141414');
+ return o+'<div class="say"'+(step==2?' style="font-size:27px"':'')+'>'+d.say+'</div>'+(step==2?rows(d.rows):'<p>'+d.note+'</p>')+'<div style="margin-top:auto">'+btn(step==2?'scan0':'more',step==2?'Show less':'Show everything in it','btn q')+btn('back',d.act,'btn p')+btn('back','Don’t, scan again','btn q')+'</div></div>'+st('#141414')}};
+const logo={
+A:'<rect width="100" height="100" rx="23" fill="#B3263E"/><path fill="#fff" d="M30 20h40a8 8 0 0 1 8 8v44a8 8 0 0 1-8 8H30a8 8 0 0 1-8-8V28a8 8 0 0 1 8-8z"/><path fill="#1C1C1E" d="M32 32h5v22h-5zM41 32h9v22h-9zM54 32h4v22h-4zM62 32h6v22h-6z"/><path stroke="#B3263E" stroke-width="6" stroke-linecap="round" d="M35 67h24"/>',
+B:'<rect width="100" height="100" rx="23" fill="#121616"/><circle cx="50" cy="50" r="31" fill="none" stroke="#8CF2C8" stroke-width="8"/><path fill="#fff" d="M35 37h5v26h-5zM45 32h9v36h-9zM59 37h6v26h-6z"/>',
+C:'<rect width="100" height="100" rx="23" fill="#fff"/><path d="M22 0v100" stroke="#F0A3A3" stroke-width="2.5"/><path d="M36 26l-2 48M49 28l1 47M63 25l-2 49M76 28l1 46M28 66L86 36" stroke="#2340B8" stroke-width="7" stroke-linecap="round" fill="none"/><rect x="1" y="1" width="98" height="98" rx="22" fill="none" stroke="#C9D4F2" stroke-width="2"/>',
+D:'<rect width="100" height="100" rx="23" fill="#141414"/><path fill="#FFD54A" d="M20 24h60v44H48L32 82V68H20z"/><path fill="#141414" d="M31 34h5v24h-5zM41 34h10v24H41zM56 34h4v24h-4zM65 34h6v24h-6z"/>'};
+const D=[
+{d:'A',n:'Label',s:'The code becomes a label',bg:'#F2F2F4',f:'Manrope',p:['You scan, and the code lifts off the picture, straightens and prints itself on a clean label with its meaning. The labels you keep pile up in the history.','White cards, soft grey and one berry red, close to Open Scanner.'],b:'Best for: one code at a time, with calm and trust.',w:'Weak at: many codes in a row.',f3:[['link',0,'Point. The code is outlined.'],['link',1,'It lifts off and becomes a label.'],['pay',2,'The history is a pile of labels.']]},
+{d:'B',n:'Lens',s:'The meaning appears on the thing',bg:'#D3F7E7',f:'Inter Tight',p:['Tags sit on the codes in the live picture, so you often know enough without a tap. The shutter freezes the picture, and you choose calmly.','Your history is the pictures themselves, so you remember where you saw a code.'],b:'Best for: several codes at once, and speed.',w:'Weak at: long details; pictures take more space and show more of your life.',f3:[['shelf',0,'Every code gets a tag, live.'],['pay',1,'Freeze, and the tag opens.'],['link',2,'The history is what you saw.']]},
+{d:'C',n:'List',s:'Every scan is a line',bg:'#DCE5FF',f:'Figtree',p:['The camera stays open on top while a list grows below it. Scan the same thing again and it gets another tally stroke, which is where the name comes from.','Ruled paper and ballpoint blue. The list leaves as a plain CSV file.'],b:'Best for: pantries, books, stockrooms, moving boxes.',w:'Weak at: a single quick link; it always feels like a list.',f3:[['link',1,'A link is a line that opens up.'],['shelf',0,'Repeats become strokes.'],['shelf',2,'Share the list as a file.']]},
+{d:'D',n:'Plain',s:'One sentence fills the screen',bg:'#FFD54A',f:'Familjen Grotesk',p:['No cards and no icons. The whole screen says what the code would do, in one sentence, with one big button. Colour tells the kinds apart.','Large type makes it readable at arm’s length and for people who see poorly.'],b:'Best for: clarity, accessibility and being remembered.',w:'Weak at: details and history, which hide a tap away.',f3:[['link',1,'A link, in one sentence.'],['pay',1,'A payment, in another colour.'],['med',2,'Everything in it, on request.']]}];
+const state={};let cur='link';
+const draw=(d,go)=>{const e=$('#p'+d);e.className='ph '+d+(go?' go':'');e.innerHTML=V[d](state[d])};
+const reset=(d,k,step=0)=>state[d]={k,step,n:state[d]?.n||[2,3,1]};
+$('.live').innerHTML=D.map(x=>'<figure><div id="p'+x.d+'" class="ph"></div><figcaption><b>'+x.n+'</b>'+x.s+'.<a href="#'+x.n.toLowerCase()+'">See the flow</a></figcaption></figure>').join('');
+$('.sit').innerHTML=Object.keys(K).map(k=>'<button data-k="'+k+'">'+K[k].name+'</button>').join('');
+const pick=k=>{cur=k;document.querySelectorAll('.sit button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==k));D.forEach(x=>{reset(x.d,k);draw(x.d)})};
+$('.sit').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.k)};
+$('.live').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const d=b.closest('.ph').id[1],s=state[d],[a,v]=b.dataset.a.split(':');
+ let go=true;
+ if(a=='scan'){if(s.k=='shelf'&&(d=='A'||d=='D'))s.n[+v]++;s.step=1}else if(a=='scan0'){s.step=1;go=false}else if(a=='add'){s.n[+v]++;go=false}else if(a=='more'){go=d!='D';s.step=2}else if(a=='back'){s.step=0;s.k=cur}else if(a=='kind'){s.k=v;s.step=1}
+ draw(d,go);$('#p'+d+' button')?.focus({preventScroll:true})};
+$('#dirs').innerHTML=D.map(x=>'<section class="band" id="'+x.n.toLowerCase()+'" style="background:'+x.bg+'"><div class="in dir"><div class="txt"><div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true">'+logo[x.d]+'</svg><b style="font:700 21px/1.1 '+x.f+',sans-serif">Open Barcode<br>Scanner</b></div><h2 style="font-family:'+x.f+',sans-serif">'+x.n+'</h2>'+x.p.map(p=>'<p>'+p+'</p>').join('')+'<p class="best">'+x.b+'</p><p>'+x.w+'</p></div><div class="flow">'+x.f3.map(f=>'<figure><div class="ph '+x.d+'" inert>'+V[x.d]({k:f[0],step:f[1],n:[4,7,2]})+'</div><figcaption>'+f[2]+'</figcaption></figure>').join('')+'</div></div></section>').join('');
+$('#cmp').innerHTML=[['Taps to the answer','One, or none with a single code','None','One, or none with a single code','One, or none with a single code'],['Several codes','Pick one first','Its strength','Each becomes a line','Pick one first'],['Counting','A label with totals','Counts per picture','Its strength','One big number'],['History','Pile of labels','Pictures','The list itself','Not shown yet'],['Next to Open Scanner','Clear sibling','Different, darker','Related, more playful','Its own character'],['Effort to build','Medium: the lift animation','High: steady live tags','Low','Low']].map(r=>'<tr><th>'+r[0]+'</th>'+r.slice(1).map((t,i)=>'<td data-l="'+D[i].n+'">'+t+'</td>').join('')+'</tr>').join('');
+pick('link');
+}</script></body></html>
