@@ -1,8 +1,11 @@
 package at.stefl.tally.scan
 
+import android.hardware.display.DisplayManager
 import androidx.camera.core.Camera
+import androidx.camera.core.CameraInfoUnavailableException
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.ImageAnalysis
+import androidx.camera.core.InitializationException
 import androidx.camera.core.Preview
 import androidx.camera.core.UseCaseGroup
 import androidx.camera.core.resolutionselector.ResolutionSelector
@@ -15,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
@@ -24,6 +28,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -57,13 +62,37 @@ fun CameraView(
         }
     }
 
+    // Half a turn changes neither the size nor the configuration.
+    val screen = LocalView.current
+    var rotation by remember { mutableIntStateOf(screen.display?.rotation ?: 0) }
+    DisposableEffect(screen) {
+        val displays = context.getSystemService(DisplayManager::class.java)
+        val listener =
+            object : DisplayManager.DisplayListener {
+                override fun onDisplayAdded(id: Int) = Unit
+
+                override fun onDisplayRemoved(id: Int) = Unit
+
+                override fun onDisplayChanged(id: Int) {
+                    screen.display?.let { rotation = it.rotation }
+                }
+            }
+        displays.registerDisplayListener(listener, null)
+        onDispose { displays.unregisterDisplayListener(listener) }
+    }
+
     AndroidView({ view }, modifier.fillMaxSize().onSizeChanged { size = it })
 
-    LaunchedEffect(size, owner) {
+    LaunchedEffect(size, rotation, owner) {
         if (size == IntSize.Zero) return@LaunchedEffect
-        val provider = ProcessCameraProvider.awaitInstance(context)
+        val provider =
+            try {
+                ProcessCameraProvider.awaitInstance(context)
+            } catch (_: InitializationException) {
+                // The camera of the phone doesn't answer. Photos still work.
+                return@LaunchedEffect
+            }
         val port = view.viewPort ?: return@LaunchedEffect
-        val rotation = view.display?.rotation ?: return@LaunchedEffect
         val preview = Preview.Builder().setTargetRotation(rotation).build()
         preview.surfaceProvider = view.surfaceProvider
         val analysis =
@@ -117,6 +146,8 @@ fun CameraView(
             awaitCancellation()
         } catch (_: IllegalArgumentException) {
             // No camera that can do both. Photos still work.
+        } catch (_: CameraInfoUnavailableException) {
+            // The same.
         } finally {
             camera = null
             analysis.clearAnalyzer()

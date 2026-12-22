@@ -77,7 +77,7 @@ class MainActivity : ComponentActivity() {
 
     private fun show(uri: Uri, intent: Intent) {
         // Only what another app hands over, never a file of this app.
-        if (uri.scheme != "content" || uri.authority == "$packageName.files") return
+        if (uri.scheme != "content" || uri.host == "$packageName.files") return
         app.scan.isDemo = BuildConfig.DEBUG && intent.getBooleanExtra("demo", false)
         app.show(uri)
     }

@@ -68,8 +68,10 @@ fun LargeCode(code: Code, title: String, close: () -> Unit) {
                 Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
                 Alignment.CenterHorizontally,
             ) {
+                // Bars have no height of their own: they fill the frame.
+                val isBars = image.height == 1
                 val shape =
-                    if (code.symbology.isLinear) Modifier.height(140.dp)
+                    if (isBars) Modifier.height(140.dp)
                     else Modifier.aspectRatio(image.width.toFloat() / image.height)
                 Image(
                     image.asImageBitmap(),
@@ -78,8 +80,7 @@ fun LargeCode(code: Code, title: String, close: () -> Unit) {
                         .widthIn(max = 420.dp)
                         .fillMaxWidth()
                         .then(shape),
-                    contentScale =
-                        if (code.symbology.isLinear) ContentScale.FillBounds else ContentScale.Fit,
+                    contentScale = if (isBars) ContentScale.FillBounds else ContentScale.Fit,
                     filterQuality = FilterQuality.None,
                 )
                 Text(
