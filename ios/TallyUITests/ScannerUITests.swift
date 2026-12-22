@@ -189,11 +189,12 @@ final class ScannerUITests: XCTestCase {
         again.buttons["recent"].tap()
         again.buttons["Settings"].tap()
         again.buttons["Delete all names"].tap()
-        // The row, and the button that confirms it.
+        // The row, and the button that confirms it. Their order depends on the version of iOS, but
+        // the dialog covers the row.
         let confirm = again.buttons.matching(identifier: "Delete all names")
         Thread.sleep(forTimeInterval: 1)
         picture("delete names")
-        confirm.element(boundBy: confirm.count - 1).tap()
+        try XCTUnwrap(confirm.allElementsBoundByIndex.last { $0.isHittable }).tap()
         XCTAssertTrue(again.buttons["Delete all names"].waitForNonExistence(timeout: 5))
     }
 
