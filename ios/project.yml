@@ -13,6 +13,8 @@ targets:
       - path: Tally
       - path: ../spec/tables.json
         buildPhase: resources
+      - path: ../spec/public-suffixes.txt
+        buildPhase: resources
     entitlements:
       path: Tally/Tally.entitlements
       properties:

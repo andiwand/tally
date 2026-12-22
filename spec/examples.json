@@ -43,6 +43,33 @@
     }
   },
   {
+    "name": "an ending below a wildcard",
+    "symbology": "qr",
+    "payload": "https://a.b.kawasaki.jp/",
+    "kind": "link",
+    "facts": {
+      "site": "a.b.kawasaki.jp"
+    }
+  },
+  {
+    "name": "an exception to a wildcard",
+    "symbology": "qr",
+    "payload": "https://x.city.kawasaki.jp/",
+    "kind": "link",
+    "facts": {
+      "site": "city.kawasaki.jp"
+    }
+  },
+  {
+    "name": "an ending in other letters",
+    "symbology": "qr",
+    "payload": "https://a.muster.个人.hk/",
+    "kind": "link",
+    "facts": {
+      "site": "muster.个人.hk"
+    }
+  },
+  {
     "name": "a Cyrillic letter",
     "symbology": "qr",
     "payload": "https://kаffee-shop.example",

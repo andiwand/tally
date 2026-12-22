@@ -22,4 +22,5 @@ Counting a whole shelf comes next: [PLAN.md](PLAN.md). What changed: [CHANGELOG.
 - **Android:** a JDK 17 or later (Android Studio's) and the Android SDK, then
   `cd android && ./gradlew assembleDebug`.
 
-MIT licence.
+MIT licence. The Public Suffix List in `spec/public-suffixes.txt` is under the Mozilla Public
+License 2.0.

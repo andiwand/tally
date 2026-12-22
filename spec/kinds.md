@@ -19,8 +19,8 @@ Digits in an EAN-13, EAN-8, UPC-A, UPC-E or ITF-14 code. The same digits in anot
 Starts with `http://` or `https://`, in any case, and has no space in it. Anything else, also
 `www.…`, is text.
 
-- **Site:** the last two parts of the host, or three after an ending such as `co.uk`, or one more
-  than a shared host such as `github.io`. This is a short rule, not the full Public Suffix List.
+- **Site:** the public ending of the host and one part more, by the Public Suffix List
+  ([`public-suffixes.txt`](public-suffixes.txt)): `shop.co.uk`, `muster.github.io`.
 - A name with other letters is shown in them, unless it has signs that are neither letters nor
   digits: then it stays in its code, `xn--…`.
 - **Prefix:** what stands before the site is named, unless it is an everyday word (`www`) or has two

@@ -14,8 +14,6 @@ struct Tables: Decodable, Sendable {
 
     var trackerNames: Set<String>
     var trackerPrefixes: [String]
-    var sharedEndings: [String]
-    var countrySecondLevels: Set<String>
     var everydayPrefixes: Set<String>
     var shortLinks: Set<String>
     var lookalikes: [Lookalikes]

@@ -28,39 +28,6 @@
   "trackerPrefixes": [
     "utm_"
   ],
-  "sharedEndings": [
-    "github.io",
-    "gitlab.io",
-    "pages.dev",
-    "workers.dev",
-    "web.app",
-    "firebaseapp.com",
-    "netlify.app",
-    "vercel.app",
-    "herokuapp.com",
-    "azurewebsites.net",
-    "blogspot.com",
-    "wordpress.com",
-    "cloudfront.net",
-    "s3.amazonaws.com",
-    "myshopify.com"
-  ],
-  "countrySecondLevels": [
-    "co",
-    "com",
-    "net",
-    "org",
-    "gov",
-    "edu",
-    "ac",
-    "or",
-    "ne",
-    "go",
-    "gv",
-    "gob",
-    "gouv",
-    "sch"
-  ],
   "everydayPrefixes": [
     "www",
     "www2",

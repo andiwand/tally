@@ -39,7 +39,7 @@ struct WebLink: Equatable, Sendable {
         guard !labels.isEmpty else { return nil }
         let isNumber =
             name.contains(":") || labels.allSatisfy { $0.allSatisfy(\.isNumber) || $0.hasPrefix("0x") }
-        let count = isNumber ? labels.count : Self.siteLength(name, labels)
+        let count = isNumber ? labels.count : PublicSuffixes.shared.siteLength(labels)
         let before = labels.dropLast(count).joined(separator: ".")
 
         self.url = url
@@ -70,20 +70,6 @@ struct WebLink: Equatable, Sendable {
         if let query = parts?.percentEncodedQuery { text += "?" + query }
         if let fragment = parts?.percentEncodedFragment { text += "#" + fragment }
         return text
-    }
-
-    /// How many labels at the end belong to the site. A short rule instead of the full Public
-    /// Suffix List; when it is wrong for a rare ending, it may name too little (spec/kinds.md).
-    private static func siteLength(_ name: String, _ labels: [String]) -> Int {
-        for ending in Tables.shared.sharedEndings where name.hasSuffix("." + ending) {
-            return ending.split(separator: ".").count + 1
-        }
-        if labels.count >= 3, labels[labels.count - 1].count == 2,
-            Tables.shared.countrySecondLevels.contains(labels[labels.count - 2])
-        {
-            return 3
-        }
-        return min(2, labels.count)
     }
 
     private static func withoutTrackers(_ parts: URLComponents, _ url: URL) -> (URL, Int) {
