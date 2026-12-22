@@ -15,8 +15,6 @@ targets:
         buildPhase: resources
       - path: ../spec/public-suffixes.txt
         buildPhase: resources
-    dependencies:
-      - target: TallyWidgets
     entitlements:
       path: Tally/Tally.entitlements
       properties:
@@ -63,32 +61,6 @@ targets:
             LSItemContentTypes: [public.image, com.adobe.pdf]
         NSCameraUsageDescription: Open Barcode Scanner uses the camera to read barcodes and QR codes.
         NSContactsUsageDescription: Open Barcode Scanner saves a contact from a code when you add it.
-  # The button on the Lock Screen and the controls in Control Center.
-  TallyWidgets:
-    type: app-extension
-    platform: iOS
-    sources:
-      - path: TallyWidgets
-      - path: Tally/Quick/OpenIntents.swift
-    settings:
-      base:
-        PRODUCT_NAME: TallyWidgets
-        PRODUCT_BUNDLE_IDENTIFIER: at.stefl.tally.widgets
-        MARKETING_VERSION: "0.1.0"
-        CURRENT_PROJECT_VERSION: "1"
-        SWIFT_VERSION: "6.0"
-        SWIFT_EMIT_LOC_STRINGS: true
-        TARGETED_DEVICE_FAMILY: "1,2"
-        CODE_SIGN_STYLE: Automatic
-        SKIP_INSTALL: true
-    info:
-      path: TallyWidgets/Info.plist
-      properties:
-        CFBundleDisplayName: Open Barcode Scanner
-        CFBundleShortVersionString: $(MARKETING_VERSION)
-        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        NSExtension:
-          NSExtensionPointIdentifier: com.apple.widgetkit-extension
   TallyTests:
     type: bundle.unit-test
     platform: iOS

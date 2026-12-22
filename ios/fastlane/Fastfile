@@ -63,8 +63,6 @@ IOS_DIR = File.expand_path("..").freeze
 REPO_DIR = File.expand_path("../..").freeze
 PROJECT = File.join(IOS_DIR, "Tally.xcodeproj").freeze
 BUNDLE_ID = "at.stefl.tally".freeze
-# Each target has its own bundle identifier, and so its own provisioning profile.
-BUNDLE_IDS = { "Tally" => BUNDLE_ID, "TallyWidgets" => "#{BUNDLE_ID}.widgets" }.freeze
 SCREENSHOT_SCHEME = "Tally Screenshots".freeze
 # The certificate is of the type iOS Distribution, whose name starts with this. The account has no
 # room for one more Apple Distribution certificate.
@@ -150,26 +148,20 @@ platform :ios do
     key_path = api_key_file
     profile_dir = Dir.mktmpdir("provisioning-profile")
     begin
-      api_key = asc_key(path: key_path)
-      team = nil
-      profiles = BUNDLE_IDS.to_h do |target, bundle_id|
-        get_provisioning_profile(api_key: api_key, app_identifier: bundle_id, output_path: profile_dir,
-                                 filename: "#{target}.mobileprovision")
-        name = lane_context[SharedValues::SIGH_NAME]
-        profile = FastlaneCore::ProvisioningProfile.parse(lane_context[SharedValues::SIGH_PROFILE_PATH])
-        team = profile.fetch("TeamIdentifier").first
-        # The project is not in Git, so the signing settings stay out of the repository.
-        update_code_signing_settings(
-          path: PROJECT, targets: [target], use_automatic_signing: false, team_id: team,
-          code_sign_identity: SIGNING_IDENTITY, profile_name: name
-        )
-        [bundle_id, name]
-      end
+      get_provisioning_profile(api_key: asc_key(path: key_path), app_identifier: BUNDLE_ID, output_path: profile_dir)
+      profile_name = lane_context[SharedValues::SIGH_NAME]
+      profile = FastlaneCore::ProvisioningProfile.parse(lane_context[SharedValues::SIGH_PROFILE_PATH])
+      team = profile.fetch("TeamIdentifier").first
+      # The project is not in Git, so the signing settings stay out of the repository.
+      update_code_signing_settings(
+        path: PROJECT, targets: ["Tally"], use_automatic_signing: false, team_id: team,
+        code_sign_identity: SIGNING_IDENTITY, profile_name: profile_name
+      )
       build_app(
         project: PROJECT,
         scheme: "Tally",
         export_method: "app-store",
-        export_options: { signingStyle: "manual", signingCertificate: SIGNING_IDENTITY, teamID: team, provisioningProfiles: profiles },
+        export_options: { signingStyle: "manual", signingCertificate: SIGNING_IDENTITY, teamID: team, provisioningProfiles: { BUNDLE_ID => profile_name } },
         xcargs: "MARKETING_VERSION=#{version.shellescape} CURRENT_PROJECT_VERSION=#{build_number.shellescape}",
         output_directory: IPA_DIR,
         output_name: "Tally.ipa"
