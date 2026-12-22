@@ -6,14 +6,23 @@ Sehen, wessen Seite ein Link öffnet, nicht nur, wie er beginnt. Die App weist a
 ZAHLUNGEN
 Empfänger, IBAN, Betrag und Zweck eines Zahlungscodes (EPC-QR-Code, Girocode) sehen und für die Bank-App kopieren.
 
+MEDIKAMENTE UND LEBENSMITTEL
+Ablaufdatum, Charge und Seriennummer einer Packung sehen, wenn ihr Code sie enthält, und eine Erinnerung in den Kalender eintragen. Der Medikationsplan zeigt jedes Medikament mit seinen Zeiten.
+
+ZÄHLEN
+Jeder Code, der ins Bild kommt, zählt eins dazu. Produkte benennen, Zahlen ändern und die Liste als CSV-Datei teilen.
+
+REISEN UND TERMINE
+Den Flug einer Bordkarte oder einen Termin in den Kalender eintragen.
+
 WLAN, KONTAKTE, PRODUKTE
 Mit einem Netz verbinden, ohne das Passwort zu tippen. Einen Kontakt hinzufügen. Sehen, ob eine Artikelnummer stimmt und wo sie vergeben wurde.
 
 MEHRERE CODES AUF EINMAL
-Auf einem Paket sind drei Codes? Jeder bekommt ein eigenes Schild. Auch Codes in Fotos lassen sich lesen.
+Auf einem Paket sind drei Codes? Jeder bekommt ein eigenes Schild. Auch Codes in Fotos und PDFs lassen sich lesen.
 
 ZULETZT
-Was gelesen wurde, bleibt 30 Tage auf diesem Gerät und wird dann gelöscht. Wichtiges lässt sich anheften. Zahlungen und WLAN bleiben nur angeheftet.
+Was gelesen wurde, bleibt 30 Tage auf diesem Gerät und wird dann gelöscht. Wichtiges lässt sich anheften. Zahlungen, WLAN und andere private Codes bleiben nur angeheftet.
 
 PRIVAT
 Kein Konto, keine Werbung, keine Analyse und kein Server von uns. Codes werden auf dem Gerät gelesen, auch offline.
