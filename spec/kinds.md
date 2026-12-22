@@ -108,7 +108,8 @@ tax rate are added up. The signature is not checked, and the label says so.
 ## Phone, message, mail, place
 
 `tel:`, `sms:`, `SMSTO:`, `mailto:`, `MATMSG:`, `geo:`. Unusual: a number with `*` or `#`, which is only
-copied, never dialled; a number of up to six digits, which can cost more.
+copied, never dialled; a number of up to six digits, which can cost more. In `SMSTO:number:text`, a `?`
+belongs to the text.
 
 ## One-time password, eSIM
 

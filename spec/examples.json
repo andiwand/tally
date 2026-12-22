@@ -575,6 +575,16 @@
     }
   },
   {
+    "name": "a message with a question",
+    "symbology": "qr",
+    "payload": "SMSTO:+4315550142:Kommst du? Um 12:30",
+    "kind": "message",
+    "facts": {
+      "number": "+4315550142",
+      "text": "Kommst du? Um 12:30"
+    }
+  },
+  {
     "name": "a mail",
     "symbology": "qr",
     "payload": "mailto:anna@muster.example?subject=Frage%20zu%20118&body=Hallo",
@@ -605,6 +615,15 @@
     "facts": {
       "position": "48.2082,16.3738",
       "name": "Stephansplatz"
+    }
+  },
+  {
+    "name": "a place next to the line of zero degrees",
+    "symbology": "qr",
+    "payload": "geo:51.4779,-0.0005",
+    "kind": "place",
+    "facts": {
+      "position": "51.4779,-0.0005"
     }
   },
   {

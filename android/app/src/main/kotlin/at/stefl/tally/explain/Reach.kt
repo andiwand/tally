@@ -1,5 +1,6 @@
 package at.stefl.tally.explain
 
+import java.math.BigDecimal
 import kotlin.math.abs
 
 /** Somebody to call or write to, or a place to go to. */
@@ -35,7 +36,7 @@ sealed interface Reach {
 
     data class Place(val latitude: Double, val longitude: Double, val name: String) : Reach {
         val position
-            get() = "$latitude,$longitude"
+            get() = plain(latitude) + "," + plain(longitude)
 
         override val url: String
             get() {
@@ -69,9 +70,11 @@ sealed interface Reach {
                 "tel" -> number(body)?.let(::Call)
                 "sms",
                 "smsto" -> {
-                    // "SMSTO:number:text" is the older form.
-                    val number = number(body.substringBefore(':')) ?: return null
-                    Message(number, if (':' in body) body.substringAfter(':') else item("body"))
+                    // "SMSTO:number:text" is the older form. There, a "?" belongs to the text.
+                    val isOlder = ':' in parts[2]
+                    val number = number(if (isOlder) body.substringBefore(':') else body)
+                    val text = payload.substringAfter(':').substringAfter(':')
+                    Message(number ?: return null, if (isOlder) decode(text) else item("body"))
                 }
                 "mailto" -> mail(body, item("subject"), item("body"))
                 else -> place(body, item("q"))
@@ -93,6 +96,12 @@ sealed interface Reach {
             text.substringBefore(';').trim().takeIf { it.matches(dialled) }
 
         private fun decode(text: String) = text.percentDecoded() ?: text
+
+        /** Not as "5.0E-4", which other apps don't read. */
+        private fun plain(degrees: Double): String =
+            degrees.toString().let {
+                if ('E' in it) BigDecimal(it).stripTrailingZeros().toPlainString() else it
+            }
 
         private fun plain(number: String) = number.filter { it in "+0123456789" }
 

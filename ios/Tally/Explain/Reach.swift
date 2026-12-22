@@ -27,10 +27,11 @@ enum Reach: Equatable, Sendable {
             guard let number = Self.number(body) else { return nil }
             self = .call(number: number)
         case "sms", "smsto":
-            // "SMSTO:number:text" is the older form.
-            let parts = body.split(separator: ":", maxSplits: 1).map(String.init)
-            guard let number = parts.first.flatMap(Self.number) else { return nil }
-            self = .message(number: number, text: parts.count > 1 ? parts[1] : item("body"))
+            // "SMSTO:number:text" is the older form. There, a "?" belongs to the text.
+            let isOlder = match.2.contains(":")
+            let parts = payload.split(separator: ":", maxSplits: 2, omittingEmptySubsequences: false)
+            guard let number = Self.number(isOlder ? Self.decode(parts[1]) : body) else { return nil }
+            self = .message(number: number, text: isOlder ? Self.decode(parts[2]) : item("body"))
         case "mailto": self.init(mail: body, subject: item("subject"), text: item("body"))
         default:
             // "48.2,16.37;u=35?q=name"
