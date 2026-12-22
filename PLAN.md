@@ -83,8 +83,10 @@ The last scans, to come back to a code that is no longer in front of you.
 ## Next
 
 1. **Scaffolding** (done): the repository, empty apps that build on both platforms, CI.
-2. **Design:** choose a direction (`design/`), then the full design: the logo, light and dark,
-   every screen including Recent.
+2. **Design:** the direction is chosen, Label and Lens together
+   (`design/2026-12-22-directions-2.html`): live tags on the codes, then a label with the meaning,
+   and a counting mode with tally strokes. Next the full design: the logo, light and dark, every
+   screen including Recent.
 3. **Spec:** how each kind is read, and the rules of Recent, in `spec/`, with example codes both
    apps are tested against.
 4. **Scan and explain (iOS):** the camera, the picker, pictures, the kinds of version 1.
@@ -96,8 +98,8 @@ The last scans, to come back to a code that is no longer in front of you.
 
 ## Open questions
 
-- **Design direction:** Label, Lens, List or Plain. Leaning: Label, with the picker of Lens for
-  several codes and List for Count.
+- **Tags:** whether they hold still enough in the live picture, to be tried on a phone first. If
+  not, they appear only once the picture is frozen.
 - **Android engine:** leaning to zxing-cpp (Apache 2.0) over ML Kit (proprietary, not for F-Droid).
 - **Names:** check that "Open Barcode Scanner" is free in both stores, and "Tally" for trademarks,
   before the first upload fixes the app ID.
