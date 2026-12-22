@@ -7,7 +7,7 @@ Orientation for agents: what this is, the rules, the layout and the conventions.
 
 Tally is an open-source barcode and QR code scanner for phones; the app is called **Open Barcode
 Scanner**. It reads a code, says in plain words what it holds, and acts only when the user says so.
-It also scans many codes in a row and counts them. MIT licence.
+Counting many codes in a row is planned. MIT licence.
 
 ## Rules
 
@@ -19,17 +19,17 @@ It also scans many codes in a row and counts them. MIT licence.
   is off until the user asks for it.
 - **Codes are private.** They hold payments, passwords and names: they stay out of logs and backups.
 - **Native on each platform.** Swift and SwiftUI on iOS, Kotlin and Compose on Android. The apps
-  share no code; behaviour both must share (how each kind is read) is written down in `spec/` once
-  it is decided, one Markdown file per topic.
+  share no code; behaviour both must share is written down in `spec/`, one Markdown file per topic.
+  Change the spec and its examples together with the code.
 - **Out of scope:** price comparison, a loyalty card wallet, our own sync.
 
 ## Layout
 
 | Path | What |
 |---|---|
-| `ios/` | The iOS app: an XcodeGen project (`project.yml`), the app in `Tally/`, tests in `TallyTests/`. `xcodegen generate` writes `Tally.xcodeproj` (not committed). |
+| `ios/` | The iOS app: an XcodeGen project (`project.yml`), the app in `Tally/`, unit tests in `TallyTests/`, and `TallyUITests/`, which drives the app with a photo and leaves screenshots. `xcodegen generate` writes `Tally.xcodeproj` (not committed). |
 | `android/` | The Android app: one Gradle project, the module `app/` (package `at.stefl.tally`). Versions in `gradle/libs.versions.toml`. |
-| `spec/` | Behaviour both apps share, once decided (planned). |
+| `spec/` | Behaviour both apps share: how each kind is read, tags, Recent. `examples.json` tests it, `tables.json` ships in the apps. |
 | `design/` | The design, as HTML pages: `2026-12-22-full-design.html` has the logo, colours, every screen and the rules for words and motion. Follow it. The directions are how we got there. Keep a page under about 300 KB: shrink the pictures in it. `scenes/` renders the pictures. |
 | `assets/` | The logo as SVG: the app icon (rounded and square) and the glyph (colour and one colour). The icons of both apps come from these. |
 | `.github/workflows/` | One workflow per platform, with path filters. |

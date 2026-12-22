@@ -4,16 +4,16 @@
 
 ---
 
-Tally is going to be an open-source barcode and QR code scanner for iPhone and Android. Point the
-camera at a code and read what it means in plain words: where a link really goes, whom a payment
-is for, when a medicine expires. Nothing opens until you say so.
+Tally is an open-source barcode and QR code scanner for iPhone, and later for Android. Point the
+camera at a code and read what it means in plain words: whose site a link leads to, whom a payment
+is for, what a Wi-Fi code contains. Nothing opens until you say so.
 
 - **No account, no ads, no tracking, no subscription.** Codes are read on the phone.
 - **Works offline.** Looking something up on the internet is a choice, never a step.
-- **Counts too.** Scan a shelf in one go and export the list.
+- **Forgets.** What you scan stays on the phone and is deleted after 30 days, unless you pin it.
 
-Tally is at its very start: the apps are empty and nothing is released. What comes next:
-[PLAN.md](PLAN.md). What changed: [CHANGELOG.md](CHANGELOG.md).
+Nothing is released yet. The iPhone app is built and being tried; the Android app is still empty.
+Counting a whole shelf comes next: [PLAN.md](PLAN.md). What changed: [CHANGELOG.md](CHANGELOG.md).
 
 ## Build
 

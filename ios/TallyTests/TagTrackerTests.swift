@@ -5,7 +5,7 @@ import XCTest
 final class TagTrackerTests: XCTestCase {
     private func code(_ payload: String, x: CGFloat, y: CGFloat = 300) -> SeenCode {
         SeenCode(
-            payload: payload,
+            code: Code(payload: payload, symbology: .qr),
             corners: [
                 CGPoint(x: x, y: y), CGPoint(x: x + 100, y: y), CGPoint(x: x + 100, y: y + 100),
                 CGPoint(x: x, y: y + 100),
@@ -48,6 +48,13 @@ final class TagTrackerTests: XCTestCase {
         tracker.update([], at: 0.3)
         XCTAssertEqual(tracker.tags.count, 1)
         tracker.update([], at: 0.4)
+        XCTAssertTrue(tracker.tags.isEmpty)
+    }
+
+    func testTagGoesWithoutAnotherFrame() {
+        var tracker = TagTracker()
+        tracker.update([code("a", x: 0)], at: 0)
+        tracker.expire(at: 0.4)
         XCTAssertTrue(tracker.tags.isEmpty)
     }
 

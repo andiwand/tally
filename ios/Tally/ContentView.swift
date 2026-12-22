@@ -1,42 +1,172 @@
 import AVFoundation
+import PhotosUI
 import SwiftUI
 
-/// The first screen: the camera, or why there is none.
+/// The first screen: the camera, or why there is none; a photo; and the label over them.
 struct ContentView: View {
     private enum Access {
-        case unknown, ready, denied, missing
+        case notAsked, ready, denied, missing
     }
 
-    @State private var access = Access.unknown
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(Preferences.self) private var preferences
+    @Environment(RecentStore.self) private var recent
+    @State private var model = ScanModel()
+    @State private var access = Self.currentAccess()
+    @State private var showsRecent = false
+    @State private var showsPhotos = false
+    @State private var pickedItem: PhotosPickerItem?
 
     var body: some View {
+        Group {
+            if model.photo != nil || access == .ready {
+                ScannerView(
+                    model: model, isCovered: showsRecent, choosePhoto: { showsPhotos = true },
+                    openRecent: { showsRecent = true })
+            } else {
+                welcome
+            }
+        }
+        .photosPicker(isPresented: $showsPhotos, selection: $pickedItem, matching: .images)
+        .onChange(of: pickedItem) { _, item in
+            guard let item else { return }
+            pickedItem = nil
+            Task {
+                let data = try? await item.loadTransferable(type: Data.self)
+                await show(data)
+            }
+        }
+        .sheet(isPresented: $showsRecent) { RecentView() }
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            if phase == .active {
+                access = Self.currentAccess()
+                recent.load()
+                recent.deleteOld(days: preferences.keepDays)
+            } else {
+                // The system turns the light off as well.
+                model.isLightOn = false
+            }
+        }
+        #if DEBUG
+            // The simulator has no camera: the UI tests hand over a picture.
+            .task {
+                if let path = ProcessInfo.processInfo.environment["TALLY_PHOTO"] {
+                    await show(FileManager.default.contents(atPath: path))
+                }
+            }
+        #endif
+    }
+
+    /// A picture that cannot be opened has no code either, and gets the same answer.
+    private func show(_ data: Data?) async {
+        let photo = await PhotoReader.read(data ?? Data())
+        model.show(photo ?? Photo(image: UIImage(), codes: []))
+    }
+
+    @ViewBuilder private var welcome: some View {
         switch access {
-        case .unknown:
-            Color.black.ignoresSafeArea().task { access = await ask() }
-        case .ready:
-            ScannerView()
+        case .notAsked, .ready:
+            MessageScreen(
+                title: "See what a code says before it does anything",
+                text: "The camera reads codes on this phone. Nothing is recorded or sent.",
+                photoTitle: "Choose a photo instead", choosePhoto: { showsPhotos = true },
+                openRecent: nil
+            ) {
+                Image("Logo").resizable().frame(width: 124, height: 124)
+            } action: {
+                Button("Use the camera") {
+                    Task {
+                        _ = await AVCaptureDevice.requestAccess(for: .video)
+                        access = Self.currentAccess()
+                    }
+                }
+            }
         case .denied:
-            ContentUnavailableView {
-                Label("No access to the camera", systemImage: "barcode.viewfinder")
-            } description: {
-                Text("Allow the camera in Settings to scan codes.")
-            } actions: {
-                Link("Open Settings", destination: URL(string: UIApplication.openSettingsURLString)!)
+            MessageScreen(
+                title: "The camera is off for this app",
+                text: "Turn it on in Settings to scan. Photos work without it.",
+                photoTitle: "Choose a photo", choosePhoto: { showsPhotos = true },
+                openRecent: { showsRecent = true }
+            ) {
+                Image(systemName: "camera").font(.system(size: 54, weight: .light))
+                    .foregroundStyle(Color.berry)
+            } action: {
+                Button("Open Settings") {
+                    UIApplication.shared.open(URL(string: UIApplication.openSettingsURLString)!)
+                }
             }
         case .missing:
-            ContentUnavailableView(
-                "No camera", systemImage: "barcode.viewfinder",
-                description: Text("This device has no camera to scan with."))
+            MessageScreen(
+                title: "This device has no camera", text: "Codes in photos can still be read.",
+                photoTitle: nil, choosePhoto: { showsPhotos = true },
+                openRecent: { showsRecent = true }
+            ) {
+                Image(systemName: "camera").font(.system(size: 54, weight: .light))
+                    .foregroundStyle(Color.berry)
+            } action: {
+                Button("Choose a photo") { showsPhotos = true }
+            }
         }
     }
 
-    private func ask() async -> Access {
-        guard AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back) != nil
-        else { return .missing }
-        return await AVCaptureDevice.requestAccess(for: .video) ? .ready : .denied
+    private static func currentAccess() -> Access {
+        guard CameraPreview.camera != nil else { return .missing }
+        return switch AVCaptureDevice.authorizationStatus(for: .video) {
+        case .notDetermined: .notAsked
+        case .authorized: .ready
+        default: .denied
+        }
     }
 }
 
-#Preview {
-    ContentView()
+/// A picture, a sentence, one button, and the way to a photo.
+private struct MessageScreen<Picture: View, Action: View>: View {
+    var title: LocalizedStringKey
+    var text: LocalizedStringKey
+    var photoTitle: LocalizedStringKey?
+    var choosePhoto: () -> Void
+    var openRecent: (() -> Void)?
+    @ViewBuilder var picture: Picture
+    @ViewBuilder var action: Action
+
+    var body: some View {
+        ViewThatFits(in: .vertical) {
+            content
+            ScrollView { content }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Color.ground)
+        .overlay(alignment: .topTrailing) {
+            if let openRecent {
+                Button("Recent", systemImage: "clock", action: openRecent)
+                    .labelStyle(.iconOnly)
+                    .font(.title3)
+                    .frame(width: 44, height: 44)
+                    .padding(.trailing, 12)
+                    .tint(Color.berry)
+            }
+        }
+    }
+
+    private var content: some View {
+        VStack(spacing: 0) {
+            picture.accessibilityHidden(true)
+            Text(title).font(.title.bold()).foregroundStyle(Color.ink)
+                .padding(.top, 22).padding(.bottom, 10)
+                .accessibilityAddTraits(.isHeader)
+            Text(text).foregroundStyle(Color.quiet)
+            action.buttonStyle(MainButtonStyle()).padding(.top, 26)
+            if let photoTitle {
+                Button(photoTitle, action: choosePhoto)
+                    .font(.headline)
+                    .tint(Color.berry)
+                    .frame(minHeight: 48)
+                    .padding(.top, 4)
+            }
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: 420)
+        .padding(.horizontal, 34)
+        .padding(.vertical, 50)
+    }
 }

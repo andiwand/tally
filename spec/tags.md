@@ -1,0 +1,9 @@
+# Tags
+
+- At most 22 characters: the site, the amount, the network, the name. Text is cut at its end, a site
+  at its front, because its end says whose it is.
+- A tag sits below its code, else above, else at its side. It never covers a code while there is
+  another place, and it keeps its side while it can.
+- More than six codes: only the six nearest to the middle get tags.
+- A tag stays for 0.35 seconds after its code was last seen.
+- The round button opens the label of a single code. With several, it freezes the picture.

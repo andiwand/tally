@@ -10,7 +10,7 @@ struct TagTracker {
         var lastSeen: TimeInterval
     }
 
-    /// Off shows the corners as the camera reports them, to compare.
+    /// Off leaves the corners as the camera reports them, for the tests to compare.
     var isSteady = true
     /// How long a tag stays after its code was last seen.
     var hold: TimeInterval = 0.35
@@ -22,9 +22,9 @@ struct TagTracker {
     mutating func update(_ seen: [SeenCode], at time: TimeInterval) {
         var free = Set(tags.indices)
         for code in seen {
-            // Two jars can carry the same code: the nearest tag with this payload is the same one.
+            // Two jars can carry the same code: the nearest tag with this content is the same one.
             let match = free.filter {
-                tags[$0].code.payload == code.payload
+                tags[$0].code.code == code.code
                     && tags[$0].code.corners.count == code.corners.count
             }
             .min { distance(tags[$0].code, code) < distance(tags[$1].code, code) }
@@ -39,6 +39,11 @@ struct TagTracker {
                 nextID += 1
             }
         }
+        expire(at: time)
+    }
+
+    /// Drops the tags whose codes are gone.
+    mutating func expire(at time: TimeInterval) {
         tags.removeAll { time - $0.lastSeen > hold }
         let alive = Set(tags.map(\.id))
         filters = filters.filter { alive.contains($0.key) }

@@ -1,0 +1,109 @@
+import Observation
+import SwiftUI
+
+/// What the first screen shows: the live picture, a frozen one or a photo, and the open label.
+@MainActor @Observable
+final class ScanModel {
+    var tracker = TagTracker()
+    var photo: Photo?
+    var isFrozen = false
+    /// The tag whose label is open.
+    var selected: Int?
+    /// The label is up, or on its way: the code flies while this changes.
+    var isLabelUp = false
+    var isLightOn = false
+
+    @ObservationIgnored private var readings: [Code: Reading] = [:]
+    @ObservationIgnored private var readingsAreClean = true
+    @ObservationIgnored private var announced: Set<Code> = []
+    @ObservationIgnored private var expiry: Task<Void, Never>?
+
+    /// The codes of a frame. iOS may report nothing more once the last code is out of view, so the
+    /// tags also go by themselves.
+    func see(_ seen: [SeenCode]) {
+        guard !isFrozen, photo == nil else { return }
+        tracker.update(seen, at: Self.now)
+        expireSoon()
+    }
+
+    private func expireSoon() {
+        expiry?.cancel()
+        guard !tracker.tags.isEmpty else { return }
+        expiry = Task { [weak self] in
+            try? await Task.sleep(for: .milliseconds(400))
+            guard !Task.isCancelled, let self, !self.isFrozen else { return }
+            self.tracker.expire(at: Self.now)
+        }
+    }
+
+    private static var now: TimeInterval { ProcessInfo.processInfo.systemUptime }
+
+    /// The words for a code. Every frame asks for them, so they are kept.
+    func reading(_ code: Code, cleansLinks: Bool) -> Reading {
+        if cleansLinks != readingsAreClean || readings.count > 200 { readings = [:] }
+        readingsAreClean = cleansLinks
+        if let reading = readings[code] { return reading }
+        let reading = Reading(code, cleansLinks: cleansLinks)
+        readings[code] = reading
+        return reading
+    }
+
+    /// The tags in a view of this size.
+    func tags(in size: CGSize) -> [TagTracker.Tag] {
+        guard let photo else { return tracker.tags }
+        let frame = Self.fit(photo.image.size, into: size)
+        return photo.codes.enumerated().map { index, seen in
+            var seen = seen
+            seen.corners = seen.corners.map {
+                CGPoint(x: frame.minX + $0.x * frame.width, y: frame.minY + $0.y * frame.height)
+            }
+            return TagTracker.Tag(id: index, code: seen, lastSeen: 0)
+        }
+    }
+
+    static func fit(_ image: CGSize, into size: CGSize) -> CGRect {
+        let scale = min(size.width / image.width, size.height / image.height)
+        let fitted = CGSize(width: image.width * scale, height: image.height * scale)
+        return CGRect(
+            x: (size.width - fitted.width) / 2, y: (size.height - fitted.height) / 2,
+            width: fitted.width, height: fitted.height)
+    }
+
+    /// Codes of the live picture that VoiceOver has not spoken yet.
+    func unspoken() -> [Code] {
+        let new = tracker.tags.map(\.code.code).filter { !announced.contains($0) }
+        announced.formUnion(new)
+        return new
+    }
+
+    func open(_ id: Int) {
+        isFrozen = true
+        selected = id
+    }
+
+    /// Back to the live picture, or to the photo when it has other codes to read.
+    func close() {
+        selected = nil
+        isLabelUp = false
+        if photo == nil {
+            isFrozen = false
+            expireSoon()
+        } else if photo!.codes.count < 2 {
+            photo = nil
+        }
+    }
+
+    func show(_ photo: Photo) {
+        selected = nil
+        isLabelUp = false
+        isFrozen = false
+        isLightOn = false
+        self.photo = photo
+    }
+
+    func leavePhoto() {
+        photo = nil
+        selected = nil
+        isLabelUp = false
+    }
+}

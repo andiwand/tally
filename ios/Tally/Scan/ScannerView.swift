@@ -1,77 +1,306 @@
-import AVFoundation
 import SwiftUI
 
-/// The test of the tags (PLAN.md, Next 1): do they hold still in a shaking hand? The switch at the
-/// bottom shows the corners with and without smoothing.
+/// The picture with a tag on every code, live or from a photo, and the label of one of them.
 struct ScannerView: View {
-    @State private var tracker = TagTracker()
-    @State private var picked: TagTracker.Tag?
+    @Bindable var model: ScanModel
+    /// Another screen lies on top.
+    var isCovered: Bool
+    var choosePhoto: () -> Void
+    var openRecent: () -> Void
+
+    @Environment(Preferences.self) private var preferences
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var layout = LayoutMemory()
+    @State private var reads = 0
+
+    /// Remembers where the tags were in the last frame. It changes while the view is drawn, so it
+    /// must not cause another drawing.
+    private final class LayoutMemory {
+        var layout = TagLayout()
+    }
+
+    private var isLive: Bool { model.photo == nil && !model.isFrozen }
 
     var body: some View {
-        ZStack {
-            CameraView(isFrozen: picked != nil) { seen in
-                tracker.update(seen, at: ProcessInfo.processInfo.systemUptime)
+        GeometryReader { geometry in
+            let insets = geometry.safeAreaInsets
+            let size = CGSize(
+                width: geometry.size.width + insets.leading + insets.trailing,
+                height: geometry.size.height + insets.top + insets.bottom)
+            let tags = visible(model.tags(in: size), in: size)
+            let selected = tags.first { $0.id == model.selected }
+
+            ZStack(alignment: .top) {
+                picture(size: size, insets: insets, tags: tags, selected: selected)
+                    .offset(y: shift(for: selected, in: size))
+                shades
+                controls(count: tags.count, only: tags.first)
+                    .padding(.top, insets.top + 8)
+                    .padding(.bottom, max(insets.bottom, 16) + 6)
+                    .opacity(selected == nil ? 1 : 0)
+                    .accessibilityHidden(selected != nil)
+                    .allowsHitTesting(selected == nil)
+                if let selected {
+                    LabelScreen(
+                        model: model, tags: tags, selected: selected,
+                        shift: shift(for: selected, in: size, isUp: true), insets: insets)
+                } else if let photo = model.photo, photo.codes.isEmpty {
+                    NoCodeLabel(choosePhoto: choosePhoto)
+                        .padding(.bottom, max(insets.bottom - 20, 10))
+                        .frame(maxHeight: .infinity, alignment: .bottom)
+                }
             }
-            ForEach(tracker.tags) { tag in
-                CornerMarks(corners: tag.code.corners)
-                    .stroke(.yellow, style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round))
-                    .accessibilityHidden(true)
-                TagButton(tag: tag) { picked = tag }
-            }
+            .frame(width: size.width, height: size.height)
+            .coordinateSpace(.named(LabelScreen.space))
+            .ignoresSafeArea()
         }
-        .ignoresSafeArea()
         .background(.black)
-        .overlay(alignment: .bottom) {
-            Toggle("Steady tags", isOn: $tracker.isSteady)
-                .padding(.horizontal, 18)
-                .padding(.vertical, 10)
-                .background(.regularMaterial, in: .capsule)
-                .padding(.horizontal, 60)
-                .padding(.bottom, 24)
+        .sensoryFeedback(trigger: reads) { _, _ in
+            preferences.vibrates ? .impact(weight: .medium) : nil
         }
-        .sheet(item: $picked) { tag in
-            VStack(alignment: .leading, spacing: 12) {
-                Text(TagLine.make(tag.code.payload)).font(.title.bold())
-                Text(tag.code.payload).font(.callout.monospaced()).textSelection(.enabled)
+        .onChange(of: model.selected) { old, new in
+            if old == nil, new != nil { reads += 1 }
+        }
+        .onChange(of: model.tracker.tags.map(\.id)) { announce() }
+        // The camera stops under another screen, and its light with it.
+        .onChange(of: isCovered) { model.isLightOn = false }
+    }
+
+    // MARK: The picture
+
+    @ViewBuilder
+    private func picture(
+        size: CGSize, insets: EdgeInsets, tags: [TagTracker.Tag], selected: TagTracker.Tag?
+    ) -> some View {
+        ZStack(alignment: .topLeading) {
+            if let photo = model.photo {
+                Image(uiImage: photo.image).resizable().scaledToFit()
+                    .frame(width: size.width, height: size.height)
+                    .accessibilityHidden(true)
+            } else {
+                CameraView(
+                    isFrozen: model.isFrozen, isRunning: !isCovered, isLightOn: model.isLightOn
+                ) { seen in
+                    model.see(seen)
+                }
+                .accessibilityHidden(true)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-            .padding(24)
-            .presentationDetents([.medium])
+            Color.black.opacity(model.isLabelUp || model.photo?.codes.isEmpty == true ? 0.36 : 0)
+                .frame(height: size.height * 2)
+                .allowsHitTesting(false)
+            ForEach(tags) { tag in
+                if selected == nil || selected?.id == tag.id {
+                    CornerMarks(corners: tag.code.corners)
+                        .stroke(
+                            Color.outline,
+                            style: StrokeStyle(lineWidth: 4, lineCap: .round, lineJoin: .round))
+                        .accessibilityHidden(true)
+                }
+            }
+            if selected == nil {
+                let frames = place(tags, in: size, insets: insets)
+                ForEach(tags) { tag in
+                    let reading = reading(tag)
+                    let frame = frames[tag.id] ?? .zero
+                    let box = tag.code.box.insetBy(dx: -8, dy: -8)
+                    // The code itself can be tapped as well.
+                    Color.clear.contentShape(.rect)
+                        .frame(width: max(box.width, 44), height: max(box.height, 44))
+                        .position(x: box.midX, y: box.midY)
+                        .onTapGesture { model.open(tag.id) }
+                        .accessibilityHidden(true)
+                    TagButton(reading: reading) { model.open(tag.id) }
+                        .frame(width: frame.width, height: frame.height)
+                        .position(x: frame.midX, y: frame.midY)
+                }
+            }
+        }
+        .frame(width: size.width, height: size.height, alignment: .topLeading)
+    }
+
+    private func reading(_ tag: TagTracker.Tag) -> Reading {
+        model.reading(tag.code.code, cleansLinks: preferences.cleansLinks)
+    }
+
+    /// At most six, the nearest to the middle. An open one always stays.
+    private func visible(_ tags: [TagTracker.Tag], in size: CGSize) -> [TagTracker.Tag] {
+        let items = tags.map { TagLayout.Item(id: $0.id, box: $0.code.box, size: .zero) }
+        let near = TagLayout.nearest(items, to: CGPoint(x: size.width / 2, y: size.height / 2))
+        let ids = Set(near.map(\.id))
+        return tags.filter { ids.contains($0.id) || $0.id == model.selected }
+    }
+
+    private func place(_ tags: [TagTracker.Tag], in size: CGSize, insets: EdgeInsets) -> [Int: CGRect] {
+        let top = insets.top + 64
+        let bottom = max(insets.bottom, 16) + (model.photo == nil ? 90 : 0)
+        let bounds = CGRect(x: 8, y: top, width: size.width - 16, height: max(size.height - top - bottom, 44))
+        let items = tags.map { tag in
+            TagLayout.Item(
+                id: tag.id, box: tag.code.box,
+                size: TagButton.size(reading(tag), typeSize: typeSize, limit: bounds.width))
+        }
+        return layout.layout.place(items, in: bounds)
+    }
+
+    /// Moves the picture up, so that the code stays in view above its label.
+    private func shift(for tag: TagTracker.Tag?, in size: CGSize, isUp: Bool? = nil) -> CGFloat {
+        guard let tag, isUp ?? model.isLabelUp else { return 0 }
+        return min(0, max(-size.height * 0.4, size.height * 0.22 - tag.code.center.y))
+    }
+
+    private var shades: some View {
+        VStack {
+            LinearGradient(colors: [.black.opacity(0.5), .clear], startPoint: .top, endPoint: .bottom)
+                .frame(height: 130)
+            Spacer()
+            LinearGradient(colors: [.clear, .black.opacity(0.6)], startPoint: .top, endPoint: .bottom)
+                .frame(height: 220)
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+
+    // MARK: The buttons
+
+    private func controls(count: Int, only: TagTracker.Tag?) -> some View {
+        VStack {
+            ZStack {
+                HStack {
+                    if isLive {
+                        if CameraPreview.camera?.hasTorch == true {
+                            Button("Light", systemImage: model.isLightOn ? "bolt.fill" : "bolt") {
+                                model.isLightOn.toggle()
+                            }
+                            .buttonStyle(GlassButtonStyle(isOn: model.isLightOn))
+                            .accessibilityAddTraits(model.isLightOn ? .isSelected : [])
+                        }
+                    } else {
+                        Button("Back to the camera", systemImage: "xmark") {
+                            if model.photo != nil { model.leavePhoto() } else { model.close() }
+                        }
+                        .buttonStyle(GlassButtonStyle())
+                    }
+                    Spacer()
+                }
+                hint(count: count)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 15)
+                    .padding(.vertical, 7)
+                    .background(.ultraThinMaterial, in: .rect(cornerRadius: 18))
+                    .environment(\.colorScheme, .dark)
+                    .padding(.horizontal, 60)
+            }
+            .padding(.horizontal, 22)
+            Spacer()
+            if model.photo == nil {
+                HStack {
+                    Button("From a photo", systemImage: "photo", action: choosePhoto)
+                        .buttonStyle(GlassButtonStyle())
+                    Spacer()
+                    Button {
+                        if count == 1, let only { model.open(only.id) } else if count > 1 { model.isFrozen = true }
+                    } label: {
+                        Circle().fill(.white).padding(7).overlay(Circle().stroke(.white, lineWidth: 4))
+                            .frame(width: 78, height: 78)
+                    }
+                    .accessibilityLabel("Freeze the picture")
+                    .opacity(count == 0 || model.isFrozen ? 0.5 : 1)
+                    .disabled(count == 0 || model.isFrozen)
+                    Spacer()
+                    Button("Recent", systemImage: "clock", action: openRecent)
+                        .buttonStyle(GlassButtonStyle())
+                }
+                .padding(.horizontal, 34)
+                .frame(maxWidth: 480)
+            }
+        }
+    }
+
+    @ViewBuilder private func hint(count: Int) -> some View {
+        if model.photo?.codes.isEmpty == true {
+            EmptyView()
+        } else if count > 1 {
+            Text("\(count) codes. Tap one.")
+        } else if model.photo != nil {
+            Text("From a photo")
+        } else if count == 0 {
+            Text("Point at a code")
+        }
+    }
+
+    /// VoiceOver speaks each new code once.
+    private func announce() {
+        guard UIAccessibility.isVoiceOverRunning, isLive else { return }
+        for code in model.unspoken() {
+            let reading = model.reading(code, cleansLinks: preferences.cleansLinks)
+            AccessibilityNotification.Announcement("\(reading.kind): \(reading.tag)").post()
         }
     }
 }
 
-private struct TagButton: View {
-    let tag: TagTracker.Tag
+struct TagButton: View {
+    let reading: Reading
     let action: () -> Void
 
     var body: some View {
-        let corners = tag.code.corners
-        Button(TagLine.make(tag.code.payload), action: action)
+        Button(action: action) {
+            HStack(spacing: 8) {
+                Image(systemName: reading.icon)
+                Text(reading.tag).layoutPriority(1)
+                if let detail = reading.tagDetail {
+                    Text(detail).font(.footnote).opacity(0.7)
+                }
+            }
             .font(.subheadline.weight(.semibold))
-            .foregroundStyle(.black)
             .lineLimit(1)
-            .padding(.horizontal, 12)
-            .frame(minHeight: 44)
-            .background(.white, in: .rect(cornerRadius: 13))
-            .shadow(radius: 8, y: 3)
-            .fixedSize()
-            .position(x: tag.code.center.x, y: (corners.map(\.y).max() ?? 0) + 34)
+            .foregroundStyle(Color.ink)
+            .padding(.horizontal, 11)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color.label.opacity(0.97), in: .rect(cornerRadius: 13))
+            .shadow(color: .black.opacity(0.35), radius: 9, y: 5)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(Text(verbatim: [reading.kind, reading.tag, reading.tagDetail ?? ""]
+            .filter { !$0.isEmpty }.joined(separator: ", ")))
+        .accessibilityHint("Reads the code")
+    }
+
+    /// Its size, needed before it is drawn to find a free place.
+    static func size(_ reading: Reading, typeSize: DynamicTypeSize, limit: CGFloat) -> CGSize {
+        let traits = UITraitCollection(preferredContentSizeCategory: UIContentSizeCategory(typeSize))
+        func font(_ style: UIFont.TextStyle, _ weight: UIFont.Weight) -> UIFont {
+            let size = UIFont.preferredFont(forTextStyle: style, compatibleWith: traits).pointSize
+            return .systemFont(ofSize: size, weight: weight)
+        }
+        func width(_ text: String, _ font: UIFont) -> CGFloat {
+            (text as NSString).size(withAttributes: [.font: font]).width
+        }
+        let main = font(.subheadline, .semibold)
+        var total = 22 + main.pointSize * 1.5 + 8 + width(reading.tag, main) + 4
+        if let detail = reading.tagDetail { total += 8 + width(detail, font(.footnote, .regular)) + 2 }
+        return CGSize(width: min(total.rounded(.up), limit), height: max(44, main.lineHeight + 20))
     }
 }
 
-/// The four corners of a code, open along its sides.
+/// The four corners of a code, open along its sides, a little outside of it.
 struct CornerMarks: Shape {
     var corners: [CGPoint]
 
     func path(in rect: CGRect) -> Path {
         var path = Path()
         guard corners.count == 4 else { return path }
+        let middle = CGPoint(
+            x: corners.reduce(0) { $0 + $1.x } / 4, y: corners.reduce(0) { $0 + $1.y } / 4)
+        let outer = corners.map {
+            CGPoint(x: $0.x + ($0.x > middle.x ? 6 : -6), y: $0.y + ($0.y > middle.y ? 6 : -6))
+        }
         for index in 0..<4 {
-            let corner = corners[index]
-            path.move(to: corner.toward(corners[(index + 3) % 4], by: 0.22))
+            let corner = outer[index]
+            path.move(to: corner.toward(outer[(index + 3) % 4], by: 0.25))
             path.addLine(to: corner)
-            path.addLine(to: corner.toward(corners[(index + 1) % 4], by: 0.22))
+            path.addLine(to: corner.toward(outer[(index + 1) % 4], by: 0.25))
         }
         return path
     }

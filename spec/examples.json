@@ -1,0 +1,289 @@
+[
+  {
+    "name": "a site behind a prefix, with trackers",
+    "symbology": "qr",
+    "payload": "https://parken-wien.pay-ticket.example/z3?utm_source=sticker&fbclid=1",
+    "kind": "link",
+    "facts": {
+      "site": "pay-ticket.example",
+      "prefix": "parken-wien",
+      "trackers": "2",
+      "opens": "https://parken-wien.pay-ticket.example/z3",
+      "encrypted": "yes"
+    }
+  },
+  {
+    "name": "other parameters stay as they are",
+    "symbology": "qr",
+    "payload": "https://shop.example/a?id=1%2F2&utm_medium=x&q=b+c#top",
+    "kind": "link",
+    "facts": {
+      "site": "shop.example",
+      "trackers": "1",
+      "opens": "https://shop.example/a?id=1%2F2&q=b+c#top"
+    }
+  },
+  {
+    "name": "capital letters and no encryption",
+    "symbology": "qr",
+    "payload": "HTTP://WWW.EXAMPLE.CO.UK/X",
+    "kind": "link",
+    "facts": {
+      "site": "example.co.uk",
+      "encrypted": "no"
+    }
+  },
+  {
+    "name": "a site on a shared host",
+    "symbology": "qr",
+    "payload": "https://muster.github.io/",
+    "kind": "link",
+    "facts": {
+      "site": "muster.github.io"
+    }
+  },
+  {
+    "name": "a Cyrillic letter",
+    "symbology": "qr",
+    "payload": "https://kаffee-shop.example",
+    "kind": "link",
+    "facts": {
+      "site": "kаffee-shop.example",
+      "unusual": "lookalike",
+      "letter": "а"
+    }
+  },
+  {
+    "name": "the same in its encoded form",
+    "symbology": "qr",
+    "payload": "https://xn--kffee-shop-zqi.example",
+    "kind": "link",
+    "facts": {
+      "site": "kаffee-shop.example",
+      "unusual": "lookalike"
+    }
+  },
+  {
+    "name": "a whole word in Cyrillic is not an imitation",
+    "symbology": "qr",
+    "payload": "https://пример.example",
+    "kind": "link",
+    "facts": {
+      "site": "пример.example",
+      "unusual": ""
+    }
+  },
+  {
+    "name": "a name before the site",
+    "symbology": "qr",
+    "payload": "https://bank.example@pay-ticket.example/",
+    "kind": "link",
+    "facts": {
+      "site": "pay-ticket.example",
+      "unusual": "sign-in"
+    }
+  },
+  {
+    "name": "a number instead of a name",
+    "symbology": "qr",
+    "payload": "http://192.0.2.7:8080/a",
+    "kind": "link",
+    "facts": {
+      "site": "192.0.2.7",
+      "unusual": "number"
+    }
+  },
+  {
+    "name": "a short link",
+    "symbology": "qr",
+    "payload": "https://bit.ly/3xYz",
+    "kind": "link",
+    "facts": {
+      "site": "bit.ly",
+      "short": "yes"
+    }
+  },
+  {
+    "name": "text that starts with a link is text",
+    "symbology": "qr",
+    "payload": "https://a.example and more",
+    "kind": "text",
+    "facts": {
+      "scheme": "https"
+    }
+  },
+  {
+    "name": "hidden signs in a name stay in their code",
+    "symbology": "qr",
+    "payload": "https://xn--ab-g4t.example",
+    "kind": "link",
+    "facts": {
+      "site": "xn--ab-g4t.example"
+    }
+  },
+  {
+    "name": "a payment",
+    "symbology": "qr",
+    "payload": "BCD\n002\n1\nSCT\n\nTischlerei Holzer\nAT611904300234573201\nEUR184.50\n\n\nRechnung 2026-118",
+    "kind": "payment",
+    "private": true,
+    "facts": {
+      "name": "Tischlerei Holzer",
+      "iban": "AT611904300234573201",
+      "ibanValid": "yes",
+      "amount": "184.5",
+      "reference": "Rechnung 2026-118"
+    }
+  },
+  {
+    "name": "a payment without an amount, with CR LF",
+    "symbology": "qr",
+    "payload": "BCD\r\n002\r\n1\r\nSCT\r\n\r\nHolzer\r\nAT61 1904 3002 3457 3202",
+    "kind": "payment",
+    "private": true,
+    "facts": {
+      "name": "Holzer",
+      "ibanValid": "no",
+      "amount": ""
+    }
+  },
+  {
+    "name": "a broken payment is private text",
+    "symbology": "qr",
+    "payload": "BCD\n002\n1\nSCT",
+    "kind": "text",
+    "private": true
+  },
+  {
+    "name": "a Wi-Fi network",
+    "symbology": "qr",
+    "payload": "WIFI:T:WPA;S:Cafe Morgenrot;P:kipferl\\;und\\:kaffee;;",
+    "kind": "wifi",
+    "private": true,
+    "facts": {
+      "name": "Cafe Morgenrot",
+      "password": "kipferl;und:kaffee",
+      "security": "WPA",
+      "hidden": "no"
+    }
+  },
+  {
+    "name": "an open, hidden network",
+    "symbology": "qr",
+    "payload": "WIFI:S:Gast;H:true;T:nopass;;",
+    "kind": "wifi",
+    "private": true,
+    "facts": {
+      "name": "Gast",
+      "password": "",
+      "security": "",
+      "hidden": "yes"
+    }
+  },
+  {
+    "name": "a vCard",
+    "symbology": "qr",
+    "payload": "BEGIN:VCARD\r\nVERSION:3.0\r\nN:Muster;Anna;;;\r\nFN:Anna Muster\r\nORG:Muster\\, Bau\r\nitem1.TEL;TYPE=CELL:+43 1 555\r\n  0142\r\nEMAIL:anna@muster.example\r\nEND:VCARD",
+    "kind": "contact",
+    "facts": {
+      "name": "Anna Muster",
+      "organization": "Muster, Bau",
+      "phone": "+43 1 555 0142",
+      "mail": "anna@muster.example"
+    }
+  },
+  {
+    "name": "a MECARD",
+    "symbology": "qr",
+    "payload": "MECARD:N:Muster,Anna;TEL:+4315550142;EMAIL:anna@muster.example;;",
+    "kind": "contact",
+    "facts": {
+      "name": "Anna Muster",
+      "phone": "+4315550142",
+      "mail": "anna@muster.example"
+    }
+  },
+  {
+    "name": "EAN-13",
+    "symbology": "ean13",
+    "payload": "4012345678901",
+    "kind": "product",
+    "facts": {
+      "number": "4 012345 678901",
+      "valid": "yes",
+      "issuer": "DE"
+    }
+  },
+  {
+    "name": "UPC-A arrives as EAN-13 with a zero",
+    "symbology": "ean13",
+    "payload": "0036000291452",
+    "kind": "product",
+    "facts": {
+      "number": "0 36000 29145 2",
+      "valid": "yes",
+      "issuer": "US"
+    }
+  },
+  {
+    "name": "UPC-E is checked in its long form",
+    "symbology": "upce",
+    "payload": "04252614",
+    "kind": "product",
+    "facts": {
+      "number": "0 425261 4",
+      "valid": "yes"
+    }
+  },
+  {
+    "name": "a book",
+    "symbology": "ean13",
+    "payload": "9783161484100",
+    "kind": "product",
+    "facts": {
+      "range": "book",
+      "issuer": ""
+    }
+  },
+  {
+    "name": "a number a shop gave",
+    "symbology": "ean8",
+    "payload": "20123451",
+    "kind": "product",
+    "facts": {
+      "range": "store"
+    }
+  },
+  {
+    "name": "the same digits in a QR code are text",
+    "symbology": "qr",
+    "payload": "4012345678901",
+    "kind": "text"
+  },
+  {
+    "name": "a parcel number",
+    "symbology": "code128",
+    "payload": "KP204817360AT",
+    "kind": "text",
+    "facts": {
+      "parcelRegion": "AT"
+    }
+  },
+  {
+    "name": "a one-time password secret is private",
+    "symbology": "qr",
+    "payload": "otpauth://totp/Muster?secret=JBSWY3DPEHPK3PXP",
+    "kind": "text",
+    "private": true,
+    "facts": {
+      "scheme": "otpauth"
+    }
+  },
+  {
+    "name": "plain text",
+    "symbology": "qr",
+    "payload": "Kasten 14, Fach B",
+    "kind": "text",
+    "private": false
+  }
+]

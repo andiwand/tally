@@ -11,6 +11,13 @@ targets:
     platform: iOS
     sources:
       - path: Tally
+      - path: ../spec/tables.json
+        buildPhase: resources
+    entitlements:
+      path: Tally/Tally.entitlements
+      properties:
+        # To join a Wi-Fi network from its code.
+        com.apple.developer.networking.HotspotConfiguration: true
     settings:
       base:
         PRODUCT_NAME: Tally
@@ -18,10 +25,11 @@ targets:
         MARKETING_VERSION: "0.1.0"
         CURRENT_PROJECT_VERSION: "1"
         SWIFT_VERSION: "6.0"
+        SWIFT_EMIT_LOC_STRINGS: true
         TARGETED_DEVICE_FAMILY: "1,2"
         CODE_SIGN_STYLE: Automatic
     scheme:
-      testTargets: [TallyTests]
+      testTargets: [TallyTests, TallyUITests]
     info:
       path: Tally/Info.plist
       properties:
@@ -40,10 +48,14 @@ targets:
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
         NSCameraUsageDescription: Open Barcode Scanner uses the camera to read barcodes and QR codes.
+        NSContactsUsageDescription: Open Barcode Scanner saves a contact from a code when you add it.
   TallyTests:
     type: bundle.unit-test
     platform: iOS
-    sources: [TallyTests]
+    sources:
+      - path: TallyTests
+      - path: ../spec/examples.json
+        buildPhase: resources
     dependencies:
       - target: Tally
     settings:
@@ -52,3 +64,13 @@ targets:
         SWIFT_VERSION: "6.0"
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Tally.app/Tally"
         BUNDLE_LOADER: "$(TEST_HOST)"
+  TallyUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [TallyUITests]
+    dependencies:
+      - target: Tally
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: true
+        SWIFT_VERSION: "6.0"

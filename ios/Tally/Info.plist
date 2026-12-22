@@ -24,6 +24,8 @@
 	<false/>
 	<key>NSCameraUsageDescription</key>
 	<string>Open Barcode Scanner uses the camera to read barcodes and QR codes.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>Open Barcode Scanner saves a contact from a code when you add it.</string>
 	<key>UILaunchScreen</key>
 	<dict/>
 	<key>UISupportedInterfaceOrientations</key>
