@@ -48,8 +48,8 @@ platform :android do
     )
   end
 
-  # The service account needs the permission "Manage store presence". The app needs a release on the
-  # track first.
+  # The service account needs the permission "Manage store presence", and "Edit and delete draft apps"
+  # until the app is public. The app needs a release on the track first.
   desc "Upload the store page to Google Play: the texts and the pictures (track:, release_status:)"
   lane :listing do |options|
     UI.user_error!("SUPPLY_JSON_KEY_DATA is not set") if ENV["SUPPLY_JSON_KEY_DATA"].to_s.empty?

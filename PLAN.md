@@ -26,7 +26,7 @@ offline. Rules and layout: [AGENTS.md](AGENTS.md). Design: `design/2026-12-22-fu
 3. **App Store:** publish the privacy answers, answer the content rights, and write the review notes with
    a screen recording from a real iPhone (Apple asked for one for Quire). The certificate and the
    profile end on 22 December 2027.
-4. **Google Play:** the store page (the upload was refused once), then the review.
+4. **Google Play:** look at the store page, then the review.
 
 ## Then
 

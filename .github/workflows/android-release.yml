@@ -13,7 +13,8 @@
 # draft (the default; a draft app accepts only draft releases) or completed.
 #
 # After the bundle, the lane listing uploads the store page of fastlane/metadata/. The key needs the
-# permission "Manage store presence" for it. A run by hand with listing_only uploads only the page.
+# permission "Manage store presence" for it, and "Edit and delete draft apps" until the app is public.
+# A run by hand with listing_only uploads only the page.
 name: android-release
 
 on:
