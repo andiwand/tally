@@ -45,4 +45,17 @@ final class TagLayoutTests: XCTestCase {
         let items = (0..<9).map { item($0, CGRect(x: CGFloat($0) * 100, y: 0, width: 10, height: 10)) }
         XCTAssertEqual(TagLayout.nearest(items, to: .zero).map(\.id), Array(0..<6))
     }
+
+    func testATagStepsAsideForAnother() {
+        var layout = TagLayout()
+        // Two codes side by side, with bars below them.
+        let items = [
+            item(0, CGRect(x: 60, y: 300, width: 80, height: 80)),
+            item(1, CGRect(x: 160, y: 300, width: 80, height: 80)),
+            item(2, CGRect(x: 20, y: 400, width: 260, height: 60)),
+        ]
+        let frames = layout.place(items, in: CGRect(x: 0, y: 0, width: 300, height: 600))
+        XCTAssertFalse(frames[0]!.intersects(frames[1]!))
+        XCTAssertFalse(items.contains { $0.box.intersects(frames[1]!) })
+    }
 }

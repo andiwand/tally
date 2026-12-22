@@ -36,7 +36,8 @@ struct TagLayout {
                 order.insert(last, at: 0)
             }
             let codes = items.map { $0.box.insetBy(dx: -4, dy: -4) }
-            let options = order.map { ($0, Self.frame(item, $0, in: bounds)) }
+            // One step further out only when a tag is in the way.
+            let options = [0, 1].flatMap { step in order.map { ($0, Self.frame(item, $0, in: bounds, step: step)) } }
                 .filter { _, frame in bounds.contains(frame) && !codes.contains { $0.intersects(frame) } }
             // In a crowd, two tags may touch before one covers a code.
             let choice =
@@ -50,13 +51,14 @@ struct TagLayout {
         return frames
     }
 
-    private static func frame(_ item: Item, _ side: Side, in bounds: CGRect) -> CGRect {
+    private static func frame(_ item: Item, _ side: Side, in bounds: CGRect, step: CGFloat = 0) -> CGRect {
+        let away = step * (item.size.height + gap)
         let (box, size) = (item.box, item.size)
         var frame = CGRect(
             x: box.midX - size.width / 2, y: box.midY - size.height / 2, width: size.width, height: size.height)
         switch side {
-        case .below: frame.origin.y = box.maxY + gap
-        case .above: frame.origin.y = box.minY - gap - size.height
+        case .below: frame.origin.y = box.maxY + gap + away
+        case .above: frame.origin.y = box.minY - gap - size.height - away
         case .right: frame.origin.x = box.maxX + gap
         case .left: frame.origin.x = box.minX - gap - size.width
         }
