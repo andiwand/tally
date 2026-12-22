@@ -12,26 +12,27 @@ offline. Rules and layout: [AGENTS.md](AGENTS.md). Design: `design/2026-12-22-fu
 - The rules both apps share, in `spec/`
 - Store texts and pictures, the release workflow
 - The website: https://andiwand.github.io/tally/
+- The entries in both stores with their questions, and 0.1.0 for testers: TestFlight and Google Play internal
 
-## Open for the first release
+## Open for the public release
 
 1. **Try it on a real iPhone.** The simulator has no camera. Do the tags hold still? If not, show them
    only on the frozen picture. Also the light, joining a Wi-Fi network, adding a contact, VoiceOver, and:
    - counting a real shelf: is anything counted twice or missed? The rule is in `spec/count.md`
    - a real medicine box, medication plan and boarding pass
-2. **Check the name** "Open Barcode Scanner" in a trademark register before the first upload, which
-   fixes the app ID. Both stores have no other app of that name. "Tally" is taken by an inventory
+2. **Check the name** "Open Barcode Scanner" in a trademark register before the public release. The app
+   ID is fixed since the first upload. Both stores have no other app of that name. "Tally" is taken by an inventory
    scanner, so it stays the name of the project.
-3. **Set up the App Store:** the app record. The App ID, the profile and the secrets are there; the
-   certificate and the profile end on 22 December 2027.
-4. **Release** as in AGENTS.md.
+3. **App Store:** publish the privacy answers, answer the content rights, and write the review notes with
+   a screen recording from a real iPhone (Apple asked for one for Quire). The certificate and the
+   profile end on 22 December 2027.
+4. **Google Play:** the store page (the upload was refused once), then the review.
 
 ## Then
 
 - **Store pictures** of counting and of a medicine box, for both stores.
-- **Release the Android app.** Tried so far only on emulators (Android 10 and 16).
+- **Android:**
   - try it on a real phone: do the tags hold still, are small bars read, and the points of the iPhone list
-  - the entry in the Play Console with access for the service account
   - F-Droid, which builds from source: check that zxing-cpp can come from Maven Central
 
 ## Ideas, not planned

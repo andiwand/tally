@@ -54,7 +54,8 @@ storage. Give products your own names, correct a number by hand, and share the l
 
 ## Where it is
 
-Nothing is released yet. The apps for iPhone and Android are built and being tried.
+Version 0.1.0 of both apps is with testers, on TestFlight and in the internal test of Google Play. The
+stores do not list it yet.
 
 ## Build
 

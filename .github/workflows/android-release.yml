@@ -13,7 +13,7 @@
 # draft (the default; a draft app accepts only draft releases) or completed.
 #
 # After the bundle, the lane listing uploads the store page of fastlane/metadata/. The key needs the
-# permission "Manage store presence" for it.
+# permission "Manage store presence" for it. A run by hand with listing_only uploads only the page.
 name: android-release
 
 on:
@@ -30,6 +30,10 @@ on:
         type: choice
         options: [none, internal, alpha, beta, production]
         default: none
+      listing_only:
+        description: Upload only the store page, for a track that has a release
+        type: boolean
+        default: false
 
 jobs:
   app:
@@ -67,6 +71,7 @@ jobs:
 
       # app/build.gradle.kts reads TALLY_VERSION and the signing variables TALLY_*.
       - name: Build
+        if: ${{ !inputs.listing_only }}
         env:
           TALLY_VERSION: ${{ steps.app.outputs.version }}
           KEYSTORE_BASE64: ${{ secrets.TALLY_KEYSTORE }}
@@ -97,6 +102,7 @@ jobs:
         run: gh release upload "${TAG}" out/*.apk --clobber
 
       - uses: actions/upload-artifact@v4
+        if: ${{ !inputs.listing_only }}
         with:
           name: android
           path: android/out
@@ -107,13 +113,14 @@ jobs:
           TRACK: ${{ steps.app.outputs.track }}
           AAB: out/open-barcode-scanner-${{ steps.app.outputs.version }}.aab
           HAS_KEY: ${{ secrets.GOOGLE_PLAY_JSON_KEY != '' }}
+          LISTING_ONLY: ${{ inputs.listing_only }}
         run: |
           upload=false
           if [ "${TRACK}" = "none" ] || [ -z "${TRACK}" ]; then
             echo "No upload to Google Play wanted"
           elif [ "${HAS_KEY}" != "true" ]; then
             echo "::notice::No GOOGLE_PLAY_JSON_KEY; the workflow does not upload to Google Play"
-          elif [ ! -f "${AAB}" ]; then
+          elif [ "${LISTING_ONLY}" != "true" ] && [ ! -f "${AAB}" ]; then
             echo "::notice::No signed app bundle; the workflow does not upload to Google Play"
           else
             upload=true
@@ -127,7 +134,7 @@ jobs:
           bundler-cache: true
 
       - name: Upload to Google Play
-        if: steps.play.outputs.upload == 'true'
+        if: steps.play.outputs.upload == 'true' && !inputs.listing_only
         env:
           SUPPLY_JSON_KEY_DATA: ${{ secrets.GOOGLE_PLAY_JSON_KEY }}
           VERSION: ${{ steps.app.outputs.version }}
