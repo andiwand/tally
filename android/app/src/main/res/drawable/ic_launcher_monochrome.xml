@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The logo from assets/glyph-mono.svg, for themed icons. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <group
+        android:scaleX="0.74"
+        android:scaleY="0.74"
+        android:translateX="17"
+        android:translateY="17">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M26 20h48a11 11 0 0 1 11 11v38a11 11 0 0 1-11 11H26a11 11 0 0 1-11-11V31a11 11 0 0 1 11-11zM26 30h7v21h-7zM38 30h12v21h-12zM55 30h6v21h-6zM66 30h8v21h-8zM29 57.5h38a3 3 0 0 1 0 6H29a3 3 0 0 1 0-6zM29 67h20a3 3 0 0 1 0 6H29a3 3 0 0 1 0-6z" />
+    </group>
+</vector>

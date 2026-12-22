@@ -43,7 +43,7 @@ Prices and shopping, loyalty cards, making new codes, sync, calling a link "safe
 ## Next
 
 1. **Tags on a real iPhone:** built, to be tried. If they tremble, they appear only when frozen.
-2. **Full design** (drafted): to be agreed, and the logo chosen.
+2. **Full design:** drafted, and the logo is chosen: Label. Comments on the screens are welcome.
 3. **`spec/`:** how each kind is read, with example codes both apps are tested against.
 4. **Build 0.1,** then the store texts, screenshots and website.
 

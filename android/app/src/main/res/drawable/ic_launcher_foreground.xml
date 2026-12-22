@@ -1,13 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- A placeholder until the design is chosen: four tally marks and the stroke across. -->
+<!-- The logo from assets/glyph.svg: a code, and below it what it says. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path
-        android:pathData="M39,36 L39,72 M49,36 L49,72 M59,36 L59,72 M69,36 L69,72 M32,64 L76,44"
-        android:strokeWidth="4.5"
-        android:strokeLineCap="round"
-        android:strokeColor="#FFFFFFFF" />
+    <group
+        android:scaleX="0.74"
+        android:scaleY="0.74"
+        android:translateX="17"
+        android:translateY="17">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M26 20h48a11 11 0 0 1 11 11v38a11 11 0 0 1-11 11H26a11 11 0 0 1-11-11V31a11 11 0 0 1 11-11z" />
+        <path
+            android:fillColor="#FF1C1C1E"
+            android:pathData="M26 30h7v21h-7zM38 30h12v21h-12zM55 30h6v21h-6zM66 30h8v21h-8z" />
+        <path
+            android:fillColor="#FFB3263E"
+            android:pathData="M29 57.5h38a3 3 0 0 1 0 6H29a3 3 0 0 1 0-6zM29 67h20a3 3 0 0 1 0 6H29a3 3 0 0 1 0-6z" />
+    </group>
 </vector>
