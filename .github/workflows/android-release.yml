@@ -12,7 +12,7 @@
 # key, the workflow skips the upload with a notice. The repository variable PLAY_RELEASE_STATUS is
 # draft (the default; a draft app accepts only draft releases) or completed.
 #
-# The store texts and the screenshots are not part of it yet: the app is still empty.
+# The store texts and the screenshots are not part of it yet (see android/fastlane/Fastfile).
 name: android-release
 
 on:

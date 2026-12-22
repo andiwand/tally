@@ -1,0 +1,30 @@
+Point your phone at a code. Open Barcode Scanner puts a tag on it that says what it holds. Tap the tag and read the details. Nothing opens, joins, calls or pays until you say so.
+
+LINKS
+See whose site a link leads to, not only how it starts. Letters that imitate others are pointed out, and trackers are left out when you open it.
+
+PAYMENTS
+See the recipient, the IBAN, the amount and the reference of a European payment code (EPC QR code), and copy them for your bank app.
+
+MEDICINE AND FOOD
+See the expiry date, batch and serial number of a pack that carries them in its code, and put a reminder in your calendar. The German medication plan shows each medicine with its times.
+
+COUNT
+Every code that comes into view adds one. Name your products, correct the numbers and share the list as a CSV file.
+
+TRAVEL AND EVENTS
+Add the flight of a boarding pass or an event to your calendar.
+
+WI-FI, CONTACTS, PRODUCTS
+Join a network without typing its password. Add a contact. See whether a product number is right and where it was issued.
+
+SEVERAL CODES AT ONCE
+A parcel has three codes? Each gets its own tag. Codes in photos and PDFs work too.
+
+RECENT
+What you read stays on this phone for 30 days, then it is deleted. Pin what you want to keep. Payments, Wi-Fi and other private codes are kept only when you pin them.
+
+PRIVATE
+No account, no ads, no analytics, and no server of ours. Codes are read on the phone, also offline.
+
+Open Barcode Scanner is open source (MIT licence): https://github.com/andiwand/tally

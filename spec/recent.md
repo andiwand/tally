@@ -7,5 +7,8 @@
 - The search looks at everything a label says. Private codes are found only by what the list shows.
 - Switched off, nothing new is kept but pins. What is already there stays until it is old or deleted.
 - "Delete everything" also deletes pinned codes, and asks first.
-- One file, encrypted while the phone is locked, never in a backup. It holds the text of the code,
-  its kind, a small picture of the code, the time and the pin.
+- One file, never in a backup. iOS encrypts it while the phone is locked. On Android the app encrypts
+  it with a key in the secure hardware, which from Android 15 on works only while the phone is
+  unlocked. It holds the text of the code, its kind, the time and the pin; on iOS also a small
+  picture of the code.
+- A file that can't be read yet, because the phone is locked, is not overwritten.

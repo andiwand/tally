@@ -2,7 +2,8 @@
 #
 #   SUPPLY_JSON_KEY_DATA=... bundle exec fastlane deploy aab:... track:internal
 #
-# The store texts and the screenshots follow with the app itself; it is still empty.
+# The store texts are in metadata/android/, but are not uploaded: that needs the store pictures and a
+# service account that may edit the store page.
 
 default_platform(:android)
 

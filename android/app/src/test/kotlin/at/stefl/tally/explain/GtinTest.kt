@@ -1,4 +1,4 @@
-package at.stefl.tally
+package at.stefl.tally.explain
 
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

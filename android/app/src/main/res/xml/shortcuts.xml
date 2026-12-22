@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Under the icon of the app, after a long press. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:icon="@drawable/shortcut_scan"
+        android:shortcutId="scan"
+        android:shortcutShortLabel="@string/shortcut_scan">
+        <intent
+            android:action="at.stefl.tally.SCAN"
+            android:targetClass="at.stefl.tally.MainActivity"
+            android:targetPackage="at.stefl.tally" />
+    </shortcut>
+    <shortcut
+        android:icon="@drawable/shortcut_count"
+        android:shortcutId="count"
+        android:shortcutShortLabel="@string/shortcut_count">
+        <intent
+            android:action="at.stefl.tally.COUNT"
+            android:targetClass="at.stefl.tally.MainActivity"
+            android:targetPackage="at.stefl.tally" />
+    </shortcut>
+</shortcuts>

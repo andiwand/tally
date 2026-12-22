@@ -17,5 +17,7 @@ What changed for people who use Tally, newest first. Each platform is released o
 - iOS: quick ways in: Shortcuts, and the share sheet for pictures and PDFs. Pictures and PDFs also open from Files. Search in Recent.
 - iOS: English and German, light and dark, VoiceOver and large type.
 - iOS: smart home devices (Matter, HomeKit): the setup code, hidden until you ask for it.
-- The project: the plan, and an empty app for Android that builds.
+- Android: the same app: a tag on every code, labels for all the kinds, photos and PDFs, Recent, counting,
+  English and German, light and dark, TalkBack and large type.
+- The project: the plan.
 - The logo: a label with a code on top and what it says below.

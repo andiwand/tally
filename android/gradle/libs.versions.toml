@@ -1,14 +1,18 @@
 [versions]
 agp = "9.5.1"
-# The Kotlin version that AGP 9.5.1 brings. The Compose compiler plugin must have the same version.
-kotlin = "2.2.10"
+# Newer than the one AGP brings, because zxing-cpp needs it. build.gradle.kts gives it to AGP.
+kotlin = "2.4.20"
 spotless = "8.10.4"
 ktfmt = "0.64"
 
 composeBom = "2026.09.00"
 activityCompose = "1.13.0"
 androidxCore = "1.19.1"
+cameraX = "1.7.0"
+zxingCpp = "3.2.2"
+zxingCore = "3.6.0"
 junit = "4.13.2"
+json = "20261213"
 
 [libraries]
 compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
@@ -17,7 +21,14 @@ compose-foundation = { module = "androidx.compose.foundation:foundation" }
 compose-material3 = { module = "androidx.compose.material3:material3" }
 activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activityCompose" }
 androidx-core = { module = "androidx.core:core", version.ref = "androidxCore" }
+camera-camera2 = { module = "androidx.camera:camera-camera2", version.ref = "cameraX" }
+camera-lifecycle = { module = "androidx.camera:camera-lifecycle", version.ref = "cameraX" }
+camera-view = { module = "androidx.camera:camera-view", version.ref = "cameraX" }
+zxing-cpp = { module = "io.github.zxing-cpp:android", version.ref = "zxingCpp" }
+zxing-core = { module = "com.google.zxing:core", version.ref = "zxingCore" }
+kotlin-gradle = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 junit = { module = "junit:junit", version.ref = "junit" }
+json = { module = "org.json:json", version.ref = "json" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

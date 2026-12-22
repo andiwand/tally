@@ -67,7 +67,15 @@ android {
         }
     }
 
-    buildFeatures { compose = true }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
+
+    // The list of languages for the settings of Android.
+    androidResources { generateLocaleConfig = true }
+
+    testOptions { unitTests.isReturnDefaultValues = true }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
@@ -81,6 +89,38 @@ android {
         disable += "GradleDependency"
         disable += "NewerVersionAvailable"
         disable += "AndroidGradlePluginVersion"
+        // A guess: "3 left out" is the same for one.
+        disable += "PluralsCandidate"
+    }
+}
+
+// The lists and the endings of sites that both apps share.
+abstract class CopySpec : DefaultTask() {
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.NAME_ONLY)
+    abstract val files: ConfigurableFileCollection
+
+    @get:OutputDirectory abstract val folder: DirectoryProperty
+
+    @get:Inject abstract val system: FileSystemOperations
+
+    @TaskAction
+    fun copy() {
+        system.sync {
+            from(files)
+            into(folder)
+        }
+    }
+}
+
+val copySpec =
+    tasks.register<CopySpec>("copySpec") {
+        files.from("../../spec/tables.json", "../../spec/public-suffixes.txt")
+    }
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.resources?.addGeneratedSourceDirectory(copySpec, CopySpec::folder)
     }
 }
 
@@ -92,5 +132,15 @@ dependencies {
     implementation(libs.activity.compose)
     implementation(libs.androidx.core)
 
+    implementation(libs.camera.camera2)
+    implementation(libs.camera.lifecycle)
+    implementation(libs.camera.view)
+    // Reads the codes.
+    implementation(libs.zxing.cpp)
+    // Draws them again, which zxing-cpp for Android can't.
+    implementation(libs.zxing.core)
+
     testImplementation(libs.junit)
+    // The one of Android is empty in unit tests.
+    testImplementation(libs.json)
 }

@@ -28,7 +28,7 @@ It also counts many codes in a row. MIT licence.
 | Path | What |
 |---|---|
 | `ios/` | The iOS app: an XcodeGen project (`project.yml`), the app in `Tally/`, unit tests in `TallyTests/`, and `TallyUITests/`, which drives the app with a photo and leaves screenshots. `xcodegen generate` writes `Tally.xcodeproj` (not committed). |
-| `android/` | The Android app: one Gradle project, the module `app/` (package `at.stefl.tally`). Versions in `gradle/libs.versions.toml`. |
+| `android/` | The Android app: one Gradle project, the module `app/` (package `at.stefl.tally`), with the folders `explain/` (what a code means, no user interface), `scan/`, `label/`, `recent/` and `count/`. Its texts are in `res/values/` and `res/values-de/`. Versions in `gradle/libs.versions.toml`. |
 | `spec/` | Behaviour both apps share: how each kind is read, tags, Recent, counting. `examples.json` tests it, `tables.json` and `public-suffixes.txt` (the Public Suffix List, MPL 2.0) ship in the apps. |
 | `design/` | The design, as HTML pages: `2026-12-22-full-design.html` has the logo, colours, every screen and the rules for words and motion. Follow it. The directions are how we got there. Keep a page under about 300 KB: shrink the pictures in it. `scenes/` renders the pictures; don't run it, it takes minutes and blocks the computer. |
 | `assets/` | The logo as SVG: the app icon (rounded and square) and the glyph (colour and one colour). The icons of both apps come from these. |
@@ -46,7 +46,10 @@ It also counts many codes in a row. MIT licence.
   (`JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"`) and `ANDROID_HOME`.
   `cd android && ./gradlew assembleDebug testDebugUnitTest lintDebug spotlessCheck`;
   `./gradlew spotlessApply` formats (ktfmt, Kotlin style). Install and test on an emulator only
-  (`ANDROID_SERIAL`), because a phone can be connected.
+  (`ANDROID_SERIAL`), because a phone can be connected. A debug build shows a photo in place of the
+  camera: `adb shell am start -a android.intent.action.VIEW -t image/jpeg -d content://… --ez demo true
+  --grant-read-uri-permission -n at.stefl.tally/.MainActivity`. The emulator option
+  `-camera-back imagefile:<path>` puts a picture before the live camera.
 - The simulator shows shortcuts only from a signed build: replace
   `CODE_SIGNING_ALLOWED=NO` with `CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual`.
 - Tests use made-up codes; never commit real payments, boarding passes, medication plans or passwords.
