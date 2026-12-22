@@ -12,6 +12,8 @@ is for, what a Wi-Fi code contains. Nothing opens until you say so.
 - **Works offline.** Looking something up on the internet is a choice, never a step.
 - **Forgets.** What you scan stays on the phone and is deleted after 30 days, unless you pin it.
 
+Website: https://andiwand.github.io/tally/
+
 Nothing is released yet. The iPhone app is built and being tried; the Android app is still empty.
 Counting a whole shelf comes next: [PLAN.md](PLAN.md). What changed: [CHANGELOG.md](CHANGELOG.md).
 

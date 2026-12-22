@@ -52,7 +52,7 @@ Counting many codes in a row is planned. MIT licence.
 ## Conventions
 
 - Remote: `git@github.com:andiwand/tally.git` (`origin`). Push only when asked.
-- Keep PLAN.md current: move decisions out of "Open questions" when they are made.
+- Keep PLAN.md current and short: what is done is one bullet, what is open says what is left to do.
 - Commit messages follow Conventional Commits with the platform as scope: `feat(ios): …`,
   `fix(android): …`, `docs: …`, `ci: …`.
 - A change a user notices gets a line under `## Unreleased` in `CHANGELOG.md`, in the same commit.

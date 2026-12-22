@@ -1,58 +1,42 @@
 # Tally — plan
 
 Open Barcode Scanner says what a code means before anything opens. Free, no ads, no account,
-offline. iPhone first, then Android. Rules and layout: [AGENTS.md](AGENTS.md).
+offline. Rules and layout: [AGENTS.md](AGENTS.md). Design: `design/2026-12-22-full-design.html`.
 
-The design is in `design/2026-12-22-full-design.html`: tags on the codes in the live picture, then a
-label with the meaning.
+## Done
 
-## First release (iPhone, 0.1)
+- The iPhone app for release 0.1: scan, explain, act, Recent, in English and German
+- The rules both apps share, in `spec/`
+- Store texts and pictures, the release workflow
+- The website: https://andiwand.github.io/tally/
 
-- **Scan:** all common codes, a tag on each. Tap one to freeze the picture and open its label.
-  Light. Codes in a photo from the library.
-- **Explain:** link (the site, trackers, imitated letters), payment (EPC QR), Wi-Fi, contact,
-  product number, anything else as text.
-- **Act:** one button per kind, plus copy and share. Links open without their trackers.
-- **Recent:** by day, on the phone only, deleted after 30 days. Pin to keep. Payments and Wi-Fi are
-  kept only when pinned. Delete one, clear all, switch it off.
-- **For everyone:** English and German, light and dark, VoiceOver, large type.
+## Open for 0.1
 
-## Second release (0.2)
+1. **Try it on a real iPhone.** The simulator has no camera. Do the tags hold still? If not, show them
+   only on the frozen picture. Also the light, joining a Wi-Fi network, adding a contact, VoiceOver.
+2. **Check the name** "Open Barcode Scanner" in a trademark register before the first upload, which
+   fixes the app ID. Both stores have no other app of that name. "Tally" is taken by an inventory
+   scanner, so it stays the name of the project.
+3. **Set up the App Store:** the app record, a provisioning profile with the Hotspot capability, and
+   the secrets named in `ios-release.yml`.
+4. **Release** as in AGENTS.md.
 
-- **Count:** scan many in a row, tally strokes, own names for products, share as CSV.
-- **More kinds:** medicine and food (GS1: expiry, batch), boarding pass, event; a reminder before an
-  expiry date.
-- **Quick ways in:** Control Center, Lock Screen, the share sheet, a Shortcuts action.
-- **Recent:** search and filter.
+## Then
 
-Then Android, with the same behaviour from `spec/`.
+- **0.2, count:** scan many in a row, tally strokes, own names for products, share as CSV.
+- **0.2, more kinds:** medicine and food (GS1: expiry, batch) with a reminder before the expiry date,
+  boarding pass, event.
+- **0.2, quick ways in:** Control Center, Lock Screen, the share sheet, Shortcuts. Search in Recent.
+- **Android,** with the same behaviour from `spec/`. Open: the engine. Leaning to zxing-cpp
+  (Apache 2.0), because ML Kit can't be on F-Droid.
 
 ## Ideas, not planned
 
-- **Find:** type or scan what you look for, and only the matching code lights up on a full shelf.
-- **Compare:** scan two codes, see whether they are the same.
-- **Read aloud:** guide the camera to a code by sound and speak its meaning, for blind people.
-- **Use by:** the expiry dates of the pantry or the medicine cabinet, soonest first.
+- **Find:** only the code you look for lights up on a full shelf.
+- **Compare:** are two codes the same?
+- **Read aloud:** guide the camera by sound and speak the meaning, for blind people.
+- **Use by:** the expiry dates of the pantry, soonest first.
 - **Save lists** to a WebDAV folder, as Quire does.
 - **Look up,** only when asked: product names (Open Food Facts), where a short link leads.
 
-## Not ours
-
-Prices and shopping, loyalty cards, making new codes, sync, calling a link "safe".
-
-## Next
-
-The first release is built, and its rules are in `spec/`.
-
-1. **Try it on a real iPhone:** the simulator has no camera. If the tags tremble, they appear only
-   when frozen. Also the light, joining a Wi-Fi network and adding a contact.
-2. **Release 0.1:** the workflows, store texts, screenshots and website are ready. Still by hand: the
-   app record and a provisioning profile with the Hotspot capability, the secrets of
-   `ios-release.yml`, and switching on GitHub Pages.
-
-## Open questions
-
-- **Names:** a search in both stores found no other "Open Barcode Scanner" (December 2026). "Tally"
-  is taken by an inventory scanner, so it stays the name of the project only. A trademark register
-  was not checked; do that before the first upload, which fixes the app ID.
-- **Android engine:** leaning to zxing-cpp (Apache 2.0) over ML Kit, which can't be on F-Droid.
+Not ours: prices and shopping, loyalty cards, making codes, sync, calling a link "safe".
