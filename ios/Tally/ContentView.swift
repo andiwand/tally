@@ -1,15 +1,39 @@
+import AVFoundation
 import SwiftUI
 
-/// The first screen. A placeholder until the scanner exists (PLAN.md, Next 3).
+/// The first screen: the camera, or why there is none.
 struct ContentView: View {
+    private enum Access {
+        case unknown, ready, denied, missing
+    }
+
+    @State private var access = Access.unknown
+
     var body: some View {
-        VStack(spacing: 12) {
-            Image(systemName: "barcode.viewfinder")
-                .font(.system(size: 56))
-            Text("Open Barcode Scanner")
-                .font(.title)
+        switch access {
+        case .unknown:
+            Color.black.ignoresSafeArea().task { access = await ask() }
+        case .ready:
+            ScannerView()
+        case .denied:
+            ContentUnavailableView {
+                Label("No access to the camera", systemImage: "barcode.viewfinder")
+            } description: {
+                Text("Allow the camera in Settings to scan codes.")
+            } actions: {
+                Link("Open Settings", destination: URL(string: UIApplication.openSettingsURLString)!)
+            }
+        case .missing:
+            ContentUnavailableView(
+                "No camera", systemImage: "barcode.viewfinder",
+                description: Text("This device has no camera to scan with."))
         }
-        .padding()
+    }
+
+    private func ask() async -> Access {
+        guard AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back) != nil
+        else { return .missing }
+        return await AVCaptureDevice.requestAccess(for: .video) ? .ready : .denied
     }
 }
 

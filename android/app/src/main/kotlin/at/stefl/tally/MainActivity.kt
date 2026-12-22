@@ -30,7 +30,7 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-/** The first screen. A placeholder until the scanner exists (PLAN.md, Next 6). */
+/** The first screen. A placeholder until the scanner exists (PLAN.md). */
 @Composable
 private fun Home() {
     Column(
