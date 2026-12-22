@@ -631,6 +631,35 @@
     }
   },
   {
+    "name": "a Matter setup code",
+    "symbology": "qr",
+    "payload": "MT:-24J0AFN00KA0648G00",
+    "kind": "setup",
+    "private": true,
+    "facts": {
+      "standard": "Matter",
+      "number": "3497-011-2332"
+    }
+  },
+  {
+    "name": "a HomeKit setup code",
+    "symbology": "qr",
+    "payload": "X-HM://00522H1VMTEST",
+    "kind": "setup",
+    "private": true,
+    "facts": {
+      "standard": "HomeKit",
+      "number": "031-45-154"
+    }
+  },
+  {
+    "name": "a broken setup code is private text",
+    "symbology": "qr",
+    "payload": "MT:-24J",
+    "kind": "text",
+    "private": true
+  },
+  {
     "name": "a train ticket is private text",
     "symbology": "aztec",
     "payload": "#UT010080000060",

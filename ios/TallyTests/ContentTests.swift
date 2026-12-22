@@ -149,6 +149,7 @@ final class ContentTests: XCTestCase {
         case .oneTimeKey(let key):
             return ("oneTimeKey", ["issuer": key.issuer, "account": key.account, "secret": key.secret])
         case .sim(let sim): return ("sim", ["address": sim.address, "activation": sim.activation])
+        case .setup(let setup): return ("setup", ["standard": setup.standard, "number": setup.number])
         case .text(let text):
             return ("text", ["scheme": text.scheme ?? "", "parcelRegion": text.parcelRegion ?? ""])
         }
@@ -161,7 +162,7 @@ final class ContentTests: XCTestCase {
             "SPC", "SPD*", "SPD*1.0*ACC:", "(01)", "01", "17", "]d2", "[)>\u{1E}06\u{1D}9N", "<MP ", "<MP v=\"025\"/>",
             "{\"urls\":[]}", "M1", "M9" + String(repeating: "A", count: 70), "BEGIN:VEVENT", "BEGIN:VEVENT\nDTSTART:99999999",
             "_R1-AT1_", "V0;;Kassenbeleg-V1;^;;;;", "tel:", "sms:", "geo:,", "geo:91,0", "mailto:@", "MATMSG:",
-            "otpauth://totp/?secret=", "LPA:1$", "-1", "-", "https://a.example/01/",
+            "otpauth://totp/?secret=", "LPA:1$", "MT:", "MT:...................", "X-HM://ZZZZZZZZZZZZZ", "X-HM://0000000000000", "-1", "-", "https://a.example/01/",
             "https://[::1]/", "\\", "WIFI:S:a\\",
         ]
         for payload in payloads {

@@ -16,5 +16,6 @@ What changed for people who use Tally, newest first. Each platform is released o
 - iOS: count many codes in a row, with tally strokes, own names for products, and the list as CSV.
 - iOS: quick ways in: Shortcuts, and the share sheet for pictures and PDFs. Pictures and PDFs also open from Files. Search in Recent.
 - iOS: English and German, light and dark, VoiceOver and large type.
+- iOS: smart home devices (Matter, HomeKit): the setup code, hidden until you ask for it.
 - The project: the plan, and an empty app for Android that builds.
 - The logo: a label with a code on top and what it says below.

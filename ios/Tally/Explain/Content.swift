@@ -17,6 +17,7 @@ enum Content: Equatable, Sendable {
     case reach(Reach)
     case oneTimeKey(OneTimeKey)
     case sim(SimCode)
+    case setup(SetupCode)
     case text(PlainText)
 
     init(_ code: Code) {
@@ -48,6 +49,8 @@ enum Content: Equatable, Sendable {
             self = .oneTimeKey(key)
         } else if let sim = SimCode(code.payload) {
             self = .sim(sim)
+        } else if let setup = SetupCode(code.payload) {
+            self = .setup(setup)
         } else {
             self = .text(PlainText(code.payload))
         }
@@ -56,7 +59,7 @@ enum Content: Equatable, Sendable {
     /// Kept in Recent only when pinned.
     var isPrivate: Bool {
         switch self {
-        case .payment, .wifi, .plan, .prescription, .pass, .oneTimeKey, .sim: true
+        case .payment, .wifi, .plan, .prescription, .pass, .oneTimeKey, .sim, .setup: true
         case .text(let text): text.isPrivate
         case .link, .contact, .product, .pack, .event, .receipt, .reach: false
         }

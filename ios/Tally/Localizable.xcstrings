@@ -251,6 +251,16 @@
         }
       }
     },
+    "A smart home device" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Gerät fürs Smart Home"
+          }
+        }
+      }
+    },
     "About" : {
       "localizations" : {
         "de" : {
@@ -327,6 +337,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Adresse"
+          }
+        }
+      }
+    },
+    "Adds a device to a home, in the app of the smart home. Whoever has the code can set up the device." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fügt ein Gerät zu einem Zuhause hinzu, in der App des Smart Homes. Wer den Code hat, kann das Gerät einrichten."
           }
         }
       }
@@ -687,6 +707,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Passwort kopieren"
+          }
+        }
+      }
+    },
+    "Copy setup code" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einrichtungscode kopieren"
           }
         }
       }
@@ -1963,6 +1993,16 @@
         }
       }
     },
+    "Setup code" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einrichtungscode"
+          }
+        }
+      }
+    },
     "Share" : {
       "localizations" : {
         "de" : {
@@ -2053,12 +2093,32 @@
         }
       }
     },
+    "Smart home device" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Smart-Home-Gerät"
+          }
+        }
+      }
+    },
     "Source code" : {
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Quellcode"
+          }
+        }
+      }
+    },
+    "Standard" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
           }
         }
       }

@@ -66,6 +66,7 @@ struct Reading: Equatable, Sendable {
         case .reach(let reach): self.init(reach)
         case .oneTimeKey(let key): self.init(key)
         case .sim(let sim): self.init(sim, code: code)
+        case .setup(let setup): self.init(setup)
         case .text(let text): self.init(text, code: code)
         }
         countKey = content.itemKey(code)

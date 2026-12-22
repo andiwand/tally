@@ -33,7 +33,8 @@ Then:
 - The German medicine number (PZN) is also read from 710 and from product numbers that start with
   04150. A code never holds the name of the medicine or how to take it, and the label says no more.
 - The reminder is an entry in the calendar on that day, with an alarm at 9:00 two weeks before, else
-  the day before, else on the day. The person sees and saves it in the form of the system.
+  the day before, else on the day. The person sees and saves it in the form of the system. The form
+  of Android takes no alarm, so there the entry itself is at 9:00 on the day of the reminder.
 - A link that carries the same fields (`/01/…/10/…?17=…`) stays a link and shows them as details.
 
 ## Link
@@ -69,7 +70,8 @@ IBAN, or an amount that can't be read.
 
 `WIFI:` with the fields `S` (name, required), `P` (password), `T` (security) and `H` (hidden). A
 backslash keeps the next character. The password is hidden until asked for. Networks that ask for a
-user (EAP) can't be joined from the app, so the password is copied.
+user (EAP) can't be joined from the app, so the password is copied. Android before 11 can't take over
+a network from an app, and none can with WEP: then the password is copied and the settings open.
 
 ## Contact
 
@@ -112,6 +114,13 @@ copied, never dialled; a number of up to six digits, which can cost more.
 
 `otpauth://` with a secret, and `LPA:1$address$code`. The secret is hidden until asked for.
 
+## Smart home device
+
+The code that adds a device to a home: Matter (`MT:` and at least 19 signs, base 38) and HomeKit
+(`X-HM://`, nine signs in base 36 and an ID). Both hold the setup code that is also printed on the
+device. It is worked out from the code, shown in the same groups, hidden until asked for, and copied
+for the app of the smart home. A code with another version, or with a number that can't be, is text.
+
 ## Text
 
 Everything else, on one line, without signs that turn the direction of writing. A parcel number (UPU S10) with the right check digit names its
@@ -119,7 +128,7 @@ country. An address for another app, such as `bitcoin:`, is only shown.
 
 ## Private
 
-Payments, Wi-Fi, medication plans, prescriptions, boarding passes, one-time passwords, eSIMs, and text
-that starts like one of them, like a train ticket or like an ID card. Private codes are kept
-only when pinned and are covered in the list. Copying one stays on the phone and ends after ten
-minutes.
+Payments, Wi-Fi, medication plans, prescriptions, boarding passes, one-time passwords, eSIMs, smart
+home devices, and text that starts like one of them, like a train ticket or like an ID card. Private codes are kept
+only when pinned and are covered in the list. On iOS, a copy of one stays on the phone and ends after
+ten minutes. On Android it is marked as sensitive, which hides its preview; there is no end to set.

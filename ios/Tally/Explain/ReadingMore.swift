@@ -189,4 +189,24 @@ extension Reading {
         isPrivate = true
         cover = sim.address
     }
+
+    init(_ setup: SetupCode) {
+        kind = String(localized: "Smart home device")
+        icon = "house"
+        title = String(localized: "A smart home device")
+        tag = kind
+        tagDetail = setup.standard
+        note = String(
+            localized:
+                "Adds a device to a home, in the app of the smart home. Whoever has the code can set up the device.")
+        rows = [
+            Row(name: String(localized: "Setup code"), value: setup.number, isSecret: true),
+            Row(name: String(localized: "Standard"), value: setup.standard),
+        ]
+        action = .copy(setup.number)
+        actionName = String(localized: "Copy setup code")
+        copyText = setup.number
+        isPrivate = true
+        cover = setup.standard
+    }
 }
