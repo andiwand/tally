@@ -199,6 +199,7 @@ struct LabelCard<Header: View>: View {
     private var actions: some View {
         HStack(spacing: 9) {
             Button(reading.actionName) { act() }.buttonStyle(MainButtonStyle())
+                .accessibilityIdentifier("action")
             Menu {
                 Button("Copy", systemImage: "doc.on.doc") { copy(reading.copyText) }
                 Button("Share", systemImage: "square.and.arrow.up") {
@@ -223,6 +224,7 @@ struct LabelCard<Header: View>: View {
                 RoundIcon(name: isPinned ? "pin.fill" : "pin", isOn: isPinned)
             }
             .buttonStyle(.plain)
+            .accessibilityIdentifier("pin")
             .accessibilityLabel("Pin in Recent")
             .accessibilityAddTraits(isPinned ? .isSelected : [])
         }

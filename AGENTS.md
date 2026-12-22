@@ -29,10 +29,13 @@ Counting many codes in a row is planned. MIT licence.
 |---|---|
 | `ios/` | The iOS app: an XcodeGen project (`project.yml`), the app in `Tally/`, unit tests in `TallyTests/`, and `TallyUITests/`, which drives the app with a photo and leaves screenshots. `xcodegen generate` writes `Tally.xcodeproj` (not committed). |
 | `android/` | The Android app: one Gradle project, the module `app/` (package `at.stefl.tally`). Versions in `gradle/libs.versions.toml`. |
-| `spec/` | Behaviour both apps share: how each kind is read, tags, Recent. `examples.json` tests it, `tables.json` ships in the apps. |
+| `spec/` | Behaviour both apps share: how each kind is read, tags, Recent. `examples.json` tests it, `tables.json` and `public-suffixes.txt` (the Public Suffix List, MPL 2.0) ship in the apps. |
 | `design/` | The design, as HTML pages: `2026-12-22-full-design.html` has the logo, colours, every screen and the rules for words and motion. Follow it. The directions are how we got there. Keep a page under about 300 KB: shrink the pictures in it. `scenes/` renders the pictures. |
 | `assets/` | The logo as SVG: the app icon (rounded and square) and the glyph (colour and one colour). The icons of both apps come from these. |
-| `.github/workflows/` | One workflow per platform, with path filters. |
+| `screenshots/` | The store pictures: the scenes, the headlines and how to make them (`README.md`). |
+| `scripts/` | Checks for the store pictures, and the Python packages they need. |
+| `website/` | The website, plain HTML and CSS: home and privacy. `website.yml` publishes it to GitHub Pages. |
+| `.github/workflows/` | One workflow per platform, with path filters; the release, the store pictures and the website. |
 
 ## Development
 
@@ -57,5 +60,14 @@ Counting many codes in a row is planned. MIT licence.
 
 ## Releasing
 
-Not set up yet (see PLAN.md). Each platform will get its own version and tag
-(`ios-vX.Y.Z`, `android-vX.Y.Z`).
+Each platform has its own version and tag: `ios-vX.Y.Z`, later `android-vX.Y.Z`. The version comes
+from the tag; the build number is the number of the workflow run.
+
+1. Move the lines of the platform under `## Unreleased` of `CHANGELOG.md` into a section
+   `## <platform> X.Y.Z (date)`. Write `release_notes.txt` in both languages of
+   `ios/fastlane/metadata/`.
+2. Publish a GitHub release with the tag. `ios-release.yml` uploads the build to TestFlight and fills
+   the store listing. It names its secrets at the top; without them it builds nothing.
+3. Submit for review in App Store Connect by hand.
+
+When the app handles data differently, change `website/privacy/` and `PrivacyInfo.xcprivacy` too.

@@ -31,7 +31,10 @@ targets:
         TARGETED_DEVICE_FAMILY: "1,2"
         CODE_SIGN_STYLE: Automatic
     scheme:
-      testTargets: [TallyTests, TallyUITests]
+      testTargets:
+        - TallyTests
+        - name: TallyUITests
+          skippedTests: [StoreScreenshots]
     info:
       path: Tally/Info.plist
       properties:
@@ -69,10 +72,26 @@ targets:
   TallyUITests:
     type: bundle.ui-testing
     platform: iOS
-    sources: [TallyUITests]
+    sources:
+      - path: TallyUITests
+      - path: ../screenshots/scenes
+        type: group
+        buildPhase: resources
     dependencies:
       - target: Tally
     settings:
       base:
         GENERATE_INFOPLIST_FILE: true
         SWIFT_VERSION: "6.0"
+schemes:
+  # fastlane snapshot runs this scheme, in Debug, because only that build has the demo mode.
+  Tally Screenshots:
+    build:
+      targets:
+        Tally: all
+        TallyUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - name: TallyUITests
+          selectedTests: [StoreScreenshots]

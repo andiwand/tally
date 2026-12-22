@@ -1,0 +1,19 @@
+# Store pictures
+
+1. `StoreScreenshots.swift` starts the app with a scene of `scenes/` in place of the camera (only a
+   debug build can do that) and saves a picture for each language and device.
+2. [storeframe](https://github.com/andiwand/storeframe) draws the device, the background and the
+   headline (`frames/tally.json`).
+3. `scripts/screenshots/store.py` checks that the set is complete.
+
+```sh
+bundle install
+python3 -m venv .venv && .venv/bin/pip install -r scripts/requirements-dev.txt
+cd ios && bundle exec fastlane screenshots                                  # iPhone and iPad
+cd ios && TALLY_SCREENSHOT_DEVICE=iphone bundle exec fastlane screenshots   # one of them
+```
+
+The captures go to `ios/fastlane/screenshots/`, the finished pictures to `ios/fastlane/framed/`. Git
+ignores both. The scenes come from `design/scenes/render.mjs` (200 samples, 1320 wide); names,
+amounts and brands in them are made up. The font Nunito is under the SIL Open Font License
+(`frames/OFL.txt`).

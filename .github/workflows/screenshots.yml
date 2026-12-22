@@ -1,0 +1,67 @@
+# The store pictures (screenshots/README.md), taken in CI: a job for each device, then a job that
+# checks the complete set and keeps it as the artifact framed-ios. ios-release.yml calls this
+# workflow, so a release uploads the pictures of its own commit. A manual run only takes them.
+name: screenshots
+
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    name: ios (${{ matrix.device }})
+    runs-on: macos-26
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [iphone, ipad]
+    env:
+      TALLY_SCREENSHOT_DEVICE: ${{ matrix.device }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen and storeframe
+        run: |
+          brew install xcodegen
+          python3 -m venv .venv
+          .venv/bin/pip install -r scripts/requirements-dev.txt
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.4"
+          bundler-cache: true
+
+      - name: Capture and frame
+        working-directory: ios
+        run: bundle exec fastlane screenshots
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: framed-ios-${{ matrix.device }}
+          path: ios/fastlane/framed
+
+  set:
+    name: the complete set
+    needs: ios
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: framed-ios-*
+          merge-multiple: true
+          path: ios/fastlane/framed
+
+      - name: Check the set
+        run: python3 scripts/screenshots/store.py --platform ios --screenshots ios/fastlane/framed
+
+      # Unpacked into ios/fastlane/framed.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: framed-ios
+          path: ios/fastlane/framed

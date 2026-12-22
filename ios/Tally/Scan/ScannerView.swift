@@ -19,7 +19,9 @@ struct ScannerView: View {
         var layout = TagLayout()
     }
 
-    private var isLive: Bool { model.photo == nil && !model.isFrozen }
+    /// The camera is on the screen, live or frozen.
+    private var hasCamera: Bool { model.photo == nil || model.isDemo }
+    private var isLive: Bool { hasCamera && !model.isFrozen }
 
     var body: some View {
         GeometryReader { geometry in
@@ -32,7 +34,7 @@ struct ScannerView: View {
 
             ZStack(alignment: .top) {
                 picture(size: size, insets: insets, tags: tags, selected: selected)
-                    .offset(y: shift(for: selected, in: size))
+                    .offset(y: shift(for: selected, in: size, insets: insets))
                 shades
                 controls(count: tags.count, only: tags.first)
                     .padding(.top, insets.top + 8)
@@ -42,8 +44,7 @@ struct ScannerView: View {
                     .allowsHitTesting(selected == nil)
                 if let selected {
                     LabelScreen(
-                        model: model, tags: tags, selected: selected,
-                        shift: shift(for: selected, in: size, isUp: true), insets: insets)
+                        model: model, tags: tags, selected: selected, insets: insets)
                 } else if let photo = model.photo, photo.codes.isEmpty {
                     NoCodeLabel(choosePhoto: choosePhoto)
                         .padding(.bottom, max(insets.bottom - 20, 10))
@@ -74,8 +75,10 @@ struct ScannerView: View {
     ) -> some View {
         ZStack(alignment: .topLeading) {
             if let photo = model.photo {
-                Image(uiImage: photo.image).resizable().scaledToFit()
+                Image(uiImage: photo.image).resizable()
+                    .aspectRatio(contentMode: model.isDemo ? .fill : .fit)
                     .frame(width: size.width, height: size.height)
+                    .clipped()
                     .accessibilityHidden(true)
             } else {
                 CameraView(
@@ -132,7 +135,7 @@ struct ScannerView: View {
 
     private func place(_ tags: [TagTracker.Tag], in size: CGSize, insets: EdgeInsets) -> [Int: CGRect] {
         let top = insets.top + 64
-        let bottom = max(insets.bottom, 16) + (model.photo == nil ? 90 : 0)
+        let bottom = max(insets.bottom, 16) + (hasCamera ? 90 : 0)
         let bounds = CGRect(x: 8, y: top, width: size.width - 16, height: max(size.height - top - bottom, 44))
         let items = tags.map { tag in
             TagLayout.Item(
@@ -142,10 +145,12 @@ struct ScannerView: View {
         return layout.layout.place(items, in: bounds)
     }
 
-    /// Moves the picture up, so that the code stays in view above its label.
-    private func shift(for tag: TagTracker.Tag?, in size: CGSize, isUp: Bool? = nil) -> CGFloat {
-        guard let tag, isUp ?? model.isLabelUp else { return 0 }
-        return min(0, max(-size.height * 0.4, size.height * 0.22 - tag.code.center.y))
+    /// Moves the picture up, but only as far as the label would cover the code, and never so far
+    /// that the code leaves at the top.
+    private func shift(for tag: TagTracker.Tag?, in size: CGSize, insets: EdgeInsets) -> CGFloat {
+        guard let box = tag?.code.box, model.isLabelUp else { return 0 }
+        let free = size.height - model.labelHeight - 24
+        return min(0, max(free - box.maxY, insets.top + 16 - box.minY))
     }
 
     private var shades: some View {
@@ -167,7 +172,7 @@ struct ScannerView: View {
             ZStack {
                 HStack {
                     if isLive {
-                        if CameraPreview.camera?.hasTorch == true {
+                        if CameraPreview.camera?.hasTorch == true || model.isDemo {
                             Button("Light", systemImage: model.isLightOn ? "bolt.fill" : "bolt") {
                                 model.isLightOn.toggle()
                             }
@@ -194,7 +199,7 @@ struct ScannerView: View {
             }
             .padding(.horizontal, 22)
             Spacer()
-            if model.photo == nil {
+            if hasCamera {
                 HStack {
                     Button("From a photo", systemImage: "photo", action: choosePhoto)
                         .buttonStyle(GlassButtonStyle())
@@ -211,6 +216,7 @@ struct ScannerView: View {
                     Spacer()
                     Button("Recent", systemImage: "clock", action: openRecent)
                         .buttonStyle(GlassButtonStyle())
+                        .accessibilityIdentifier("recent")
                 }
                 .padding(.horizontal, 34)
                 .frame(maxWidth: 480)
@@ -223,7 +229,7 @@ struct ScannerView: View {
             EmptyView()
         } else if count > 1 {
             Text("\(count) codes. Tap one.")
-        } else if model.photo != nil {
+        } else if !hasCamera {
             Text("From a photo")
         } else if count == 0 {
             Text("Point at a code")
@@ -262,6 +268,7 @@ struct TagButton: View {
             .shadow(color: .black.opacity(0.35), radius: 9, y: 5)
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("tag")
         .accessibilityLabel(Text(verbatim: [reading.kind, reading.tag, reading.tagDetail ?? ""]
             .filter { !$0.isEmpty }.joined(separator: ", ")))
         .accessibilityHint("Reads the code")

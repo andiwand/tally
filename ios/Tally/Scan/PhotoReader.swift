@@ -29,11 +29,27 @@ enum PhotoReader {
         return Photo(image: image, codes: codes(in: picture))
     }
 
+    #if targetEnvironment(simulator)
+        private static func smaller(_ picture: CGImage) -> CGImage {
+            let scale = min(1, 1400 / CGFloat(max(picture.width, picture.height)))
+            let size = CGSize(width: CGFloat(picture.width) * scale, height: CGFloat(picture.height) * scale)
+            let format = UIGraphicsImageRendererFormat()
+            format.scale = 1
+            return UIGraphicsImageRenderer(size: size, format: format).image { _ in
+                UIImage(cgImage: picture).draw(in: CGRect(origin: .zero, size: size))
+            }.cgImage ?? picture
+        }
+    #endif
+
     static func codes(in picture: CGImage) -> [SeenCode] {
+        var picture = picture
         let request = VNDetectBarcodesRequest()
         #if targetEnvironment(simulator)
-            // The newer ones find nothing there: their model does not load.
-            request.revision = VNDetectBarcodesRequest.supportedRevisions.first!
+            // The newest one finds nothing there: its model does not load.
+            request.revision = VNDetectBarcodesRequest.supportedRevisions.dropFirst().first!
+            request.usesCPUOnly = true
+            // This one misses large bars.
+            picture = smaller(picture)
         #endif
         try? VNImageRequestHandler(cgImage: picture).perform([request])
         let size = CGSize(width: picture.width, height: picture.height)

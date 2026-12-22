@@ -7,8 +7,6 @@ struct LabelScreen: View {
     let model: ScanModel
     let tags: [TagTracker.Tag]
     let selected: TagTracker.Tag
-    /// How far the picture has moved up when the label is there.
-    let shift: CGFloat
     let insets: EdgeInsets
 
     @Environment(Preferences.self) private var preferences
@@ -33,6 +31,9 @@ struct LabelScreen: View {
                 if tags.count > 1 { picker }
             }
             .frame(maxWidth: 480)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
+                withAnimation(.snappy) { model.labelHeight = height + bottom }
+            }
             .padding(.horizontal, 10)
             .offset(y: drag)
             .gesture(
@@ -49,7 +50,7 @@ struct LabelScreen: View {
             .frame(maxWidth: .infinity)
         }
         .padding(.top, insets.top + 8)
-        .padding(.bottom, max(insets.bottom - 20, 10))
+        .padding(.bottom, bottom)
         .accessibilityAddTraits(.isModal)
         .accessibilityAction(.escape, close)
         .onAppear {
@@ -60,6 +61,8 @@ struct LabelScreen: View {
         }
         .onChange(of: selected.id) { draw(selected) }
     }
+
+    private var bottom: CGFloat { max(insets.bottom - 20, 10) }
 
     /// The other codes of the picture, without going back.
     private var picker: some View {

@@ -1,0 +1,1 @@
+reader,wifi,ean,upc,isbn,link,payment,iban,girocode,vcard,private,offline,open source

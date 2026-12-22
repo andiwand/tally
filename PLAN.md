@@ -46,11 +46,13 @@ The first release is built, and its rules are in `spec/`.
 
 1. **Try it on a real iPhone:** the simulator has no camera. If the tags tremble, they appear only
    when frozen. Also the light, joining a Wi-Fi network and adding a contact.
-2. **Release 0.1:** signing, the store texts, screenshots and website.
+2. **Release 0.1:** the workflows, store texts, screenshots and website are ready. Still by hand: the
+   app record and a provisioning profile with the Hotspot capability, the secrets of
+   `ios-release.yml`, and switching on GitHub Pages.
 
 ## Open questions
 
-- **Site names:** a short rule finds the site in a link. Ship the full Public Suffix List instead?
-- **Names:** is "Open Barcode Scanner" free in both stores, and "Tally" as a trademark? To check
-  before the first upload, which fixes the app ID.
+- **Names:** a search in both stores found no other "Open Barcode Scanner" (December 2026). "Tally"
+  is taken by an inventory scanner, so it stays the name of the project only. A trademark register
+  was not checked; do that before the first upload, which fixes the app ID.
 - **Android engine:** leaning to zxing-cpp (Apache 2.0) over ML Kit, which can't be on F-Droid.

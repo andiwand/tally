@@ -6,12 +6,16 @@ import SwiftUI
 final class ScanModel {
     var tracker = TagTracker()
     var photo: Photo?
+    /// For the store pictures: a photo stands in for the camera (screenshots/README.md).
+    var isDemo = false
     var isFrozen = false
     /// The tag whose label is open.
     var selected: Int?
     /// The label is up, or on its way: the code flies while this changes.
     var isLabelUp = false
     var isLightOn = false
+    /// How much of the screen the label covers, from the bottom.
+    var labelHeight: CGFloat = 0
 
     @ObservationIgnored private var readings: [Code: Reading] = [:]
     @ObservationIgnored private var readingsAreClean = true
@@ -51,7 +55,7 @@ final class ScanModel {
     /// The tags in a view of this size.
     func tags(in size: CGSize) -> [TagTracker.Tag] {
         guard let photo else { return tracker.tags }
-        let frame = Self.fit(photo.image.size, into: size)
+        let frame = Self.fit(photo.image.size, into: size, fills: isDemo)
         return photo.codes.enumerated().map { index, seen in
             var seen = seen
             seen.corners = seen.corners.map {
@@ -61,8 +65,9 @@ final class ScanModel {
         }
     }
 
-    static func fit(_ image: CGSize, into size: CGSize) -> CGRect {
-        let scale = min(size.width / image.width, size.height / image.height)
+    static func fit(_ image: CGSize, into size: CGSize, fills: Bool = false) -> CGRect {
+        let ratios = [size.width / image.width, size.height / image.height]
+        let scale = fills ? ratios.max()! : ratios.min()!
         let fitted = CGSize(width: image.width * scale, height: image.height * scale)
         return CGRect(
             x: (size.width - fitted.width) / 2, y: (size.height - fitted.height) / 2,

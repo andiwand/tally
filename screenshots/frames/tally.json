@@ -1,0 +1,92 @@
+{
+  "_comment": [
+    "The store pictures of Open Barcode Scanner: the background and the headline of each screen.",
+    "storeframe draws them (https://github.com/andiwand/storeframe). One entry per screen, in the",
+    "order of the store, with the names that StoreScreenshots.swift writes. The backgrounds are the",
+    "berry and the black of the logo."
+  ],
+  "style": "plain",
+  "font": "Nunito[wght].ttf",
+  "backgrounds": {
+    "berry": [
+      "#C9405A",
+      "#8E1B30"
+    ],
+    "ink": [
+      "#48484E",
+      "#1C1C1E"
+    ]
+  },
+  "screens": [
+    {
+      "name": "01-codes",
+      "background": "berry",
+      "headline": {
+        "en-US": [
+          "Point at a code.",
+          "See what it says."
+        ],
+        "de-DE": [
+          "Auf den Code richten.",
+          "Sehen, was er sagt."
+        ]
+      }
+    },
+    {
+      "name": "02-link",
+      "background": "ink",
+      "headline": {
+        "en-US": [
+          "Whose site is it?",
+          "Read before you open."
+        ],
+        "de-DE": [
+          "Wessen Seite ist das?",
+          "Erst lesen, dann öffnen."
+        ]
+      }
+    },
+    {
+      "name": "03-payment",
+      "background": "berry",
+      "headline": {
+        "en-US": [
+          "Who gets the money,",
+          "and how much."
+        ],
+        "de-DE": [
+          "Wer das Geld bekommt,",
+          "und wie viel."
+        ]
+      }
+    },
+    {
+      "name": "04-wifi",
+      "background": "ink",
+      "headline": {
+        "en-US": [
+          "Join the Wi-Fi",
+          "without typing."
+        ],
+        "de-DE": [
+          "Ins WLAN,",
+          "ohne zu tippen."
+        ]
+      }
+    },
+    {
+      "name": "05-recent",
+      "background": "berry",
+      "headline": {
+        "en-US": [
+          "Read it again later.",
+          "It stays on the phone."
+        ],
+        "de-DE": [
+          "Später noch einmal lesen.",
+          "Es bleibt am Handy."
+        ]
+      }
+    }
+  ]
+}

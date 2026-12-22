@@ -50,7 +50,9 @@ struct ContentView: View {
         #if DEBUG
             // The simulator has no camera: the UI tests hand over a picture.
             .task {
-                if let path = ProcessInfo.processInfo.environment["TALLY_PHOTO"] {
+                let environment = ProcessInfo.processInfo.environment
+                if let path = environment["TALLY_PHOTO"] {
+                    model.isDemo = environment["TALLY_DEMO"] != nil
                     await show(FileManager.default.contents(atPath: path))
                 }
             }
