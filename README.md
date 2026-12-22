@@ -8,7 +8,7 @@
 
 ---
 
-Tally is an open-source barcode and QR code scanner for iPhone and iPad, and later for Android.
+Tally is an open-source barcode and QR code scanner for iPhone, iPad and Android.
 Point the camera at a code and a tag on it says what it holds. Tap the tag to read the details in
 plain words. Nothing opens, joins, calls or pays until you say so.
 
@@ -30,11 +30,11 @@ plain words. Nothing opens, joins, calls or pays until you say so.
 | **Medication plan** (German BMP) | Each medicine, its doses and times | Put the times in your calendar |
 | **Event, boarding pass** | When, where, which seat | Add it to your calendar |
 | **Phone, message, mail, place** | Whom or where, and the text | Call, write, open the map |
-| **Receipt, prescription, one-time password, eSIM** | What it is for, with secrets hidden | Copy it, show it, add it |
+| **Receipt, prescription, one-time password, eSIM, smart home device** (Matter, HomeKit) | What it is for, with secrets hidden | Copy it, show it, add it |
 | **Product number** (EAN, UPC, ISBN) | Whether the check digit is right, where it was issued | Search the web |
 | **Anything else** | The text as it is | Copy or share it |
 
-It reads several codes at once, and codes in photos, pictures and PDFs, from the gallery, from Files or
+It reads several codes at once, and codes in photos, pictures and PDFs, from the gallery, from files or
 through the share sheet. The common kinds all work, among them QR,
 Data Matrix, Aztec, PDF417, EAN, UPC and Code 128. The app speaks English and German.
 
@@ -54,7 +54,7 @@ storage. Give products your own names, correct a number by hand, and share the l
 
 ## Where it is
 
-Nothing is released yet. The iPhone app is built and being tried; the Android app is still empty.
+Nothing is released yet. The apps for iPhone and Android are built and being tried.
 
 ## Build
 
@@ -64,4 +64,5 @@ Nothing is released yet. The iPhone app is built and being tried; the Android ap
   `cd android && ./gradlew assembleDebug`.
 
 MIT licence. The Public Suffix List in `spec/public-suffixes.txt` is under the Mozilla Public
-License 2.0.
+License 2.0. The Android app reads codes with [zxing-cpp](https://github.com/zxing-cpp/zxing-cpp) and
+draws them with [ZXing](https://github.com/zxing/zxing), both under the Apache License 2.0.

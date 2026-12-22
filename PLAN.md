@@ -6,6 +6,7 @@ offline. Rules and layout: [AGENTS.md](AGENTS.md). Design: `design/2026-12-22-fu
 ## Done
 
 - The iPhone app: scan, explain, act, Recent, in English and German
+- The Android app, with the same behaviour: zxing-cpp reads the codes, because ML Kit can't be on F-Droid
 - What was planned as 0.2, now part of the first release: counting with names and CSV, medicine and food
   with a reminder, many more kinds, Shortcuts, share sheet, search
 - The rules both apps share, in `spec/`
@@ -28,13 +29,21 @@ offline. Rules and layout: [AGENTS.md](AGENTS.md). Design: `design/2026-12-22-fu
 ## Then
 
 - **Store pictures** of counting and of a medicine box.
-- **Android,** with the same behaviour from `spec/`. Open: the engine. Leaning to zxing-cpp
-  (Apache 2.0), because ML Kit can't be on F-Droid. The release workflow and its secrets are there.
-  Left with the app: the entry in the Play Console with access for the service account, the store
-  texts and pictures.
+- **Release the Android app.** Tried so far only on emulators (Android 10 and 16).
+  - try it on a real phone: do the tags hold still, are small bars read, and the points of the iPhone list
+  - the entry in the Play Console with access for the service account, and the store pictures
+  - F-Droid, which builds from source: check that zxing-cpp can come from Maven Central
 
 ## Ideas, not planned
 
+- **One core for both apps:** what a code means, counting and where tags go, once instead of in Swift and
+  in Kotlin. One library with a binding for each platform, as in almucantar and OpenDocument.core. The
+  examples in `spec/` would test it, and the rule "the apps share no code" would go. Open: the language.
+  - C++: known from almucantar, and zxing-cpp is C++ too, so it could be part of the core
+  - Rust: safer for text from strangers, and UniFFI writes the bindings; zxing-cpp stays beside it
+- **Our own detection** in that core. First measure where Apple's reader and zxing-cpp miss codes: small,
+  blurred, curved, many at once. Improving zxing-cpp and using it on both may be enough. The GPU is the
+  hard part: Metal on one side, Vulkan on the other.
 - **Buttons** in Control Center and on the Lock Screen. They were built and taken out again (`324bf93`);
   they need an App ID and a profile of their own.
 - **Find:** only the code you look for lights up on a full shelf.
