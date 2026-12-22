@@ -47,7 +47,10 @@ enum PhotoReader {
         #if targetEnvironment(simulator)
             // The newest one finds nothing there: its model does not load.
             request.revision = VNDetectBarcodesRequest.supportedRevisions.dropFirst().first!
-            request.usesCPUOnly = true
+            // Only the processor works there.
+            for case .cpu(let cpu) in (try? request.supportedComputeStageDevices[.main]) ?? [] {
+                request.setComputeDevice(.cpu(cpu), for: .main)
+            }
             // This one misses large bars.
             picture = smaller(picture)
         #endif

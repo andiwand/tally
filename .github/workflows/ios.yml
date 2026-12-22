@@ -3,9 +3,9 @@ name: ios
 on:
   push:
     branches: [main]
-    paths: ["ios/**", "spec/**", ".github/workflows/ios.yml"]
+    paths: ["ios/**", "spec/**", "screenshots/scenes/**", ".github/workflows/ios.yml"]
   pull_request:
-    paths: ["ios/**", "spec/**", ".github/workflows/ios.yml"]
+    paths: ["ios/**", "spec/**", "screenshots/scenes/**", ".github/workflows/ios.yml"]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
