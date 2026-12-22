@@ -60,14 +60,16 @@ Counting many codes in a row is planned. MIT licence.
 
 ## Releasing
 
-Each platform has its own version and tag: `ios-vX.Y.Z`, later `android-vX.Y.Z`. The version comes
-from the tag; the build number is the number of the workflow run.
+Each platform has its own version and tag: `ios-vX.Y.Z`, `android-vX.Y.Z`. The version comes from the
+tag. The build number is the number of the workflow run on iOS, and
+`major·10000 + minor·100 + patch` on Android.
 
 1. Move the lines of the platform under `## Unreleased` of `CHANGELOG.md` into a section
    `## <platform> X.Y.Z (date)`. Write `release_notes.txt` in both languages of
    `ios/fastlane/metadata/`.
 2. Publish a GitHub release with the tag. `ios-release.yml` uploads the build to TestFlight and fills
-   the store listing. It names its secrets at the top; without them it builds nothing.
+   the store listing. `android-release.yml` attaches the APK and uploads the bundle to the track
+   internal of Google Play. Both name their secrets at the top.
 3. Submit for review in App Store Connect by hand.
 
 When the app handles data differently, change `website/privacy/` and `PrivacyInfo.xcprivacy` too.
