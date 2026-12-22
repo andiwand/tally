@@ -28,6 +28,7 @@ const code={
  trk:()=>bar({bcid:'code128',text:'KP204817360AT',height:14}),
  ret:()=>bar({bcid:'qrcode',text:'https://kranich-paket.example/t/KP204817360AT',eclevel:'M'}),
  rou:()=>bar({bcid:'datamatrix',text:'R07|1070|WIE2|0412|STD|1.8KG'}),
+ wifi:()=>bar({bcid:'qrcode',text:'WIFI:T:WPA;S:Cafe Morgenrot;P:kipferl-und-kaffee;;',eclevel:'M'}),
  ean:t=>bar({bcid:'ean13',text:t,height:16,includetext:true,textsize:9})};
 /* ---- light: an equirect room with a window ---- */
 const env=(o)=>{const w=512,h=256,d=new Float32Array(w*h*4);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=(y+.5)/h,u=(x+.5)/w,i=(y*w+x)*4;let c=o.top.map((t,k)=>o.bot[k]*(1-v)+t*v);for(const s of o.win){const dx=Math.min(1,Math.max(0,1-Math.max(0,Math.abs(u-s.u)-s.w)/s.s)),dy=Math.min(1,Math.max(0,1-Math.max(0,Math.abs(v-s.v)-s.h)/s.s));const m=dx*dy;c=c.map((q,k)=>q+s.c[k]*m)}d.set([...c,1],i)}const t=new THREE.DataTexture(d,w,h,THREE.RGBAFormat,THREE.FloatType);t.mapping=THREE.EquirectangularReflectionMapping;t.minFilter=t.magFilter=THREE.LinearFilter;t.needsUpdate=true;return t};
@@ -40,6 +41,17 @@ const T=(g,t,x,y,f,c='#1b1d20',al='left')=>{g.font=f;g.fillStyle=c;g.textAlign=a
 const plane=(w,h)=>(u,v)=>V((u-.5)*w,(v-.5)*h,0);
 
 const build={
+wifi(){
+ const w=wood([112,74,46],[58,34,20],3);add(S,new THREE.PlaneGeometry(12,12),M({...w,roughness:1}),[0,0,0],[-Math.PI/2,0,.2]);
+ const tw=1050,th=1500,[c,g]=C(tw,th);g.fillStyle='#f4ecdc';g.fillRect(0,0,tw,th);g.strokeStyle='#a5452c';g.lineWidth=10;g.strokeRect(48,48,tw-96,th-96);T(g,'Café Morgenrot',tw/2,215,'600 104px "Hoefler Text"','#a5452c','center');T(g,'WLAN für Gäste',tw/2,320,'italic 400 66px "Hoefler Text"','#4b3a2e','center');const q=[215,400,620,620];g.imageSmoothingEnabled=false;g.fillStyle='#fff';g.fillRect(190,375,670,670);g.drawImage(code.wifi(),...q);T(g,'Scannen und verbinden',tw/2,1160,'500 62px "Avenir Next"','#2d241d','center');T(g,'Bitte bestellen Sie an der Theke.',tw/2,1330,'400 46px "Avenir Next"','#5d4c3f','center');grain(g,tw,th,7);
+ const G=new THREE.Group();const f=add(G,new THREE.PlaneGeometry(1.05,1.5),M({map:tex(c),roughness:.8}),[0,0,.0125]);add(G,new RoundedBoxGeometry(1.05,1.5,.022,3,.006),M({color:'#efe6d5',roughness:.85}));G.position.set(-.02,.735,.2);G.rotation.set(-.2,.16,0,'YXZ');S.add(G);quad('q',f,plane(1.05,1.5),q,[tw,th]);
+ add(S,new RoundedBoxGeometry(1.3,.12,.34,4,.03),M({...wood([150,104,64],[96,60,34],1),roughness:1}),[-.02,.06,.17],[0,.16,0]);
+ const cup=[[0,0],[.2,0],[.24,.02],[.33,.2],[.37,.42],[.355,.425],[.31,.2],[.2,.05],[0,.04]].map(a=>new THREE.Vector2(...a));add(S,new THREE.LatheGeometry(cup,96),M({color:'#e8ebe9',roughness:.18,side:THREE.DoubleSide}),[.62,.05,1.12]);add(S,new THREE.CylinderGeometry(.34,.34,.02,64),M({color:'#b98455',roughness:.35}),[.62,.41,1.12]);add(S,new THREE.LatheGeometry([[0,0],[.34,0],[.56,.06],[.55,.075],[.33,.03],[0,.03]].map(a=>new THREE.Vector2(...a)),96),M({color:'#e8ebe9',roughness:.18,side:THREE.DoubleSide}),[.62,.005,1.12]);
+ add(S,new THREE.CylinderGeometry(.34,.27,.6,64),M({color:'#7b8f86',roughness:.6}),[-1.05,.3,-1.5]);for(let i=0;i<70;i++){const a=R()*6.28,r=R()*.62;const l=add(S,new THREE.SphereGeometry(.17,12,8),M({color:['#3f6b35','#55823f','#2f5530'][i%3],roughness:.6}),[-1.05+Math.cos(a)*r,.75+R()*.9,-1.5+Math.sin(a)*r],[R()*3,R()*3,R()*3]);l.scale.set(1,.16,.55)}
+ const[b,h]=C(900,1300);const gr=h.createLinearGradient(0,0,0,1300);gr.addColorStop(0,'#5a4030');gr.addColorStop(1,'#2e2019');h.fillStyle=gr;h.fillRect(0,0,900,1300);h.fillStyle='#8a6242';for(const y of[300,560,820])h.fillRect(0,y,900,22);for(let i=0;i<36;i++){h.fillStyle=['#c9a56b','#9b4a32','#dfd6c4','#5f7d74','#e8c987'][i%5];h.fillRect(20+(i%12)*74,[190,450,710][Math.floor(i/12)],44,110)}for(const x of[160,450,740]){const q2=h.createRadialGradient(x,110,5,x,110,120);q2.addColorStop(0,'#fff4d0');q2.addColorStop(.25,'#ffd98a');q2.addColorStop(1,'rgba(255,200,110,0)');h.fillStyle=q2;h.fillRect(x-130,-20,260,260)}add(S,new THREE.PlaneGeometry(9,13),M({color:'#000',emissive:'#fff',emissiveMap:tex(b),emissiveIntensity:1.6,roughness:1}),[0,2.2,-7]);
+ cam.position.set(.32,1.55,3.75);look=V(.03,.62,.2);cam.fStop=.45;
+ S.environment=env({top:[.5,.44,.38],bot:[.2,.16,.13],win:[{u:.85,v:.68,w:.05,h:.09,s:.02,c:[32,29,24]}]});exposure=.5;
+},
 pay(){
  const w=wood([158,108,64],[88,52,27],3);const tb=add(S,new THREE.PlaneGeometry(9,9),M({...w,roughness:1,clearcoat:.15,clearcoatRoughness:.4}),[0,0,0],[-Math.PI/2,0,.12]);
  const tw=1654,th=2339,[c,g]=C(tw,th);g.fillStyle='#fbfaf6';g.fillRect(0,0,tw,th);

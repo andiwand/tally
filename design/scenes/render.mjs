@@ -1,4 +1,4 @@
-// Renders a camera scene of the design pages: node render.mjs <pay|link|med|shelf|parcel> <samples> <width> <folder>
+// Renders a camera scene of the design pages: node render.mjs <pay|link|med|shelf|parcel|wifi> <samples> <width> <folder>
 // It writes a PNG and the corners of the codes. Needs Chrome with a GPU, and the network for three.js.
 import http from 'node:http';import fs from 'node:fs';import os from 'node:os';import {spawn} from 'node:child_process';
 const [,,name,n,w,outdir]=process.argv;const dir=new URL('.',import.meta.url).pathname;

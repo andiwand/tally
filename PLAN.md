@@ -3,8 +3,8 @@
 Open Barcode Scanner says what a code means before anything opens. Free, no ads, no account,
 offline. iPhone first, then Android. Rules and layout: [AGENTS.md](AGENTS.md).
 
-The design is Label and Lens together (`design/2026-12-22-directions-2.html`): tags on the codes in
-the live picture, then a label with the meaning.
+The design is in `design/2026-12-22-full-design.html`: tags on the codes in the live picture, then a
+label with the meaning.
 
 ## First release (iPhone, 0.1)
 
@@ -43,7 +43,7 @@ Prices and shopping, loyalty cards, making new codes, sync, calling a link "safe
 ## Next
 
 1. **Tags on a real iPhone:** built, to be tried. If they tremble, they appear only when frozen.
-2. **Full design:** logo, light and dark, every screen.
+2. **Full design** (drafted): to be agreed, and the logo chosen.
 3. **`spec/`:** how each kind is read, with example codes both apps are tested against.
 4. **Build 0.1,** then the store texts, screenshots and website.
 

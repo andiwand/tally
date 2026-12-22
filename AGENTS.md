@@ -30,7 +30,7 @@ It also scans many codes in a row and counts them. MIT licence.
 | `ios/` | The iOS app: an XcodeGen project (`project.yml`), the app in `Tally/`, tests in `TallyTests/`. `xcodegen generate` writes `Tally.xcodeproj` (not committed). |
 | `android/` | The Android app: one Gradle project, the module `app/` (package `at.stefl.tally`). Versions in `gradle/libs.versions.toml`. |
 | `spec/` | Behaviour both apps share, once decided (planned). |
-| `design/` | The design, as HTML pages: `2026-12-22-directions-2.html` has the chosen direction, Label and Lens together. Keep a page under about 300 KB: shrink the pictures in it. `scenes/` renders the pictures. |
+| `design/` | The design, as HTML pages: `2026-12-22-full-design.html` has the logo, colours, every screen and the rules for words and motion. Follow it. The directions are how we got there. Keep a page under about 300 KB: shrink the pictures in it. `scenes/` renders the pictures. |
 | `.github/workflows/` | One workflow per platform, with path filters. |
 
 ## Development
