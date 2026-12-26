@@ -7,6 +7,8 @@ What changed for people who use Tally, newest first. Each platform is released o
 
 - The project: the plan.
 - The logo: a label with a code on top and what it says below.
+- Android: reads thin bars on a label beside something dark, such as on a beer bottle, and smaller
+  codes with the camera.
 
 ## Android 0.1.0 (2026-12-22)
 

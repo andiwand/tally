@@ -8,6 +8,7 @@ import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.InitializationException
 import androidx.camera.core.Preview
 import androidx.camera.core.UseCaseGroup
+import androidx.camera.core.resolutionselector.AspectRatioStrategy
 import androidx.camera.core.resolutionselector.ResolutionSelector
 import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
@@ -93,13 +94,23 @@ fun CameraView(
                 return@LaunchedEffect
             }
         val port = view.viewPort ?: return@LaunchedEffect
-        val preview = Preview.Builder().setTargetRotation(rotation).build()
+        // Without this it is 4:3, and a tall screen shows less than half of it. Both have the same
+        // shape, so that a tag sits on its code.
+        val shape = AspectRatioStrategy.RATIO_16_9_FALLBACK_AUTO_STRATEGY
+        val preview =
+            Preview.Builder()
+                .setTargetRotation(rotation)
+                .setResolutionSelector(
+                    ResolutionSelector.Builder().setAspectRatioStrategy(shape).build()
+                )
+                .build()
         preview.surfaceProvider = view.surfaceProvider
         val analysis =
             ImageAnalysis.Builder()
                 .setTargetRotation(rotation)
                 .setResolutionSelector(
                     ResolutionSelector.Builder()
+                        .setAspectRatioStrategy(shape)
                         .setResolutionStrategy(
                             ResolutionStrategy(
                                 android.util.Size(1920, 1080),

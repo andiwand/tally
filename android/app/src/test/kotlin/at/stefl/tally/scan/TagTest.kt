@@ -95,6 +95,22 @@ class TagTest {
     }
 
     @Test
+    fun thinBarsStayBesideADarkBottle() {
+        // The left half is dark. On the right, thin bars that are blurred to a light grey.
+        val (width, height) = 200 to 100
+        val isBar = { x: Int -> x >= 120 && x % 4 == 0 }
+        val grey =
+            ByteArray(width * height) {
+                val x = it % width
+                (if (x < 100) 10 else if (isBar(x)) 120 else 180).toByte()
+            }
+        val plain = LocalContrast.blackAndWhite(grey, width, height)
+        for (y in listOf(0, 50, 99)) for (x in 120 until width) {
+            assertEquals(isBar(x), plain[y * width + x].toInt() == 0)
+        }
+    }
+
+    @Test
     fun theSameBarsAreReportedOnce() {
         val bars = { y: Float ->
             val corners =
