@@ -1,0 +1,1 @@
+Reads thin bars on a label beside something dark, such as on a bottle, and smaller codes with the camera.
